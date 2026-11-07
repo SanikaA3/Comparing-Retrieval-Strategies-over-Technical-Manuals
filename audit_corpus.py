@@ -1,5 +1,13 @@
 """Invariant checks on the parsed corpus and the retrieval units.
 
+Checks the whole chain, because each link can fail independently:
+
+    PDF page content  ->  pages.jsonl row  ->  para512 unit
+
+The first link is the one that failed silently: pymupdf4llm renders some pages
+empty and the authors' parser drops them, which discarded 20 pages of real text
+including a gold page for 4 scored questions.
+
 verify_parse.py asks whether the corpus matches the benchmark's gold labels.
 This asks whether the code is self-consistent -- the questions a bad chunker
 would fail silently. It caught two real defects: units four times over the token
@@ -19,6 +27,8 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+
+import pymupdf
 
 import corpus
 
@@ -84,6 +94,25 @@ def main() -> int:
     check("pages within budget pass through unchanged", not altered, str(altered[:3]))
     check("no character lost from any page", not lost, str(lost[:3]))
 
+    print()
+    print("E. PDF COVERAGE (does the corpus contain the whole manual?)")
+    absent, image_only = [], 0
+    for doc in corpus.doc_ids():
+        pdf = pymupdf.open(f"data/raw/{doc}.pdf")
+        for i in range(pdf.page_count):
+            if (doc, i + 1) in present:
+                continue
+            page = pdf[i]
+            if page.get_text("text").strip():
+                absent.append((doc, i + 1))
+            elif page.get_images(full=True) or page.get_drawings():
+                image_only += 1
+        pdf.close()
+    check("no page with extractable text missing from the corpus",
+          not absent, f"{len(absent)} missing: {absent[:5]}")
+    print(f"  (image-only pages, no text layer, unavoidable: {image_only})")
+    recovered = sum(u.extraction == "raw_fallback" for u in pages)
+    print(f"  (pages recovered by the raw-text fallback: {recovered})")
     print(f"\n{len(pages)} page units, {len(chunks)} para512 units")
     print("RESULT:", "all checks passed" if not failures
           else f"{len(failures)} failed: {failures}")

@@ -40,10 +40,7 @@
     "min_pages": 13,
     "url": "https://www.dyson.com/content/dam/dyson/maintenance/user-guides/en_anz/vacuums/ANZ_620d_dyson-v12-detect-slim_user-manual.pdf",
     "scoring": "full",
-    "note": "Correct manual and correct pagination -- 17 of 25 gold snippets land on their gold page. The 8 misses are a parsing limit, not a label error: this is a 13-page mostly-diagram guide (median 99 tokens/page, the sparsest in the corpus) and pymupdf4llm cannot read image content, leaving one gold page blank. Those questions are unanswerable from extracted text for every method equally. Kept at scoring=full; the verification FAIL is an accepted, documented limitation.",
-    "known_unreachable_pages": [
-      7
-    ]
+    "note": "Correct manual and correct pagination: 21 of 25 gold snippets land on their gold page. Page 7 was initially missing from the corpus because pymupdf4llm renders it empty despite 2110 characters of extractable text; it is recovered by the raw-text fallback in parse_manuals.py, which raised this manual from 68% to 84%. The 4 remaining misses are in a 13-page mostly-diagram guide (median 99 tokens/page, the sparsest in the corpus)."
   },
   {
     "doc_id": "electrolux_oven",

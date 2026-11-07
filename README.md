@@ -30,19 +30,28 @@ versions are pinned in `requirements.txt` to those in the dataset authors'
 lockfile, and `data/processed/` follows their path convention so their
 `retrieval_benchmark.py` can be run against this corpus unmodified.
 
+**One deliberate deviation.** The authors drop any page `pymupdf4llm` renders
+empty. On 20 pages across 6 manuals that discards text PyMuPDF extracts fine --
+`dyson_v12` page 7 alone holds 2110 characters and is the gold page for 4 scored
+questions. Those pages are recovered by raw text extraction and tagged
+`extraction: "raw_fallback"`. The change is strictly additive: it adds reachable
+pages and never shifts a page number. Filter to `extraction == "pymupdf4llm"` to
+reproduce the authors' corpus exactly. Recovering them raised verification from
+94.1% to 95.4% and moved `dyson_v12` from fail to pass.
+
 **Verification.** `verify_parse.py` checks that every gold page is present, that
 blank-page ratio and tokens per page clear the authors' own thresholds, and that
 each gold answer snippet is found on its gold page. The snippet check is scored
 only on rows the benchmark flags `passed_strict_check` *and* that have a gold
-page -- 307 rows across the scoring-eligible manuals, since all 100 unanswerable
-rows pass that flag trivially. Result: **289/307 = 94.1%**.
+page -- 307 rows across the scoring-eligible manuals, since all unanswerable
+rows pass that flag trivially. Result: **293/307 = 95.4%**.
 
 **Retrieval units.** `corpus.load_units(unit=...)` provides two:
 
 | unit | count | over 512 tokens | corpus tokens truncated |
 |---|---|---|---|
-| `page` | 2035 | 537 (26.4%) | 30.9% |
-| `para512` | 3020 | 0 (0.0%) | 0.0% |
+| `page` | 2055 | 537 (26.1%) | 30.8% |
+| `para512` | 3040 | 0 (0.0%) | 0.0% |
 
 `page` is the benchmark's own unit, used to reproduce their numbers. `para512`
 packs a page's blocks into units of at most 512 tokens -- the limit of

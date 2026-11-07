@@ -159,6 +159,7 @@ class Unit:
     doc_id: str  # manual name, without the .pdf suffix
     page_num: int  # physical PDF page, 1-based, matching the gold labels
     text: str
+    extraction: str = "pymupdf4llm"  # or "raw_fallback" -- see parse_manuals.py
 
 
 def doc_ids() -> list[str]:
@@ -177,7 +178,12 @@ def _pages(doc: str):
 
 
 def load_units(docs: list[str] | None = None, unit: str = "page") -> list[Unit]:
-    """Retrieval units for `docs` (default: every parsed manual)."""
+    """Retrieval units for `docs` (default: every parsed manual).
+
+    Units carry `extraction`, which is "raw_fallback" on the pages pymupdf4llm
+    rendered empty and parse_manuals.py recovered with raw text extraction.
+    Filter those out to reproduce the authors' corpus exactly.
+    """
     if unit not in ("page", "para512"):
         raise ValueError(f"unknown unit {unit!r}; use 'page' or 'para512'")
 
@@ -185,11 +191,12 @@ def load_units(docs: list[str] | None = None, unit: str = "page") -> list[Unit]:
     for doc in doc_ids() if docs is None else docs:
         for row in _pages(doc):
             page, text = row["page_num"], row["markdown_content"]
+            how = row.get("extraction", "pymupdf4llm")
             if unit == "page":
-                units.append(Unit(f"{doc}:p{page}", doc, page, text))
+                units.append(Unit(f"{doc}:p{page}", doc, page, text, how))
             else:
                 for i, chunk in enumerate(pack_page(text)):
-                    units.append(Unit(f"{doc}:p{page}:c{i}", doc, page, chunk))
+                    units.append(Unit(f"{doc}:p{page}:c{i}", doc, page, chunk, how))
     return units
 
 
