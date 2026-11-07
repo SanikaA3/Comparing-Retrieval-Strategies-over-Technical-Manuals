@@ -1,0 +1,8 @@
+# Source PDFs: ~200 MB, reproducible from manuals.json + manifest.json
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

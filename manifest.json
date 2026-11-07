@@ -1,0 +1,198 @@
+[
+  {
+    "doc_id": "apple_watch",
+    "name": "Apple Watch User Guide (watchOS 8)",
+    "min_pages": 287,
+    "status": "ok",
+    "source": "wayback:20250528121729",
+    "pages": 292,
+    "bytes": 19437432,
+    "sha256": "f1cbead3b2c8905c523ee4f288fb992a6efd7df07ab603e42c90eb15521582e7"
+  },
+  {
+    "doc_id": "bosch_oven",
+    "name": "Bosch Oven (9001011473_B)",
+    "min_pages": 26,
+    "status": "ok",
+    "source": "live",
+    "pages": 48,
+    "bytes": 3664097,
+    "sha256": "deba15517b09d3817adf14f4b0eedefb7d33b2db8d7c53c14a6ad7f04411d095"
+  },
+  {
+    "doc_id": "dell_coffeemaker",
+    "name": "Dell Latitude L400 Service Manual",
+    "min_pages": 36,
+    "status": "ok",
+    "source": "live",
+    "pages": 44,
+    "bytes": 2844141,
+    "sha256": "dc611e672db0c7f08312a616de2a0295041b24080f854249fa08f2167067bb90"
+  },
+  {
+    "doc_id": "dewalt_saw",
+    "name": "DeWalt DWE574/575/575SB Circular Saw",
+    "min_pages": 12,
+    "status": "ok",
+    "source": "wayback:20250716083900",
+    "pages": 32,
+    "bytes": 7408358,
+    "sha256": "2afcc9b7575de9d23ed0860799ccfd641ab778182cbc9e3f7368c72b2384d652"
+  },
+  {
+    "doc_id": "dji_mavic_pro",
+    "name": "DJI Mavic Pro User Manual V2.0",
+    "min_pages": 63,
+    "status": "ok",
+    "source": "wayback:20250211190308",
+    "pages": 64,
+    "bytes": 16984796,
+    "sha256": "a52d0c23df82e0daa5676e494b3c47f98e949aa0796e552fc78a5d14120a8754"
+  },
+  {
+    "doc_id": "dyson_v12",
+    "name": "Dyson V12 Detect Slim (ANZ)",
+    "min_pages": 13,
+    "status": "ok",
+    "source": "wayback:20240529084224",
+    "pages": 13,
+    "bytes": 42135888,
+    "sha256": "a6b251962f92705fb91803ed73c0fa9745908f5e359a369e421f1b4e389c350d"
+  },
+  {
+    "doc_id": "electrolux_oven",
+    "name": "Electrolux Oven (E4RM3Q)",
+    "min_pages": 37,
+    "status": "ok",
+    "source": "live",
+    "pages": 64,
+    "bytes": 1659508,
+    "sha256": "7cc54aaa347a3fd29ef59668f149d900ae4cb0bd93a3d700ee6b67778563a701"
+  },
+  {
+    "doc_id": "ford_mach_e",
+    "name": "2025 Ford Mustang Mach-E Owner's Manual",
+    "min_pages": 320,
+    "status": "ok",
+    "source": "wayback:20250822150928",
+    "pages": 500,
+    "bytes": 10244692,
+    "sha256": "a79cabf0c579754768fe15f5e2522781456a1790e5530426415b20ffb90bfdea"
+  },
+  {
+    "doc_id": "heat_pump_dryer",
+    "name": "Miele Heat Pump Dryer (11365160)",
+    "min_pages": 79,
+    "status": "ok",
+    "source": "cached",
+    "pages": 88,
+    "bytes": 5583990,
+    "sha256": "ddcbc8a1794b2ab8412e69a8583bef5fc3a63a98753a5ddcc37ceaa990a9ff92"
+  },
+  {
+    "doc_id": "hilti_hammer",
+    "name": "Hilti TE 60-04 (PUB 5277961)",
+    "min_pages": 17,
+    "status": "failed"
+  },
+  {
+    "doc_id": "laptop_lenovo_tc_x1",
+    "name": "Lenovo ThinkCentre X1 User Guide",
+    "min_pages": 54,
+    "status": "ok",
+    "source": "live",
+    "pages": 86,
+    "bytes": 7351097,
+    "sha256": "26a5ecd0ad4c911b99479a465c8b8989eddeecba4cece8a5bcdf4b11e785cd55"
+  },
+  {
+    "doc_id": "lg_home_theater",
+    "name": "LG LFD750 Owner's Manual",
+    "min_pages": 28,
+    "status": "ok",
+    "source": "live",
+    "pages": 29,
+    "bytes": 982215,
+    "sha256": "dc76004f33df74df03be98fd8847977b728dfdd1e600e1351721e526dbf4460a"
+  },
+  {
+    "doc_id": "makita_drill",
+    "name": "Makita XFD12 (885510-943)",
+    "min_pages": 9,
+    "status": "ok",
+    "source": "cached",
+    "pages": 20,
+    "bytes": 3813669,
+    "sha256": "6ad99323929ba0e201760c26419d08561b91abf7ba3886463d22fb826c1d6af6"
+  },
+  {
+    "doc_id": "miele_dishwasher",
+    "name": "Miele Dishwasher (11200110)",
+    "min_pages": 117,
+    "status": "ok",
+    "source": "cached",
+    "pages": 120,
+    "bytes": 3321510,
+    "sha256": "2e88b522290ff4936677b8fa88035581261781754291fe1da72bd763a07adcad"
+  },
+  {
+    "doc_id": "nintendo_2ds_xl",
+    "name": "Nintendo 2DS XL Operations Manual",
+    "min_pages": 31,
+    "status": "ok",
+    "source": "live",
+    "pages": 32,
+    "bytes": 11407833,
+    "sha256": "19ca6be2339a2165ffe170194488b597094972cd8eff1557576074fc2533f09f"
+  },
+  {
+    "doc_id": "omron_monitor",
+    "name": "Omron HEM-7200-E",
+    "min_pages": 21,
+    "status": "ok",
+    "source": "live",
+    "pages": 26,
+    "bytes": 1452835,
+    "sha256": "b25a517b59a31826f3b51107ff2b831a09387e19d9efdc264f3f402de982a8d3"
+  },
+  {
+    "doc_id": "prusa_3d-printer",
+    "name": "Prusa MK4S/MK3.9S Handbook 1.01 EN",
+    "min_pages": 62,
+    "status": "ok",
+    "source": "wayback:20250627165345",
+    "pages": 66,
+    "bytes": 44157299,
+    "sha256": "a3cb4a3c1b2603766d1dcc2e1f610dfa340a7115663e4ce6791b5b26ff81c6da"
+  },
+  {
+    "doc_id": "samsung_phone_zfold",
+    "name": "Samsung Galaxy Z Fold5/Flip5 (AT&T, OS13)",
+    "min_pages": 162,
+    "status": "ok",
+    "source": "wayback:20250802143223",
+    "pages": 172,
+    "bytes": 9550024,
+    "sha256": "c30919dd64026bb49a13ab9132f573dd56080f20ad74e9f040f85aa756256825"
+  },
+  {
+    "doc_id": "spot_boston_dynamics",
+    "name": "Boston Dynamics Spot User Manual",
+    "min_pages": 52,
+    "status": "ok",
+    "source": "wayback:20250624030130",
+    "pages": 53,
+    "bytes": 8598027,
+    "sha256": "f1cc57eef8c51cfd097b9093f7ceee16237f7905018b9e93135815cdd5370621"
+  },
+  {
+    "doc_id": "tesla_model_s",
+    "name": "Tesla Model S Owner's Manual",
+    "min_pages": 289,
+    "status": "ok",
+    "source": "wayback:20250407161452",
+    "pages": 300,
+    "bytes": 8570801,
+    "sha256": "4c6a047dec17ddc6575678884d3696ce66164fd0e38f17c85a2397d6b9429d80"
+  }
+]

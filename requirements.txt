@@ -1,0 +1,6 @@
+# Parser versions pinned to the dataset authors' uv.lock so our per-page
+# Markdown matches theirs; page alignment with the gold labels depends on it.
+pymupdf4llm==0.0.27
+pymupdf==1.26.5
+requests>=2.32
+pypdf>=6.0

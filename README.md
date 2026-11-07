@@ -5,3 +5,59 @@ Technical manuals often contain important instructions, troubleshooting procedur
 The effectiveness of a RAG system depends on how well its retrieval component finds the relevant information. Sparse methods such as BM25 rank passages by lexical overlap with the query which suits things like model numbers and error codes found in manuals \citep{robertson-zaragoza-2009-bm25}. Dense retrieval encodes queries and chunks as vector embeddings and retrieves content using semantic similarity which helps when a question is worded differently from the manual \citep{karpukhin-etal-2020-dense}, and the two can be combined through rank fusion \citep{cormack-etal-2009-rrf}. Cross encoder reranking adds a second retrieval stage where the initially retrieved passages are reevaluated based on how relevant they are to the query thus allowing the most relevant passages to be prioritized \citep{nogueira-cho-2019-passage}. Contextual retrieval instead adds document specific context to each individual chunk before retrieval helping preserve information that might have been lost when long documents are divided into smaller sections \citep{conti-etal-2025-context, anthropic-2024-contextual}. 
 
 Each of these different retrieval strategies may have different levels of effectiveness when applied to technical manuals where exact terminology, long documents, and chunk boundaries all affect retrieval. Thus, we study them on TechManualQA-700 \citep{duricic-2025-techmanualqa}, a benchmark of questions over technical manuals. We keep the underlying language model the same while comparing the retrieval approaches and baselines where we evaluate their impact on retrieval quality and answer quality.
+
+## Data pipeline
+
+Four scripts, run in order. Each is idempotent and caches its output.
+
+```bash
+pip install -r requirements.txt
+python fetch_manuals.py    # PDFs      -> data/raw/,       manifest.json
+python parse_manuals.py    # page text -> data/processed/, parse_stats.json
+python verify_parse.py     # gates     -> reports/parse_verification.md
+python corpus.py           # self-test: unit and question counts
+```
+
+`manuals.json` is the registry: one entry per manual with its source URL, the
+minimum page count implied by the benchmark's gold labels, and its scoring
+eligibility. `corpus.py` is the only module later stages import.
+
+**Sourcing.** Vendor URLs serve whatever revision is current, and a revised
+manual shifts every page number, which would silently invalidate the gold page
+labels. `fetch_manuals.py` therefore prefers an Internet Archive snapshot taken
+before the dataset's release (2025-10-22) and falls back to the live URL. Parser
+versions are pinned in `requirements.txt` to those in the dataset authors'
+lockfile, and `data/processed/` follows their path convention so their
+`retrieval_benchmark.py` can be run against this corpus unmodified.
+
+**Verification.** `verify_parse.py` checks that every gold page is present, that
+blank-page ratio and tokens per page clear the authors' own thresholds, and that
+each gold answer snippet is found on its gold page. The snippet check is scored
+only on rows the benchmark flags `passed_strict_check` *and* that have a gold
+page -- 307 rows across the scoring-eligible manuals, since all 100 unanswerable
+rows pass that flag trivially. Result: **289/307 = 94.1%**.
+
+**Retrieval units.** `corpus.load_units(unit=...)` provides two:
+
+| unit | count | over 512 tokens | corpus tokens truncated |
+|---|---|---|---|
+| `page` | 2035 | 537 (26.4%) | 30.9% |
+| `para512` | 3017 | 1 (0.0%) | 0.2% |
+
+`page` is the benchmark's own unit, used to reproduce their numbers. `para512`
+packs a page's blocks into units of at most 512 tokens -- the limit of
+`bge-small-en-v1.5` -- returning a page verbatim when it already fits, so it
+changes only the pages that would otherwise be truncated. Oversized markdown
+tables are split row-wise with the header repeated in every piece. Either way a
+unit belongs to exactly one page, so page provenance is exact.
+
+**Scoring eligibility** (`scoring` in `manuals.json`):
+
+| mode | manuals | questions | reason |
+|---|---|---|---|
+| `full` | 16 | 560 | retrieval and answer metrics |
+| `answers_only` | 1 | 35 | Tesla: correct manual, reflowed pagination |
+| `none` | 3 | 105 | Electrolux, Miele dryer, Hilti: wrong document or edition |
+
+Retrieval metrics use 560 questions; answer metrics use 595. Per-manual reasons
+are recorded in `manuals.json`.
