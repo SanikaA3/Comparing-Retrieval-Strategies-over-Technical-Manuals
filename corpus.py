@@ -139,8 +139,13 @@ def pack_page(text: str) -> list[str]:
     """One page's blocks packed into units of at most TARGET_TOKENS.
 
     A page already within budget is returned verbatim, so para512 is identical
-    to page granularity wherever no truncation would have occurred.
+    to page granularity wherever no truncation would have occurred. Blank input
+    yields no units at all: an empty string in a retrieval index is worse than
+    useless, since BM25 scores a zero-length document and an embedding of "" is
+    meaningless.
     """
+    if not text.strip():
+        return []
     if token_len(text) <= TARGET_TOKENS:
         return [text]
 

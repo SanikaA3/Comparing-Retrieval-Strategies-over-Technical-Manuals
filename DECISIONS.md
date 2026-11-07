@@ -123,8 +123,17 @@ Report them separately. Open-corpus is harder and is contribution (i).
   At `para512` that is 3,020 LLM calls, up 48% from page granularity.
 - **`token_len` is tied to bge-small.** Swap encoders and `TARGET_TOKENS` changes
   meaning; units must be regenerated.
-- **`para512` takes ~24s to build** and is not cached to disk. Fine on demand; only
-  materialise it if it becomes a bottleneck.
+- **`para512` takes ~25s to build** and is not cached to disk. The packer re-tokenizes
+  the growing candidate on every step, which measures as 36,972 tokenizer calls over
+  23.4M characters against a 3.2M-character corpus -- a 7.2x overhead. That was left
+  deliberately: the alternative is to sum per-part token counts as a conservative
+  bound, which is correct only if you reason carefully about special tokens and
+  subword merging, and it trades exact packing for subtle packing to save under a
+  minute on a one-time step. If it ever becomes a bottleneck -- say a sweep rebuilding
+  units repeatedly -- cache the unit list keyed by `unit_id` rather than making the
+  packer approximate.
+- **`corpus.page_index()` has no caller yet.** It exists for Week 9's B2 oracle
+  condition: `page_index()[(doc, gold_page)]` is the whole of B2's context retrieval.
 - **Some pages exist only via the raw-text fallback.** `pymupdf4llm` renders 20 pages
   across 6 manuals as empty despite holding extractable text -- `dyson_v12` page 7
   alone has 2110 characters and is the gold page for 4 scored questions.
