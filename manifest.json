@@ -91,9 +91,13 @@
   },
   {
     "doc_id": "hilti_hammer",
-    "name": "Hilti TE 60-04 (PUB 5277961)",
+    "name": "Hilti TE 60 / TE 60-ATC Operating Instructions (replacement edition)",
     "min_pages": 17,
-    "status": "failed"
+    "status": "ok",
+    "source": "local",
+    "pages": 19,
+    "bytes": 1340614,
+    "sha256": "1a17d0cd0178e44d3a134b1711e3ad8ee7823e6636cbe4e03f282bfe4d200ae7"
   },
   {
     "doc_id": "laptop_lenovo_tc_x1",

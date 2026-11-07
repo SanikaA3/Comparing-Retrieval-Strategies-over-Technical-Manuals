@@ -92,12 +92,15 @@ def acquire(manual: dict) -> dict:
     dest = RAW_DIR / f"{doc_id}.pdf"
     stub = {"doc_id": doc_id, "name": manual["name"], "min_pages": need}
 
-    if url is None:
-        return {**stub, "status": "no_url"}
-
+    # Check for an existing file first, so a manual placed here by hand -- some
+    # have no reachable URL at all -- still gets its hash and page count
+    # recorded in the manifest.
     cached = page_count(dest) if dest.exists() else None
     if cached is not None and cached >= need:
-        return describe(doc_id, manual, "cached", dest, cached)
+        return describe(doc_id, manual, "cached" if url else "local", dest, cached)
+
+    if url is None:
+        return {**stub, "status": "no_url"}
 
     for source, candidate in [*snapshot_urls(url), ("live", url)]:
         label = source if source == "live" else f"wayback:{source}"

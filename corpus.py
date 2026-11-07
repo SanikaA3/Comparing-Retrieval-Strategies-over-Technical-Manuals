@@ -37,7 +37,14 @@ TOKENIZER = "BAAI/bge-small-en-v1.5"
 
 _BLOCK_BREAK = re.compile(r"\n\s*\n")
 _SENTENCE_END = re.compile(r"(?<=[.!?;:])\s+")
+_LINE_BREAK = re.compile(r"<br\s*/?>", re.I)
 _WHITESPACE = re.compile(r"\s+")
+
+# Delimiters tried in order when a single block must be forced to fit, paired
+# with the text used to rejoin so no content is altered. <br> matters because
+# pymupdf4llm renders table cells with <br> and no surrounding spaces, so some
+# blocks have no whitespace to split on at all.
+_FALLBACKS = ((_SENTENCE_END, " "), (_LINE_BREAK, "<br>"), (_WHITESPACE, " "))
 
 
 @lru_cache(maxsize=1)
@@ -77,23 +84,27 @@ def _pack(parts: list[str], prefix: str, joiner: str) -> list[str]:
 def _fit(text: str, prefix: str = "") -> list[str]:
     """Force `text` into pieces that fit, using ever finer delimiters.
 
-    Needed because pymupdf4llm sometimes flattens an entire table into a single
-    row, which row-wise splitting cannot divide. Falls back to sentence ends and
-    then to whitespace. A piece with no usable delimiter is returned whole and
-    the encoder truncates it, which is unavoidable.
+    Needed because pymupdf4llm sometimes flattens a whole table into one row,
+    which row-wise splitting cannot divide. Returns the first split where every
+    piece fits; if none fully succeeds, returns the finest split reached rather
+    than the unsplit original, since a partly reduced block still beats one
+    oversized one. A piece with no usable delimiter is irreducible and the
+    encoder truncates it.
     """
     if token_len(prefix + text) <= TARGET_TOKENS:
         return [prefix + text]
-    for delimiter in (_SENTENCE_END, _WHITESPACE):
-        parts = delimiter.split(text)
+
+    best = [prefix + text]
+    for delimiter, joiner in _FALLBACKS:
+        parts = [p for p in delimiter.split(text) if p]
         if len(parts) < 2:
             continue
-        pieces = _pack(parts, prefix, " ")
+        pieces = _pack(parts, prefix, joiner)
+        if max(token_len(p) for p in pieces) < max(token_len(b) for b in best):
+            best = pieces
         if all(token_len(p) <= TARGET_TOKENS for p in pieces):
             return pieces
-    return [prefix + text]
-
-
+    return best
 def split_block(block: str) -> list[str]:
     """Break one oversized block into pieces of at most TARGET_TOKENS.
 
@@ -140,7 +151,6 @@ def pack_page(text: str) -> list[str]:
         pieces.extend(split_block(block) if token_len(block) > TARGET_TOKENS
                       else [block])
     return _pack(pieces, "", "\n\n")
-
 
 @dataclass(frozen=True)
 class Unit:

@@ -14,8 +14,8 @@ Four scripts, run in order. Each is idempotent and caches its output.
 pip install -r requirements.txt
 python fetch_manuals.py    # PDFs      -> data/raw/,       manifest.json
 python parse_manuals.py    # page text -> data/processed/, parse_stats.json
-python verify_parse.py     # gates     -> reports/parse_verification.md
-python corpus.py           # self-test: unit and question counts
+python verify_parse.py     # corpus vs gold labels -> reports/parse_verification.md
+python audit_corpus.py     # internal invariants of the corpus and units
 ```
 
 `manuals.json` is the registry: one entry per manual with its source URL, the
@@ -42,14 +42,21 @@ rows pass that flag trivially. Result: **289/307 = 94.1%**.
 | unit | count | over 512 tokens | corpus tokens truncated |
 |---|---|---|---|
 | `page` | 2035 | 537 (26.4%) | 30.9% |
-| `para512` | 3017 | 1 (0.0%) | 0.2% |
+| `para512` | 3020 | 0 (0.0%) | 0.0% |
 
 `page` is the benchmark's own unit, used to reproduce their numbers. `para512`
 packs a page's blocks into units of at most 512 tokens -- the limit of
 `bge-small-en-v1.5` -- returning a page verbatim when it already fits, so it
 changes only the pages that would otherwise be truncated. Oversized markdown
-tables are split row-wise with the header repeated in every piece. Either way a
-unit belongs to exactly one page, so page provenance is exact.
+tables are split row-wise with the header repeated in every piece; a table
+pymupdf4llm has flattened into a single row falls back to splitting on sentence
+ends, then `<br>`, then whitespace. Either way a unit belongs to exactly one
+page, so page provenance is exact.
+
+`audit_corpus.py` checks the invariants this relies on: unit ids unique, every
+unit mapped to an existing page, every page yielding at least one unit, every
+unit within budget, pages within budget passing through unchanged, and no
+character lost. Documented exceptions live in `manuals.json`.
 
 **Scoring eligibility** (`scoring` in `manuals.json`):
 
