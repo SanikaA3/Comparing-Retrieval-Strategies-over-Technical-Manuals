@@ -1,0 +1,182 @@
+[
+  {
+    "doc_id": "apple_watch",
+    "pdf_pages": 292,
+    "pages_written": 292,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 259.2
+  },
+  {
+    "doc_id": "bosch_oven",
+    "pdf_pages": 48,
+    "pages_written": 46,
+    "blank_pages": 2,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.042,
+    "avg_tokens_per_page": 421.2
+  },
+  {
+    "doc_id": "dell_coffeemaker",
+    "pdf_pages": 44,
+    "pages_written": 42,
+    "blank_pages": 2,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.045,
+    "avg_tokens_per_page": 211.6
+  },
+  {
+    "doc_id": "dewalt_saw",
+    "pdf_pages": 32,
+    "pages_written": 31,
+    "blank_pages": 1,
+    "raw_fallback_pages": 3,
+    "blank_ratio": 0.031,
+    "avg_tokens_per_page": 815.8
+  },
+  {
+    "doc_id": "dji_mavic_pro",
+    "pdf_pages": 64,
+    "pages_written": 64,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 213.5
+  },
+  {
+    "doc_id": "dyson_v12",
+    "pdf_pages": 13,
+    "pages_written": 13,
+    "blank_pages": 0,
+    "raw_fallback_pages": 2,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 136.2
+  },
+  {
+    "doc_id": "electrolux_oven",
+    "pdf_pages": 64,
+    "pages_written": 62,
+    "blank_pages": 2,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.031,
+    "avg_tokens_per_page": 111.6
+  },
+  {
+    "doc_id": "ford_mach_e",
+    "pdf_pages": 500,
+    "pages_written": 497,
+    "blank_pages": 3,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.006,
+    "avg_tokens_per_page": 90.1
+  },
+  {
+    "doc_id": "heat_pump_dryer",
+    "pdf_pages": 88,
+    "pages_written": 87,
+    "blank_pages": 1,
+    "raw_fallback_pages": 10,
+    "blank_ratio": 0.011,
+    "avg_tokens_per_page": 173.5
+  },
+  {
+    "doc_id": "hilti_hammer",
+    "pdf_pages": 19,
+    "pages_written": 19,
+    "blank_pages": 0,
+    "raw_fallback_pages": 3,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 298.3
+  },
+  {
+    "doc_id": "laptop_lenovo_tc_x1",
+    "pdf_pages": 86,
+    "pages_written": 84,
+    "blank_pages": 2,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.023,
+    "avg_tokens_per_page": 296.2
+  },
+  {
+    "doc_id": "lg_home_theater",
+    "pdf_pages": 29,
+    "pages_written": 29,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 352.3
+  },
+  {
+    "doc_id": "makita_drill",
+    "pdf_pages": 20,
+    "pages_written": 20,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 383.9
+  },
+  {
+    "doc_id": "miele_dishwasher",
+    "pdf_pages": 120,
+    "pages_written": 120,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 183.6
+  },
+  {
+    "doc_id": "nintendo_2ds_xl",
+    "pdf_pages": 32,
+    "pages_written": 32,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 373.2
+  },
+  {
+    "doc_id": "omron_monitor",
+    "pdf_pages": 26,
+    "pages_written": 26,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 42.6
+  },
+  {
+    "doc_id": "prusa_3d-printer",
+    "pdf_pages": 66,
+    "pages_written": 66,
+    "blank_pages": 0,
+    "raw_fallback_pages": 1,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 262.8
+  },
+  {
+    "doc_id": "samsung_phone_zfold",
+    "pdf_pages": 172,
+    "pages_written": 172,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 176.3
+  },
+  {
+    "doc_id": "spot_boston_dynamics",
+    "pdf_pages": 53,
+    "pages_written": 53,
+    "blank_pages": 0,
+    "raw_fallback_pages": 1,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 178.3
+  },
+  {
+    "doc_id": "tesla_model_s",
+    "pdf_pages": 300,
+    "pages_written": 300,
+    "blank_pages": 0,
+    "raw_fallback_pages": 0,
+    "blank_ratio": 0.0,
+    "avg_tokens_per_page": 463.8
+  }
+]

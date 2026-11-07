@@ -1,0 +1,147 @@
+[
+  {
+    "doc_id": "apple_watch",
+    "name": "Apple Watch User Guide (watchOS 8)",
+    "min_pages": 287,
+    "url": "https://help.apple.com/pdf/watch/8/en_US/apple-watch-user-guide-watchos8.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "bosch_oven",
+    "name": "Bosch Oven (9001011473_B)",
+    "min_pages": 26,
+    "url": "https://media3.bosch-home.com/Documents/9001011473_B.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "dell_coffeemaker",
+    "name": "Dell Latitude L400 Service Manual",
+    "min_pages": 36,
+    "url": "https://dl.dell.com/manuals/all-products/esuprt_laptop/esuprt_latitude_laptop/latitude-l400_service%20manual_en-us.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "dewalt_saw",
+    "name": "DeWalt DWE574/575/575SB Circular Saw",
+    "min_pages": 12,
+    "url": "https://www.dewalt.com/GLOBALBOM/QU/DWE575/1/Instruction_Manual/EN/NA477368_DWE574_DWE575_DWE575SB_T1__NA.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "dji_mavic_pro",
+    "name": "DJI Mavic Pro User Manual V2.0",
+    "min_pages": 63,
+    "url": "https://dl.djicdn.com/downloads/mavic/Mavic+Pro+User+Manual+V2.0-.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "dyson_v12",
+    "name": "Dyson V12 Detect Slim (ANZ)",
+    "min_pages": 13,
+    "url": "https://www.dyson.com/content/dam/dyson/maintenance/user-guides/en_anz/vacuums/ANZ_620d_dyson-v12-detect-slim_user-manual.pdf",
+    "scoring": "full",
+    "note": "Correct manual and correct pagination: 21 of 25 gold snippets land on their gold page. Page 7 was initially missing from the corpus because pymupdf4llm renders it empty despite 2110 characters of extractable text; it is recovered by the raw-text fallback in parse_manuals.py, which raised this manual from 68% to 84%. The 4 remaining misses are in a 13-page mostly-diagram guide (median 99 tokens/page, the sparsest in the corpus)."
+  },
+  {
+    "doc_id": "electrolux_oven",
+    "name": "Electrolux Oven (E4RM3Q)",
+    "min_pages": 37,
+    "url": "https://api.electrolux-medialibrary.com/asset/4b56e9de-8538-42a2-89b5-709504fc7cc4/E4RM3Q/a1f348c3-47b1-4fa0-bec6-7ddf9cc5aef4/PDF/a1f348c3-47b1-4fa0-bec6-7ddf9cc5aef4.pdf",
+    "scoring": "none",
+    "note": "Same oven, different edition: gold pages map proportionally (5->8, 7->11, 10->17) and 14 of 28 gold snippets are absent entirely. No archive snapshot exists."
+  },
+  {
+    "doc_id": "ford_mach_e",
+    "name": "2025 Ford Mustang Mach-E Owner's Manual",
+    "min_pages": 320,
+    "url": "https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2025_CX727_MachE_Owner_Manual_ENG_v1.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "heat_pump_dryer",
+    "name": "Miele Heat Pump Dryer (11365160)",
+    "min_pages": 79,
+    "url": "https://www.miele.com.cy/images/stories/virtuemart/product/11365160-000-00_11365160-00.pdf",
+    "scoring": "none",
+    "note": "A different Miele dryer model: 20 of 21 gold snippets appear nowhere in the document. No archive snapshot exists."
+  },
+  {
+    "doc_id": "hilti_hammer",
+    "name": "Hilti TE 60 / TE 60-ATC Operating Instructions (replacement edition)",
+    "min_pages": 17,
+    "url": null,
+    "note": "Benchmark questions target the TE 60-04 edition (PUB 5277961), no longer available from Hilti or the Internet Archive. This TE 60 / TE 60-ATC edition matched 1/24 gold snippets.",
+    "scoring": "none"
+  },
+  {
+    "doc_id": "laptop_lenovo_tc_x1",
+    "name": "Lenovo ThinkCentre X1 User Guide",
+    "min_pages": 54,
+    "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/tc_x1_ug_en.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "lg_home_theater",
+    "name": "LG LFD750 Owner's Manual",
+    "min_pages": 28,
+    "url": "https://research.encompass.com/ZEN/om/LFD750.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "makita_drill",
+    "name": "Makita XFD12 (885510-943)",
+    "min_pages": 9,
+    "url": "https://cdn.makitatools.com/apps/cms/doc/prod/XFD/e2dc6a61-63d3-4455-b4dc-940ffa84e99d_XFD12_IM_885510-943.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "miele_dishwasher",
+    "name": "Miele Dishwasher (11200110)",
+    "min_pages": 117,
+    "url": "https://www.miele.com.cy/images/stories/virtuemart/product/11200110-000-00_11200110-00.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "nintendo_2ds_xl",
+    "name": "Nintendo 2DS XL Operations Manual",
+    "min_pages": 31,
+    "url": "https://files.bbystatic.com/qJXVomkSkcTE%2FsqNxZEBqQ%3D%3D/6d6f5044-956b-42b8-96dd-d5a315cc389c.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "omron_monitor",
+    "name": "Omron HEM-7200-E",
+    "min_pages": 21,
+    "url": "https://medaval.ie/docs/manuals/Omron-HEM-7200-E-Manual.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "prusa_3d-printer",
+    "name": "Prusa MK4S/MK3.9S Handbook 1.01 EN",
+    "min_pages": 62,
+    "url": "https://www.prusa3d.com/downloads/manual/prusa3d_manual_mk4s_mk39s_101_en.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "samsung_phone_zfold",
+    "name": "Samsung Galaxy Z Fold5/Flip5 (AT&T, OS13)",
+    "min_pages": 162,
+    "url": "https://www.att.com/scmsassets/support/wireless/sam-f946-f731-en-um-os13-072723-final.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "spot_boston_dynamics",
+    "name": "Boston Dynamics Spot User Manual",
+    "min_pages": 52,
+    "url": "https://static.generation-robots.com/media/user-manual-spot-boston-dynamics-en.pdf",
+    "scoring": "full"
+  },
+  {
+    "doc_id": "tesla_model_s",
+    "name": "Tesla Model S Owner's Manual",
+    "min_pages": 289,
+    "url": "https://www.tesla.com/ownersmanual/models/en_us/Owners_Manual.pdf",
+    "scoring": "answers_only",
+    "note": "Correct manual -- every gold snippet is present (0 absent) -- but reflowed: offsets run 0, +1, +1, 0, 0, so no constant shift can be corrected for. Page labels are unreliable, so this manual is excluded from retrieval metrics but kept for answer-quality metrics, which do not use page labels. Best of 5 archive snapshots scored 3/6."
+  }
+]
