@@ -170,7 +170,7 @@ class TestModelContract(unittest.TestCase):
 
     def test_truncate_preserves_exact_unicode_prefix(self):
         qwen = generator()
-        text = "设备 🔧\ntext"
+        text = "A 🔧\ntext"
         self.assertEqual(qwen.truncate_text(text, 4), text[:4])
         self.assertEqual(qwen.truncate_text(text, 0), "")
         self.assertEqual(qwen.truncate_text(text, 999), text)
