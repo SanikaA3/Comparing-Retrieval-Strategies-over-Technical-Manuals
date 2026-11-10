@@ -62,6 +62,8 @@ class JudgeRunConfig:
     num_beams: int = 1
     quantization: str | None = None
     input_mode: str = DEFAULT_INPUT_MODE
+    device: str | None = None
+    dtype: str | None = None
 
     def __post_init__(self) -> None:
         for name in ("model_id", "revision", "input_mode"):
@@ -87,11 +89,21 @@ class JudgeRunConfig:
             self.quantization, str
         ):
             raise TypeError("quantization must be a string or None")
+        if self.device not in (None, "cuda", "cpu"):
+            raise ValueError("device must be cuda or cpu")
+        if self.dtype not in (None, "bfloat16", "float16", "float32"):
+            raise ValueError("dtype must be bfloat16, float16, or float32")
 
     def cache_configuration(self) -> dict[str, Any]:
         """Return the complete configuration represented in cache keys."""
+        configuration = asdict(self)
+        # Preserve compatibility with old no-options checkpoints; explicit
+        # runtime changes must invalidate scores instead of reusing them.
+        for name in ("device", "dtype"):
+            if configuration[name] is None:
+                configuration.pop(name)
         return {
-            **asdict(self),
+            **configuration,
             "tokenizer_revision": self.tokenizer_revision or self.revision,
             "prompt_version": PROMPT_VERSION,
             "prompt_hash": judge_prompt_hash(),

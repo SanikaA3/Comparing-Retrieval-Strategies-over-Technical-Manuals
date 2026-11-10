@@ -1,5 +1,11 @@
 # Comparing-Retrieval-Strategies-over-Technical-Manuals
 
+**Task 3 ready-to-run extension:** start with [START_HERE_ZH.md](START_HERE_ZH.md).
+It adds B0/B1/B2 answer generation, GPU configuration, resumable checkpoints,
+common-population evaluation and result summaries. Current scored retrieval
+population is 480 answerable questions; 560 below includes 80 unanswerable
+questions that do not enter Recall/MRR. Main answer evaluation uses 595 questions.
+
 Technical manuals often contain important instructions, troubleshooting procedures, and other types of information needed to operate complex products or systems. However, prior studies show that users struggle to navigate and find the information they need in manuals especially when dealing with specialized terminology \citep{novick-ward-2006-manual}. Large Language Models provide a way to interact with these types of documents, but they rely on limited information encoded within their model parameters potentially leading to incomplete or inaccurate responses. Retrieval-Augmented Generation (RAG) addresses this by gathering relevant information from an external document collection which it then provides to the LLM as context before it generates its response \citep{lewis-etal-2020-retrieval}.
 
 The effectiveness of a RAG system depends on how well its retrieval component finds the relevant information. Sparse methods such as BM25 rank passages by lexical overlap with the query which suits things like model numbers and error codes found in manuals \citep{robertson-zaragoza-2009-bm25}. Dense retrieval encodes queries and chunks as vector embeddings and retrieves content using semantic similarity which helps when a question is worded differently from the manual \citep{karpukhin-etal-2020-dense}, and the two can be combined through rank fusion \citep{cormack-etal-2009-rrf}. Cross encoder reranking adds a second retrieval stage where the initially retrieved passages are reevaluated based on how relevant they are to the query thus allowing the most relevant passages to be prioritized \citep{nogueira-cho-2019-passage}. Contextual retrieval instead adds document specific context to each individual chunk before retrieval helping preserve information that might have been lost when long documents are divided into smaller sections \citep{conti-etal-2025-context, anthropic-2024-contextual}. 
