@@ -1,6 +1,6 @@
 # Comparing-Retrieval-Strategies-over-Technical-Manuals
 
-**Task 3 ready-to-run extension:** start with [START_HERE_ZH.md](START_HERE_ZH.md).
+**Task 3 ready-to-run extension:** start with [START_HERE.md](START_HERE.md).
 It adds B0/B1/B2 answer generation, GPU configuration, resumable checkpoints,
 common-population evaluation and result summaries. Current scored retrieval
 population is 480 answerable questions; 560 below includes 80 unanswerable
