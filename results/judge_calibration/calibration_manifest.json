@@ -1,0 +1,28 @@
+{
+  "calibration_cases": 20,
+  "calibration_path": "/content/manualqa_task3/repo/evaluation/answer/judge_calibration_cases.jsonl",
+  "completed_judgments": 20,
+  "completion_coverage": {
+    "denominator": 20,
+    "numerator": 20,
+    "value": 1.0
+  },
+  "decoding": {
+    "do_sample": false,
+    "enable_thinking": false,
+    "max_new_tokens": 256,
+    "num_beams": 1
+  },
+  "device": "cuda",
+  "disclaimer": "Synthetic calibration results; proposed human labels are review targets, not independently validated benchmark ground truth.",
+  "dtype": "bfloat16",
+  "failed_judgments": 0,
+  "model_id": "Qwen/Qwen3-8B",
+  "prompt_version": "qwen3-answer-judge-v1-provisional",
+  "provisional_labels": true,
+  "result_type": "synthetic_judge_calibration",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "schema_version": "answer-judge-output-v1",
+  "synthetic": true,
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}
