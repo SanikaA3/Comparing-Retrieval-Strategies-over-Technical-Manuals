@@ -1,0 +1,69 @@
+{
+  "checks_passed": [
+    "All generation and judge evaluations complete",
+    "No duplicate question IDs",
+    "Evaluation answers equal original predictions",
+    "Same common questions across conditions",
+    "Common/primary shared answers and scores agree",
+    "Raw judge and lexical aggregates match original summary",
+    "Unanswerable questions excluded from judge denominators",
+    "Raw input hashes unchanged"
+  ],
+  "correction_type": "post_hoc_rule_based",
+  "counts": {
+    "generated_answers": 2265,
+    "unique_changed_scores": 305,
+    "unique_completed_judgments": 2010,
+    "unique_explicit_refusal_matches": 310,
+    "unique_noncanonical_refusals_documented": 1
+  },
+  "model_inference_performed": false,
+  "noncanonical_refusals_for_review": [
+    {
+      "condition": "b2",
+      "corrected_judge_score": 1,
+      "generated_answer": "The manual does not specify a type of lubricant. I cannot answer this question.",
+      "original_abstention_evaluation": {
+        "ambiguous": false,
+        "detector_version": "abstention-rules-v1",
+        "is_abstention": true,
+        "matched_rule": "source_does_not_specify",
+        "normalized_text": "the manual does not specify a type of lubricant. i cannot answer this question.",
+        "outcome": "over_refusal",
+        "response_classification": "explicit_abstention",
+        "scoring_classification": "explicit_abstention"
+      },
+      "question_id": "makita_drill_Q112",
+      "raw_judge_score": 5,
+      "reference_answer": "cutting lubricant",
+      "rule_matched": true
+    }
+  ],
+  "pass_threshold": 4,
+  "raw_inputs_modified": false,
+  "rule": "For a successful generation on a gold-answerable question with a completed judge score, set the derived score to 1 only when the original abstention evaluator flags is_abstention=true, ambiguous=false, and both response and scoring classifications are explicit_abstention. Keep every other score unchanged. Apply identically to all four conditions.",
+  "schema_version": "explicit-refusal-correction-v1",
+  "script_sha256": "ae17ba77fd1f43cb7a42f97aae5c8537b26d370e675dc513c0405da8012b8e63",
+  "source_sha256": {
+    "evaluation/b0/common/evaluation_manifest.json": "84a5090ab7f1dca1459c28b1570a85ba932362cfce1809ffe7def61953460927",
+    "evaluation/b0/common/per_question.jsonl": "0bbe644c4d2c080500d0479f087b81f726a9ad82202bb94e9abeb690f949cabc",
+    "evaluation/b0/primary/evaluation_manifest.json": "e8c97b38e2bd7814b89174e6603956efef65faf43459cb4b90ec6d939ab79dc3",
+    "evaluation/b0/primary/per_question.jsonl": "6e9ff121ac113ca1a2af2749527bbda5569e59b90f8fcc67f455024f1c25fb2d",
+    "evaluation/b1_open/common/evaluation_manifest.json": "6659cd1ac07e67064d003199f524aa8172de9b8fdcae140c6e6cba2609d6333f",
+    "evaluation/b1_open/common/per_question.jsonl": "e80ea904886462ef3b955658167aa35952c09a3621ffd21e58ba8a4d04936b1d",
+    "evaluation/b1_open/primary/evaluation_manifest.json": "468fc8b11e331863392ca559a4712889c7467993b928942ec092a16ae4568b11",
+    "evaluation/b1_open/primary/per_question.jsonl": "b0baf8e299fe31f40400f8d42c3da44a1b754482e1e92de9da58731b825a9f13",
+    "evaluation/b1_oracle/common/evaluation_manifest.json": "4d94e767983674c6297779f24df0f9232f95b8688649a35e58cc02b6446cd70b",
+    "evaluation/b1_oracle/common/per_question.jsonl": "9c8a8015a21ae45cb918e8ab40e04fa92ea93ab55409b74748db734328985cc5",
+    "evaluation/b1_oracle/primary/evaluation_manifest.json": "7849c3af9a8460ea55d5a859910561eb9b4a99bd118c6775b6001530a50ae4b7",
+    "evaluation/b1_oracle/primary/per_question.jsonl": "ecc8380b3a5ceaa4e0db844c68795f1bc4ea26733346c62316d6fe5dbadd3fe8",
+    "evaluation/b2/common/evaluation_manifest.json": "002f8f62bb8fec63f88a57df47ebe41fcc253beca02747ecd6a6ff32ccac168b",
+    "evaluation/b2/common/per_question.jsonl": "9312c90735326676a90a1af8bfb29ffc0e353c5298775f2e6e8e2f2a22bffbcc",
+    "predictions/b0.jsonl": "95cb2e701dcaad7ea59908db3a48530a569f85eb237eb4524868649e8e2db6ba",
+    "predictions/b1_open.jsonl": "1ed0441e289dd6b40e3349635705ea7f2c6af86fd7d4c9c9e44dbc35842e280a",
+    "predictions/b1_oracle.jsonl": "c9e71d7d1ac4d35576f913194c526496c98e764a9ba681e98102e9de75841774",
+    "predictions/b2.jsonl": "e1c9ac97b9c60e7e4f3da90db299d00d495430e042f7af038fe70bfc0e31d204",
+    "summary.json": "85778cfc0ce921335443becf70802734c72095185cf3c70e8e2396c3f43656ea"
+  },
+  "team_approval_claimed": false
+}

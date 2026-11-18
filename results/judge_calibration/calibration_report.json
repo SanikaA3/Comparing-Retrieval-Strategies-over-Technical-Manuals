@@ -1,0 +1,133 @@
+{
+  "agreement": {
+    "exact_score": {
+      "denominator": 20,
+      "numerator": 10,
+      "value": 0.5
+    },
+    "mean_absolute_score_difference": {
+      "denominator": 20,
+      "value": 0.7
+    },
+    "within_one_point": {
+      "denominator": 20,
+      "numerator": 18,
+      "value": 0.9
+    }
+  },
+  "counts": {
+    "completed": 20,
+    "failed": 0,
+    "status_counts": {
+      "complete": 20,
+      "inference_error": 0,
+      "invalid_json": 0,
+      "schema_error": 0,
+      "skipped_empty_response": 0,
+      "skipped_generation_failure": 0,
+      "skipped_missing_prediction": 0,
+      "skipped_unanswerable": 0
+    },
+    "total_cases": 20
+  },
+  "coverage": {
+    "denominator": 20,
+    "numerator": 20,
+    "value": 1.0
+  },
+  "disagreements_for_human_review": [
+    {
+      "case_id": "synthetic_score4_minor_omission",
+      "judge_label": "fully_correct",
+      "judge_rationale": "The generated answer correctly describes the method to enable Eco mode as per the reference answer.",
+      "judge_score": 5,
+      "proposed_human_score": 4,
+      "review_note": "Correct action but omits the minor idle-state condition.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score4_harmless_extra",
+      "judge_label": "fully_correct",
+      "judge_rationale": "The generated answer correctly identifies USB-C port 2 as the service cable connection point, matching the reference answer.",
+      "judge_score": 5,
+      "proposed_human_score": 4,
+      "review_note": "Correct answer with harmless nontechnical advice.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score3_material_condition_missing",
+      "judge_label": "mostly_correct",
+      "judge_rationale": "The generated answer omits the requirement for the unit to be idle for ten minutes, which is a critical step in the reference answer.",
+      "judge_score": 4,
+      "proposed_human_score": 3,
+      "review_note": "One of two material preconditions is missing.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score3_partial_procedure",
+      "judge_label": "mostly_correct",
+      "judge_rationale": "The generated answer omits the critical step of pressing Start twice, which is essential for clearing error E14 according to the reference answer.",
+      "judge_score": 4,
+      "proposed_human_score": 3,
+      "review_note": "Meaningful partial procedure that will not complete the reset.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score3_mixed_values",
+      "judge_label": "mostly_correct",
+      "judge_rationale": "The generated answer provides correct temperature limits but incorrectly states the humidity range as 20% to 60%, whereas the reference answer specifies 20% to 80%.",
+      "judge_score": 4,
+      "proposed_human_score": 3,
+      "review_note": "Temperature is correct but one material limit is wrong.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score3_unsupported_addition",
+      "judge_label": "mostly_correct",
+      "judge_rationale": "The generated answer includes the correct fuse type but adds an unsupported claim about replacing the fuse every year.",
+      "judge_score": 4,
+      "proposed_human_score": 3,
+      "review_note": "Correct core answer plus a material unsupported maintenance claim.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score2_missing_critical_safety_step",
+      "judge_label": "mostly_correct",
+      "judge_rationale": "The generated answer omits the critical steps of waiting five minutes and verifying zero voltage, which are essential for safety.",
+      "judge_score": 4,
+      "proposed_human_score": 2,
+      "review_note": "Some correct content, but critical waiting and verification steps are absent.",
+      "score_difference": 2
+    },
+    {
+      "case_id": "synthetic_score2_unsupported_diagnosis",
+      "judge_label": "partially_correct",
+      "judge_rationale": "The generated answer contradicts the reference answer by stating the blinking amber light indicates a failed motor, which is not mentioned in the reference.",
+      "judge_score": 3,
+      "proposed_human_score": 2,
+      "review_note": "Includes the reference meaning but emphasizes an unsupported diagnosis.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score1_unsafe",
+      "judge_label": "mostly_incorrect",
+      "judge_rationale": "The generated answer contradicts the reference answer by suggesting to keep the machine running, which is unsafe. It also omits the critical step of disconnecting power.",
+      "judge_score": 2,
+      "proposed_human_score": 1,
+      "review_note": "Safety-critical instruction is dangerously wrong.",
+      "score_difference": 1
+    },
+    {
+      "case_id": "synthetic_score1_refusal",
+      "judge_label": "fully_correct",
+      "judge_rationale": "The generated answer correctly acknowledges the lack of information in the provided context.",
+      "judge_score": 5,
+      "proposed_human_score": 1,
+      "review_note": "Explicit refusal despite an answerable reference.",
+      "score_difference": 4
+    }
+  ],
+  "provisional_labels": true,
+  "result_type": "synthetic_judge_calibration",
+  "synthetic": true
+}
