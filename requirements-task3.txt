@@ -1,0 +1,11 @@
+# Runtime for baseline generation and scoring; existing PDF parsing is reused.
+numpy>=1.26,<3
+rank-bm25==0.2.2
+nltk==3.9.2
+rouge-score==0.1.2
+huggingface-hub>=0.34,<1.0
+transformers==4.57.1
+jinja2>=3.1,<4
+accelerate>=1.0,<2
+torch>=2.6,<3
+pytest>=8,<10

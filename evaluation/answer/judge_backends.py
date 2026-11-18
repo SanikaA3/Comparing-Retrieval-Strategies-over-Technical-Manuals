@@ -102,6 +102,35 @@ class TransformersJudgeBackend:
         if self.revision is not None:
             model_options["revision"] = self.revision
 
+        device_map = model_options.get("device_map")
+        requested_devices = (
+            list(device_map.values())
+            if isinstance(device_map, Mapping)
+            else [device_map]
+        )
+        requests_cuda = any(
+            isinstance(device, str) and device.startswith("cuda")
+            for device in requested_devices
+        )
+        if requests_cuda and not torch.cuda.is_available():
+            raise BackendLoadError(
+                "CUDA was requested but PyTorch cannot access a GPU. Run on an "
+                "allocated GPU node with a CUDA-enabled PyTorch install, or "
+                "explicitly choose --device cpu; CPU fallback is disabled."
+            )
+        dtype = model_options.get("torch_dtype")
+        if dtype in ("bfloat16", "float16", "float32"):
+            if (
+                requests_cuda
+                and dtype == "bfloat16"
+                and not torch.cuda.is_bf16_supported()
+            ):
+                raise BackendLoadError(
+                    "The selected CUDA device does not support bfloat16; "
+                    "choose --dtype float16 or float32."
+                )
+            model_options["torch_dtype"] = getattr(torch, dtype)
+
         try:
             tokenizer = transformers.AutoTokenizer.from_pretrained(
                 self.model_id,
@@ -114,7 +143,9 @@ class TransformersJudgeBackend:
             model.eval()
         except Exception as error:
             raise BackendLoadError(
-                f"failed to load judge model or tokenizer for {self.model_id!r}"
+                f"failed to load judge model or tokenizer for {self.model_id!r}: "
+                f"{error}. Explicit device placement requires the accelerate "
+                "package as well as compatible Transformers and PyTorch."
             ) from error
 
         self._torch = torch
@@ -138,6 +169,24 @@ class TransformersJudgeBackend:
                 model_inputs = model_inputs.to(self._model.device)
 
             input_length = model_inputs["input_ids"].shape[-1]
+            context_limits = [
+                getattr(self._model.config, "max_position_embeddings", None),
+                getattr(self._tokenizer, "model_max_length", None),
+            ]
+            context_limits = [
+                limit
+                for limit in context_limits
+                if type(limit) is int and 0 < limit < 100_000_000
+            ]
+            if context_limits and input_length + self.max_new_tokens > min(context_limits):
+                raise BackendInferenceError(
+                    f"Judge prompt has {input_length} tokens and reserves "
+                    f"{self.max_new_tokens} generated tokens, exceeding the "
+                    f"model context limit {min(context_limits)}. Shorten the "
+                    "generated answer under a declared policy, reduce "
+                    "--max-new-tokens, or use a larger-context judge. The "
+                    "question/reference/answer was not silently truncated."
+                )
             with self._torch.inference_mode():
                 output_ids = self._model.generate(
                     **model_inputs,
@@ -151,9 +200,11 @@ class TransformersJudgeBackend:
                 generated_ids,
                 skip_special_tokens=True,
             )
+        except BackendInferenceError:
+            raise
         except Exception as error:
             raise BackendInferenceError(
-                f"judge inference failed for {self.model_id!r}"
+                f"judge inference failed for {self.model_id!r}: {error}"
             ) from error
 
 

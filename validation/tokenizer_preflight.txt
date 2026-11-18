@@ -1,0 +1,11 @@
+{
+  "questions_per_condition": {
+    "b0": 595,
+    "b1_oracle": 595,
+    "b1_open": 595,
+    "b2": 480
+  },
+  "scoring": "common comparisons use full-answerable480; primary answers use595",
+  "smoke": false
+}
+PASS: 480 complete gold pages fit. Largest oracle prompt: 4175 tokens.

@@ -1,6 +1,7 @@
 """Command-line entry point for answer-quality evaluation."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -55,6 +56,12 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate_parser.add_argument("--predictions", required=True, type=Path)
     evaluate_parser.add_argument("--output-dir", required=True, type=Path)
     evaluate_parser.add_argument(
+        "--population",
+        choices=("primary", "full", "full-answerable"),
+        default="primary",
+        help="declared scoring population; full-answerable is the gold-page B2 subset",
+    )
+    evaluate_parser.add_argument(
         "--allow-incomplete",
         action="store_true",
         help="allow development reports with missing predictions",
@@ -67,6 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate_parser.add_argument("--model-id", default=DEFAULT_JUDGE_MODEL_ID)
     evaluate_parser.add_argument("--revision")
     evaluate_parser.add_argument("--tokenizer-revision")
+    _add_runtime_arguments(evaluate_parser)
     evaluate_parser.add_argument("--checkpoint", type=Path)
     evaluate_parser.add_argument(
         "--max-new-tokens",
@@ -88,12 +96,33 @@ def build_parser() -> argparse.ArgumentParser:
     smoke_parser.add_argument("--model-id", default=DEFAULT_JUDGE_MODEL_ID)
     smoke_parser.add_argument("--revision", required=True)
     smoke_parser.add_argument("--tokenizer-revision")
+    _add_runtime_arguments(smoke_parser)
     smoke_parser.add_argument(
         "--max-new-tokens",
         type=int,
         default=DEFAULT_JUDGE_MAX_NEW_TOKENS,
     )
     return parser
+
+
+def _add_runtime_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--device", choices=("cuda", "cpu"))
+    parser.add_argument("--dtype", choices=("bfloat16", "float16", "float32"))
+
+
+def _judge_model_kwargs(device: str | None, dtype: str | None) -> dict:
+    """Keep optional inference imports out of ordinary evaluation."""
+    if device not in (None, "cuda", "cpu"):
+        raise JudgeConfigurationError("device must be cuda or cpu")
+    if dtype not in (None, "bfloat16", "float16", "float32"):
+        raise JudgeConfigurationError("dtype must be bfloat16, float16, or float32")
+    options = {}
+    if device is not None:
+        # A fixed device map prevents automatic CPU/offload fallback.
+        options["device_map"] = {"": device}
+    if dtype is not None:
+        options["torch_dtype"] = dtype
+    return options
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -104,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
                 predictions_path=args.predictions,
                 output_dir=args.output_dir,
                 allow_incomplete=args.allow_incomplete,
+                population=args.population,
                 judge=args.judge,
                 model_id=args.model_id,
                 revision=args.revision,
@@ -111,6 +141,8 @@ def main(argv: list[str] | None = None) -> int:
                 checkpoint_path=args.checkpoint,
                 max_new_tokens=args.max_new_tokens,
                 pass_threshold=args.pass_threshold,
+                device=args.device,
+                dtype=args.dtype,
             )
         elif args.command == "smoke-judge":
             run_smoke_judge(
@@ -120,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
                 revision=args.revision,
                 tokenizer_revision=args.tokenizer_revision,
                 max_new_tokens=args.max_new_tokens,
+                device=args.device,
+                dtype=args.dtype,
             )
     except (
         CalibrationFileError,
@@ -144,6 +178,8 @@ def run_smoke_judge(
     tokenizer_revision: str | None = None,
     max_new_tokens: int = DEFAULT_JUDGE_MAX_NEW_TOKENS,
     judge_backend: object | None = None,
+    device: str | None = None,
+    dtype: str | None = None,
 ) -> dict:
     """Run the real or injected judge over a synthetic calibration fixture."""
     _validate_exact_revision("revision", revision)
@@ -153,6 +189,7 @@ def run_smoke_judge(
         raise JudgeConfigurationError("model_id must be a non-empty string")
     if type(max_new_tokens) is not int or max_new_tokens <= 0:
         raise JudgeConfigurationError("max_new_tokens must be a positive integer")
+    model_kwargs = _judge_model_kwargs(device, dtype)
 
     cases = _load_calibration_cases(calibration_path)
 
@@ -172,6 +209,7 @@ def run_smoke_judge(
             revision=revision,
             tokenizer_revision=tokenizer_revision,
             max_new_tokens=max_new_tokens,
+            **({"model_kwargs": model_kwargs} if model_kwargs else {}),
         )
         judge_backend.load()
 
@@ -201,6 +239,8 @@ def run_smoke_judge(
         "model_id": model_id,
         "revision": revision,
         "tokenizer_revision": tokenizer_revision or revision,
+        "device": device,
+        "dtype": dtype,
         "prompt_version": PROMPT_VERSION,
         "schema_version": SCHEMA_VERSION,
         "decoding": {
@@ -437,13 +477,38 @@ def run_evaluate(
     max_new_tokens: int = DEFAULT_JUDGE_MAX_NEW_TOKENS,
     pass_threshold: int = DEFAULT_JUDGE_PASS_THRESHOLD,
     judge_backend: object | None = None,
+    population: str = "primary",
+    device: str | None = None,
+    dtype: str | None = None,
 ) -> dict:
     """Run answer evaluation and optionally enrich it with Qwen3 judgments."""
-    questions = load_answer_questions()
-    predictions = load_canonical_predictions(
+    if population not in ("primary", "full", "full-answerable"):
+        raise JudgeConfigurationError(
+            "population must be primary, full, or full-answerable"
+        )
+    _judge_model_kwargs(device, dtype)
+    if not judge and (device is not None or dtype is not None):
+        raise JudgeConfigurationError("--device and --dtype require --judge")
+    primary_questions = load_answer_questions()
+    questions = [
+        question
+        for question in primary_questions
+        if population == "primary"
+        or (
+            question["scoring"] == "full"
+            and (population == "full" or question["answerable"])
+        )
+    ]
+    source_predictions = load_canonical_predictions(
         predictions_path,
-        questions=questions,
+        questions=primary_questions,
     )
+    selected_ids = {question["question_id"] for question in questions}
+    predictions = [
+        prediction
+        for prediction in source_predictions
+        if prediction["question_id"] in selected_ids
+    ]
 
     submitted_ids = {prediction["question_id"] for prediction in predictions}
     missing_ids = [
@@ -459,8 +524,8 @@ def run_evaluate(
             "use --allow-incomplete only for development runs"
         )
 
-    method = predictions[0]["method"]
-    retrieval_regime = predictions[0]["retrieval_regime"]
+    method = source_predictions[0]["method"]
+    retrieval_regime = source_predictions[0]["retrieval_regime"]
     lexical_results = evaluate_predictions(
         predictions,
         questions=questions,
@@ -478,7 +543,15 @@ def run_evaluate(
         "prediction_schema_version": PREDICTION_SCHEMA_VERSION,
         "method": method,
         "retrieval_regime": retrieval_regime,
+        "population": population,
+        "population_question_ids_sha256": hashlib.sha256(
+            "\n".join(sorted(selected_ids)).encode("utf-8")
+        ).hexdigest(),
+        "population_answerable": sum(question["answerable"] for question in questions),
+        "population_unanswerable": sum(not question["answerable"] for question in questions),
         "expected_predictions": len(questions),
+        "source_predictions": len(source_predictions),
+        "ignored_predictions": len(source_predictions) - len(predictions),
         "submitted_predictions": len(predictions),
         "missing_predictions": len(missing_ids),
         "missing_prediction_example_ids": missing_ids[:5],
@@ -498,6 +571,8 @@ def run_evaluate(
         method=method,
         retrieval_regime=retrieval_regime,
     )
+    lexical_report["population"] = population
+    abstention_report["population"] = population
 
     destination = Path(output_dir)
     judge_report = None
@@ -516,6 +591,8 @@ def run_evaluate(
             max_new_tokens=max_new_tokens,
             pass_threshold=pass_threshold,
             backend=judge_backend,
+            device=device,
+            dtype=dtype,
         )
         _add_judge_manifest_fields(
             manifest,
@@ -526,13 +603,20 @@ def run_evaluate(
             checkpoint_path=resolved_checkpoint,
             max_new_tokens=max_new_tokens,
             pass_threshold=pass_threshold,
+            device=device,
+            dtype=dtype,
         )
+        judge_report["population"] = population
 
     _atomic_write_jsonl(destination / "per_question.jsonl", results)
     _atomic_write_json(destination / "lexical_report.json", lexical_report)
     _atomic_write_json(destination / "abstention_report.json", abstention_report)
     if judge_report is not None:
         _atomic_write_json(destination / "judge_report.json", judge_report)
+    else:
+        # A lexical-only rerun must not leave an old judge report attached to
+        # newer predictions. Compatible judge checkpoints are kept for reuse.
+        (destination / "judge_report.json").unlink(missing_ok=True)
     _atomic_write_json(destination / "evaluation_manifest.json", manifest)
     output = {
         "results": results,
@@ -555,6 +639,8 @@ def _run_judge_evaluation(
     max_new_tokens: int,
     pass_threshold: int,
     backend: object | None,
+    device: str | None = None,
+    dtype: str | None = None,
 ) -> tuple[list[dict], dict]:
     _validate_exact_revision("revision", revision)
     if tokenizer_revision is not None:
@@ -565,6 +651,7 @@ def _run_judge_evaluation(
         raise JudgeConfigurationError("max_new_tokens must be a positive integer")
     if type(pass_threshold) is not int or not 1 <= pass_threshold <= 5:
         raise JudgeConfigurationError("pass_threshold must be an integer from 1 to 5")
+    model_kwargs = _judge_model_kwargs(device, dtype)
 
     # Judge modules and their optional runtime are intentionally absent from
     # the default non-judge import path.
@@ -576,6 +663,8 @@ def _run_judge_evaluation(
         revision=revision,
         tokenizer_revision=tokenizer_revision,
         max_new_tokens=max_new_tokens,
+        device=device,
+        dtype=dtype,
     )
     if backend is None:
         from evaluation.answer.judge_backends import TransformersJudgeBackend
@@ -585,6 +674,7 @@ def _run_judge_evaluation(
             revision=revision,
             tokenizer_revision=tokenizer_revision,
             max_new_tokens=max_new_tokens,
+            **({"model_kwargs": model_kwargs} if model_kwargs else {}),
         )
         # Fail the entire run clearly if the optional runtime or model cannot
         # load. Per-question inference failures remain record-level outcomes.
@@ -643,6 +733,8 @@ def _add_judge_manifest_fields(
     checkpoint_path: Path,
     max_new_tokens: int,
     pass_threshold: int,
+    device: str | None = None,
+    dtype: str | None = None,
 ) -> None:
     experiment = judge_report["experiments"][0]
     overall = experiment["overall"]
@@ -662,6 +754,8 @@ def _add_judge_manifest_fields(
                 "model_id": model_id,
                 "revision": revision,
                 "tokenizer_revision": tokenizer_revision or revision,
+                "device": device,
+                "dtype": dtype,
                 "max_new_tokens": max_new_tokens,
                 "enable_thinking": False,
                 "do_sample": False,
