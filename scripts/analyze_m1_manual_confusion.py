@@ -1,4 +1,4 @@
-"""Analyze proposal-motivated manual comparisons from saved M1 rankings."""
+"""Analyze competing manuals from saved M1 or M1-H rankings."""
 
 import argparse
 import json
@@ -16,7 +16,7 @@ COMPARISONS = {
 }
 
 
-def analyze(root):
+def analyze(root, method="dense"):
     questions = {
         q["question_id"]: (label, competitor, q)
         for q in corpus.load_questions() if exclusion_reason(q) is None
@@ -24,7 +24,8 @@ def analyze(root):
     }
     rows = []
     for unit in ("page", "para512"):
-        folder = root / f"m1-{unit}-open-corpus"
+        prefix = "m1" if method == "dense" else "m1-h"
+        folder = root / f"{prefix}-{unit}-open-corpus"
         with (folder / "per_question.jsonl").open() as source:
             scored = {r["question_id"]: r for r in map(json.loads, source)}
         seen = set()
@@ -37,7 +38,7 @@ def analyze(root):
                 seen.add(qid)
                 label, competitor, q = questions[qid]
                 assert (prediction["method"], prediction["unit"], prediction["regime"],
-                        prediction["ranking_complete"]) == ("dense", unit, "open-corpus", True)
+                        prediction["ranking_complete"]) == (method, unit, "open-corpus", True)
                 hits = prediction["ranked_chunks"]
                 assert [h["unit_id"] for h in hits] == prediction["ranked_unit_ids"]
                 units = [corpus.Unit(h["unit_id"], h["doc_id"], h["page_num"], "",
@@ -108,9 +109,10 @@ def summarize(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rankings", type=Path, default=Path("results/retrieval"))
+    parser.add_argument("--method", choices=("dense", "m1-h"), default="dense")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    rows = analyze(args.rankings)
+    rows = analyze(args.rankings, method=args.method)
     summary = summarize(rows)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

@@ -172,7 +172,7 @@ than in oracle-document. Chunking changes passage boundaries, candidate
 counts, and truncation exposure together, so this comparison cannot isolate
 the contribution of each change.
 
-## Outputs and M2 handoff
+## Outputs and fusion handoff
 
 Each run writes three files:
 
@@ -211,7 +211,7 @@ Each run writes three files:
 }
 ```
 
-For M2, join BM25 and dense rows by `(question_id, unit, regime)`. Check that
+When fusing saved rankings, join BM25 and dense rows by `(question_id, unit, regime)`. Check that
 the question IDs and chunk definitions agree, then fuse the ordered lists
 by unit ID. For rank fusion, use list positions rather than comparing BM25
 and cosine scores directly. Python callers can also use
@@ -252,13 +252,85 @@ per-question reports alongside code and tests.
   The open-corpus runs reused the two cached indexes. Ranking IDs, candidate
   coverage, scores, and provenance were checked against the indexes, and the
   aggregates were recomputed from the per-question reports.
-- The dense export contract is verified. M2's actual fusion consumer still
-  needs an independent integration test.
+- The M1-H integration test exercises the CLI and the shared evaluator in
+  both regimes with an offline test encoder.
+
+## M1-H hybrid retrieval
+
+M1-H ranks the same units with BM25 and BGE, then sums
+`1 / (k + rank)` across the two rankings. Ranks start at one, both
+retrievers have equal weight, and `k` defaults to 60. It fuses complete
+unit rankings and breaks exact ties in corpus order. The shared evaluator
+then collapses the fused ranking to distinct pages.
+
+Use the M1 environment and checkpoint from the reproduction instructions
+above, with the BM25 dependencies from `requirements-task3.txt` and NLTK's
+`punkt_tab` data available. This example reuses the Page dense index when
+its corpus and encoder settings match.
+
+```sh
+.venv-m1/bin/python run_hybrid.py \
+  --unit page --regime open-corpus --revision "$BGE_REVISION" \
+  --index "artifacts/m1-page-${BGE_REVISION}.npz" \
+  --output-dir results/retrieval/m1-h-page-open-corpus --rrf-k 60
+```
+
+The runner writes `predictions.jsonl`, `per_question.jsonl`, and
+`aggregate.json` with the method `m1-h`. Use `--unit para512` with the
+matching dense index to evaluate chunks, or `--regime oracle-document` to
+restrict both rankers to the gold manual.
+
+### M1-H results
+
+All four runs used equal-weight RRF with `k=60` and scored the same 480
+questions on the local processed corpus. The Para512 index contained 3,072
+chunks, with a maximum length of 512 tokens. Compare these results with
+standalone BM25 and dense runs using the same corpus snapshot.
+
+| Unit | Regime | Recall@5 | Recall@10 | MRR |
+| --- | --- | ---: | ---: | ---: |
+| Page | [Open-corpus](../results/retrieval/m1-h-page-open-corpus/aggregate.json) | 76.04% | 82.71% | 0.6524 |
+| Page | [Oracle-document](../results/retrieval/m1-h-page-oracle-document/aggregate.json) | 90.00% | 96.25% | 0.7822 |
+| Para512 | [Open-corpus](../results/retrieval/m1-h-para512-open-corpus/aggregate.json) | 79.79% | 85.83% | 0.6876 |
+| Para512 | [Oracle-document](../results/retrieval/m1-h-para512-oracle-document/aggregate.json) | 90.21% | 95.42% | 0.7977 |
+
+Para512 improved all three open-corpus metrics. In oracle-document mode,
+Para512 improved Recall@5 and MRR, while Page had higher Recall@10.
+
+### M1-H twin-manual analysis
+
+The analysis uses the saved open-corpus rankings and counts distinct pages.
+Each row covers 30 questions from the target manual. Bosch oven versus
+Electrolux oven is the same-category comparison. Miele dishwasher versus
+Miele dryer is an exploratory cross-category comparison.
+
+| Target → competitor | Unit | Competitor in top 5 | Gold page in top 5 | Competitor in top 5 and gold missed |
+| --- | --- | ---: | ---: | ---: |
+| Bosch oven → Electrolux oven | Page | 15/30 | 25/30 | 3/30 |
+| Bosch oven → Electrolux oven | Para512 | 15/30 | 26/30 | 1/30 |
+| Miele dishwasher → Miele dryer | Page | 9/30 | 25/30 | 0/30 |
+| Miele dishwasher → Miele dryer | Para512 | 7/30 | 25/30 | 0/30 |
+
+For Bosch oven questions, the competitor appeared in the top five on 15
+questions with either unit. The number of questions with both a competitor
+appearance and a gold miss fell from three with Page to one with Para512.
+These counts describe overlap in the saved rankings.
+
+Reproduce the analysis from the repository root using the saved predictions.
+
+```sh
+PYTHONPATH=. python3 scripts/analyze_m1_manual_confusion.py \
+  --method m1-h --output results/m1_h_manual_confusion
+```
+
+[Summary metrics](../results/m1_h_manual_confusion/summary.json) ·
+[Per-question results](../results/m1_h_manual_confusion/per_question.jsonl)
 
 | Path | Role |
 | --- | --- |
 | `retrievers/dense.py` | BGE encoder, index persistence, exact cosine retrieval |
 | `run_dense.py` | Benchmark runner and JSON/JSONL exports |
+| `retrievers/hybrid.py`, `run_hybrid.py` | RRF retriever and benchmark runner |
 | `tests/test_dense_retrieval.py` | Offline unit and evaluator integration tests |
 | `results/retrieval/m1-*/` | Four condition directories containing evaluation outputs |
 | `artifacts/m1-*.npz` | Local embedding indexes |
