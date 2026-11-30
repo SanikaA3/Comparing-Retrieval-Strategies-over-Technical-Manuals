@@ -1,0 +1,20 @@
+[
+  {
+    "method": "m1-h",
+    "regime": "oracle-document",
+    "unit": "para512",
+    "n_evaluated": 480,
+    "n_skipped": 220,
+    "skip_reasons": {
+      "no_gold_page": 80,
+      "scoring=none": 105,
+      "scoring=answers_only": 35
+    },
+    "recall_at_1": 0.7083333333333334,
+    "recall_at_3": 0.8645833333333334,
+    "recall_at_5": 0.9020833333333333,
+    "recall_at_10": 0.9541666666666667,
+    "mrr": 0.797716497297686,
+    "mrr_at_10": 0.795094246031746
+  }
+]

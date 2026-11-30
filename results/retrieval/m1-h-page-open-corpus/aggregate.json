@@ -1,0 +1,20 @@
+[
+  {
+    "method": "m1-h",
+    "regime": "open-corpus",
+    "unit": "page",
+    "n_evaluated": 480,
+    "n_skipped": 220,
+    "skip_reasons": {
+      "no_gold_page": 80,
+      "scoring=none": 105,
+      "scoring=answers_only": 35
+    },
+    "recall_at_1": 0.55625,
+    "recall_at_3": 0.7,
+    "recall_at_5": 0.7604166666666666,
+    "recall_at_10": 0.8270833333333333,
+    "mrr": 0.65237512584486,
+    "mrr_at_10": 0.6454298941798942
+  }
+]
