@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Local extraction of M3 artifacts for validation
+.m3ref/

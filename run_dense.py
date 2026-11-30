@@ -25,6 +25,17 @@ def rank_question(retriever, question, *, regime, unit, top_k=None, method="dens
         ],
     }
 
+def export_run(output_dir, predictions, rows):
+    """Write the rankings, the per-question rows, and the aggregate summary."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for name, records in (("predictions.jsonl", predictions), ("per_question.jsonl", rows)):
+        with (output_dir / name).open("w", encoding="utf-8") as handle:
+            for row in records:
+                handle.write(json.dumps(row) + "\n")
+    (output_dir / "aggregate.json").write_text(
+        json.dumps(aggregate_results(rows), indent=2) + "\n", encoding="utf-8",
+    )
+
 
 def run_retrieval(*, method="dense", hybrid_factory=None, add_args=None,
                   wrap=None, description=None):
@@ -63,14 +74,7 @@ def run_retrieval(*, method="dense", hybrid_factory=None, add_args=None,
         for q in corpus.load_questions() if exclusion_reason(q) is None
     ]
     rows = evaluate_run(predictions, method=method, regime=args.regime, unit=args.unit)
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    for name, records in (("predictions.jsonl", predictions), ("per_question.jsonl", rows)):
-        with (args.output_dir / name).open("w", encoding="utf-8") as handle:
-            for row in records:
-                handle.write(json.dumps(row) + "\n")
-    (args.output_dir / "aggregate.json").write_text(
-        json.dumps(aggregate_results(rows), indent=2) + "\n", encoding="utf-8",
-    )
+    export_run(args.output_dir, predictions, rows)
 
 
 def main():
