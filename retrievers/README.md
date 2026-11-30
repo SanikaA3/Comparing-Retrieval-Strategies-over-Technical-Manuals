@@ -334,3 +334,54 @@ PYTHONPATH=. python3 scripts/analyze_m1_manual_confusion.py \
 | `tests/test_dense_retrieval.py` | Offline unit and evaluator integration tests |
 | `results/retrieval/m1-*/` | Four condition directories containing evaluation outputs |
 | `artifacts/m1-*.npz` | Local embedding indexes |
+
+## M2 cross-encoder reranking
+
+M2 reorders a first-stage ranking with a cross-encoder. A bi-encoder must
+compress a passage into one vector before it sees the query; a cross-encoder
+reads the pair together, so it can weigh a passage against the question being
+asked. The cost is one forward pass per candidate, which is why M2 rescores a
+pool rather than the whole corpus.
+
+`--pool-size` candidates (default 50) are rescored and reordered. **The rest of
+the first-stage ranking is kept in its original order rather than discarded.**
+That matters for comparability: the ranking still covers every candidate, so
+the shared evaluator treats it as complete and computes MRR over the full
+distinct-page ranking exactly as it does for M1 and M1-H. Exact score ties fall
+back to first-stage order, so runs are deterministic. In `predictions.jsonl`,
+`score` is the cross-encoder logit for reranked candidates and `null` for the
+untouched tail, which never entered the pool.
+
+`--first-stage` selects what M2 reorders: `m1-h` (default) or `dense`. The
+methodology reranks the stronger of the two, and which is stronger depends on
+the regime — on para512, M1-H leads open-corpus Recall@5 by 4.58 points
+(79.79% against 75.21%) while M1 leads oracle-document by 0.42 (90.63% against
+90.21%). Report whichever you reranked. A lexical-only first stage is not
+offered because the shared runner always loads the dense index.
+
+The cross-encoder checkpoint is pinned by commit, like M1's encoder, and the
+default is `BAAI/bge-reranker-base`. Use the M1 environment, with the index
+from a matching dense run.
+
+```sh
+.venv-m1/bin/python run_rerank.py \
+  --unit para512 --regime open-corpus --revision "$BGE_REVISION" \
+  --reranker-revision "$RERANKER_REVISION" --pool-size 50 \
+  --index "artifacts/m1-para512-${BGE_REVISION}.npz" \
+  --output-dir results/retrieval/m2-para512-open-corpus
+```
+
+The runner writes `predictions.jsonl`, `per_question.jsonl`, and
+`aggregate.json` with the method `m2`, in the same format as M1. Reranking adds
+`pool_size` cross-encoder passes per question on top of first-stage retrieval,
+so record wall-clock time alongside the results as the M1 runs did; the
+proposal reports cost and latency next to accuracy.
+
+M2 wraps any object exposing `retrieve(query, *, regime, doc_id=None)`, so M4
+can reuse it over a contextual retriever once M3 exposes that interface.
+
+| Path | Role |
+| --- | --- |
+| `retrievers/rerank.py` | Cross-encoder scorer and pool reranker |
+| `run_rerank.py` | Benchmark runner for M2 |
+| `tests/test_rerank.py` | Offline unit, edge-case, and CLI integration tests |
