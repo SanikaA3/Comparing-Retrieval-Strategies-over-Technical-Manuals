@@ -1,0 +1,13 @@
+{
+  "source_results_zip": "M3_runs-20261130T035324Z-1-001.zip",
+  "source_results_zip_sha256": "df0d91952d6a5cb8be4ae9eafe0e2cc0579e335bf72aba49be278cb6a0004720",
+  "source_run": "M3_runs/run_20261129_fast100_v1",
+  "frozen_package_sha256": "d067adf8ef8a5238e16744710e55af49676aefb658b08dc850cb17c939e5376f",
+  "upstream_source_commit": "667291b122f0fa00370fbde0249c681b1134677e",
+  "upstream_source_zip_sha256": "c61d44deaf26509e8b3ea962668345337e8f6b0716fa7ca51448c7e6c331d1d5",
+  "raw_result_files_modified": false,
+  "raw_run_finished_retrieval": true,
+  "original_plotting_stage_failed": true,
+  "new_model_inference_performed_during_packaging": false,
+  "notebook_change": "Set MPLBACKEND=Agg before subprocesses; embedded experimental scripts unchanged."
+}

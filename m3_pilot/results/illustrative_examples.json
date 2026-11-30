@@ -1,0 +1,455 @@
+{
+  "selection": "First two IDs per observed outcome; illustrative, not representative.",
+  "examples": [
+    {
+      "kind": "improved",
+      "before": {
+        "question_id": "dell_coffeemaker_Q080",
+        "variant": "original",
+        "question": "What screw type secures the system board assembly?",
+        "gold_doc": "dell_coffeemaker",
+        "gold_page": 10,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "top5_pages": [
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 18,
+            "unit_id": "dell_coffeemaker:p18:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 37,
+            "unit_id": "dell_coffeemaker:p37:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 35,
+            "unit_id": "dell_coffeemaker:p35:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 36,
+            "unit_id": "dell_coffeemaker:p36:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 26,
+            "unit_id": "dell_coffeemaker:p26:c0"
+          }
+        ]
+      },
+      "after": {
+        "question_id": "dell_coffeemaker_Q080",
+        "variant": "partial_m3_100",
+        "question": "What screw type secures the system board assembly?",
+        "gold_doc": "dell_coffeemaker",
+        "gold_page": 10,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "top5_pages": [
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 10,
+            "unit_id": "dell_coffeemaker:p10:c1"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 18,
+            "unit_id": "dell_coffeemaker:p18:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 37,
+            "unit_id": "dell_coffeemaker:p37:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 36,
+            "unit_id": "dell_coffeemaker:p36:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 26,
+            "unit_id": "dell_coffeemaker:p26:c0"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "improved",
+      "before": {
+        "question_id": "omron_monitor_Q025",
+        "variant": "original",
+        "question": "When is it particularly important to consult a doctor before using this blood pressure monitor?",
+        "gold_doc": "omron_monitor",
+        "gold_page": 3,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "top5_pages": [
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 2,
+            "unit_id": "omron_monitor:p2:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 25,
+            "unit_id": "omron_monitor:p25:c0"
+          },
+          {
+            "doc_id": "samsung_phone_zfold",
+            "page_num": 107,
+            "unit_id": "samsung_phone_zfold:p107:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 22,
+            "unit_id": "omron_monitor:p22:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 24,
+            "unit_id": "omron_monitor:p24:c0"
+          }
+        ]
+      },
+      "after": {
+        "question_id": "omron_monitor_Q025",
+        "variant": "partial_m3_100",
+        "question": "When is it particularly important to consult a doctor before using this blood pressure monitor?",
+        "gold_doc": "omron_monitor",
+        "gold_page": 3,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.5,
+        "top5_pages": [
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 2,
+            "unit_id": "omron_monitor:p2:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 3,
+            "unit_id": "omron_monitor:p3:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 25,
+            "unit_id": "omron_monitor:p25:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 22,
+            "unit_id": "omron_monitor:p22:c0"
+          },
+          {
+            "doc_id": "samsung_phone_zfold",
+            "page_num": 107,
+            "unit_id": "samsung_phone_zfold:p107:c0"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "worsened",
+      "before": {
+        "question_id": "dell_coffeemaker_Q024",
+        "variant": "original",
+        "question": "When replacing the display hinges, how can I ensure they are installed correctly?",
+        "gold_doc": "dell_coffeemaker",
+        "gold_page": 21,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 1.0,
+        "top5_pages": [
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 21,
+            "unit_id": "dell_coffeemaker:p21:c0"
+          },
+          {
+            "doc_id": "laptop_lenovo_tc_x1",
+            "page_num": 65,
+            "unit_id": "laptop_lenovo_tc_x1:p65:c0"
+          },
+          {
+            "doc_id": "bosch_oven",
+            "page_num": 23,
+            "unit_id": "bosch_oven:p23:c0"
+          },
+          {
+            "doc_id": "laptop_lenovo_tc_x1",
+            "page_num": 49,
+            "unit_id": "laptop_lenovo_tc_x1:p49:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 16,
+            "unit_id": "dell_coffeemaker:p16:c0"
+          }
+        ]
+      },
+      "after": {
+        "question_id": "dell_coffeemaker_Q024",
+        "variant": "partial_m3_100",
+        "question": "When replacing the display hinges, how can I ensure they are installed correctly?",
+        "gold_doc": "dell_coffeemaker",
+        "gold_page": 21,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "top5_pages": [
+          {
+            "doc_id": "laptop_lenovo_tc_x1",
+            "page_num": 65,
+            "unit_id": "laptop_lenovo_tc_x1:p65:c0"
+          },
+          {
+            "doc_id": "bosch_oven",
+            "page_num": 23,
+            "unit_id": "bosch_oven:p23:c0"
+          },
+          {
+            "doc_id": "laptop_lenovo_tc_x1",
+            "page_num": 49,
+            "unit_id": "laptop_lenovo_tc_x1:p49:c0"
+          },
+          {
+            "doc_id": "dell_coffeemaker",
+            "page_num": 16,
+            "unit_id": "dell_coffeemaker:p16:c0"
+          },
+          {
+            "doc_id": "laptop_lenovo_tc_x1",
+            "page_num": 64,
+            "unit_id": "laptop_lenovo_tc_x1:p64:c0"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "worsened",
+      "before": {
+        "question_id": "omron_monitor_Q001",
+        "variant": "original",
+        "question": "What is the full model designation for the OMRON M3 as listed in the technical data?",
+        "gold_doc": "omron_monitor",
+        "gold_page": 21,
+        "recall_at_5": 1.0,
+        "reciprocal_rank": 0.25,
+        "top5_pages": [
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 2,
+            "unit_id": "omron_monitor:p2:c0"
+          },
+          {
+            "doc_id": "tesla_model_s",
+            "page_num": 287,
+            "unit_id": "tesla_model_s:p287:c0"
+          },
+          {
+            "doc_id": "tesla_model_s",
+            "page_num": 120,
+            "unit_id": "tesla_model_s:p120:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 21,
+            "unit_id": "omron_monitor:p21:c0"
+          },
+          {
+            "doc_id": "tesla_model_s",
+            "page_num": 17,
+            "unit_id": "tesla_model_s:p17:c0"
+          }
+        ]
+      },
+      "after": {
+        "question_id": "omron_monitor_Q001",
+        "variant": "partial_m3_100",
+        "question": "What is the full model designation for the OMRON M3 as listed in the technical data?",
+        "gold_doc": "omron_monitor",
+        "gold_page": 21,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.16666666666666666,
+        "top5_pages": [
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 2,
+            "unit_id": "omron_monitor:p2:c0"
+          },
+          {
+            "doc_id": "tesla_model_s",
+            "page_num": 287,
+            "unit_id": "tesla_model_s:p287:c0"
+          },
+          {
+            "doc_id": "omron_monitor",
+            "page_num": 3,
+            "unit_id": "omron_monitor:p3:c0"
+          },
+          {
+            "doc_id": "tesla_model_s",
+            "page_num": 120,
+            "unit_id": "tesla_model_s:p120:c0"
+          },
+          {
+            "doc_id": "tesla_model_s",
+            "page_num": 17,
+            "unit_id": "tesla_model_s:p17:c0"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "same_recall_changed_rank",
+      "before": {
+        "question_id": "apple_watch_Q009",
+        "variant": "original",
+        "question": "What specific app provides guided Meditations for Apple Fitness+ subscribers on Apple Watch?",
+        "gold_doc": "apple_watch",
+        "gold_page": 192,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.14285714285714285,
+        "top5_pages": [
+          {
+            "doc_id": "apple_watch",
+            "page_num": 194,
+            "unit_id": "apple_watch:p194:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 131,
+            "unit_id": "apple_watch:p131:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 195,
+            "unit_id": "apple_watch:p195:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 126,
+            "unit_id": "apple_watch:p126:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 13,
+            "unit_id": "apple_watch:p13:c0"
+          }
+        ]
+      },
+      "after": {
+        "question_id": "apple_watch_Q009",
+        "variant": "partial_m3_100",
+        "question": "What specific app provides guided Meditations for Apple Fitness+ subscribers on Apple Watch?",
+        "gold_doc": "apple_watch",
+        "gold_page": 192,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.14285714285714285,
+        "top5_pages": [
+          {
+            "doc_id": "apple_watch",
+            "page_num": 194,
+            "unit_id": "apple_watch:p194:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 195,
+            "unit_id": "apple_watch:p195:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 131,
+            "unit_id": "apple_watch:p131:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 126,
+            "unit_id": "apple_watch:p126:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 13,
+            "unit_id": "apple_watch:p13:c0"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "same_recall_changed_rank",
+      "before": {
+        "question_id": "apple_watch_Q011",
+        "variant": "original",
+        "question": "How do I turn off my Apple Watch?",
+        "gold_doc": "apple_watch",
+        "gold_page": 28,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.05555555555555555,
+        "top5_pages": [
+          {
+            "doc_id": "apple_watch",
+            "page_num": 65,
+            "unit_id": "apple_watch:p65:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 242,
+            "unit_id": "apple_watch:p242:c1"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 56,
+            "unit_id": "apple_watch:p56:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 69,
+            "unit_id": "apple_watch:p69:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 63,
+            "unit_id": "apple_watch:p63:c0"
+          }
+        ]
+      },
+      "after": {
+        "question_id": "apple_watch_Q011",
+        "variant": "partial_m3_100",
+        "question": "How do I turn off my Apple Watch?",
+        "gold_doc": "apple_watch",
+        "gold_page": 28,
+        "recall_at_5": 0.0,
+        "reciprocal_rank": 0.05555555555555555,
+        "top5_pages": [
+          {
+            "doc_id": "apple_watch",
+            "page_num": 65,
+            "unit_id": "apple_watch:p65:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 242,
+            "unit_id": "apple_watch:p242:c1"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 69,
+            "unit_id": "apple_watch:p69:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 63,
+            "unit_id": "apple_watch:p63:c0"
+          },
+          {
+            "doc_id": "apple_watch",
+            "page_num": 56,
+            "unit_id": "apple_watch:p56:c0"
+          }
+        ]
+      }
+    }
+  ]
+}

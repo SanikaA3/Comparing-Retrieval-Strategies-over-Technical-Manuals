@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "python_sources_parse": true,
+  "notebook_code_cells_parse": true,
+  "embedded_experimental_scripts_byte_identical": true,
+  "frozen_source_extraction_verified": true,
+  "subprocess_uses_Agg_despite_inherited_inline_backend": true,
+  "published_results_overwrite_rejected": true,
+  "gpu_rerun_performed": false
+}
