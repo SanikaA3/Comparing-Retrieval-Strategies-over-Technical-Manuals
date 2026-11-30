@@ -385,3 +385,73 @@ can reuse it over a contextual retriever once M3 exposes that interface.
 | `retrievers/rerank.py` | Cross-encoder scorer and pool reranker |
 | `run_rerank.py` | Benchmark runner for M2 |
 | `tests/test_rerank.py` | Offline unit, edge-case, and CLI integration tests |
+
+## M4 contextual retrieval with reranking
+
+M4 is M2's cross-encoder applied to M3's candidates. Because M3 is a frozen
+100-chunk pilot rather than a live retriever, M4 reorders the top-50 candidates
+M3 saved for each question instead of re-running contextual retrieval. That is
+deliberate: it measures the gain from reranking M3's own pool, with M3's
+descriptions, encoder and chunk budget exactly as published, and it needs no GPU
+or re-embedding.
+
+`retrievers/frozen.py` holds the adapter. `FrozenRanking` replays a recorded
+ranking through the same `retrieve(query, *, regime, doc_id=None, top_k=None)`
+contract the live retrievers use, so `RerankRetriever` composes over it
+unchanged. Lookup is by question text, which the contract passes through and
+which is unique across the benchmark's 700 questions. The regime is fixed by
+the saved run and checked on every call, so an open-corpus ranking cannot be
+scored as oracle-document.
+
+`--source-method` selects which of M3's nine conditions to rerank. The default
+is `partial_m3_100-hybrid`, M3's strongest. Reranking `original-hybrid` as well
+isolates what reranking adds on top of contextual descriptions from what it adds
+on top of the unmodified corpus, which is the comparison M4 exists to make.
+
+```sh
+.venv-m1/bin/python run_m4.py \
+  --candidates m3_pilot/results/top50_candidates.jsonl.gz \
+  --source-method partial_m3_100-hybrid \
+  --reranker-revision "$RERANKER_REVISION" \
+  --output-dir results/retrieval/m4-para512-open-corpus
+```
+
+Two limits follow from reranking a saved pool, and both are properties of the
+pilot rather than of the code.
+
+The ranking is **incomplete**: fifty candidates, not the whole corpus. The
+evaluator records that and reports Recall@1/3/5/10 and MRR@10, but not MRR over
+a complete ranking. M3's own tables report full-ranking MRR, so compare M4
+against them on Recall and on MRR@10, never against their `mrr` column. Every
+saved pool holds between 22 and 50 distinct pages, comfortably above the ten the
+evaluator needs for all four cutoffs.
+
+Reranking also **cannot recover a gold page M3 ranked below fifty**. M4's
+ceiling is M3's Recall@50, so a flat result means the pool was already ordered
+well, not that the cross-encoder failed.
+
+| Path | Role |
+| --- | --- |
+| `retrievers/frozen.py` | Replays a saved ranking as a first stage |
+| `run_m4.py` | Benchmark runner for M4 |
+| `tests/test_m4.py` | Adapter, loader, and CLI tests |
+
+### Validation
+
+The pipeline was checked against M3's own published numbers by replaying its
+saved `partial_m3_100-hybrid` ranking through the adapter, the reranker and the
+shared evaluator with a scorer that cannot change the order. All 480 questions
+reproduced M3's figures exactly, which confirms that unit ids resolve correctly,
+the ranking survives the adapter unchanged, the page projection matches M3's
+own, and the question population is identical.
+
+| Metric | M4 identity replay | M3 published |
+| --- | ---: | ---: |
+| Recall@1 | 0.593750 | 0.593750 |
+| Recall@5 | 0.787500 | 0.787500 |
+| Recall@10 | 0.847917 | 0.847917 |
+
+MRR@10 from the replay is 0.6765 against M3's full-ranking MRR of 0.6835. The
+two are not meant to agree: truncating at ten can only lower a reciprocal rank,
+because a gold page found below rank ten contributes zero instead of its
+reciprocal. Any M4 run should be compared against M3 on Recall and MRR@10.
