@@ -26,10 +26,13 @@ def rank_question(retriever, question, *, regime, unit, top_k=None, method="dens
     }
 
 
-def run_retrieval(*, method="dense", hybrid_factory=None):
+def run_retrieval(*, method="dense", hybrid_factory=None, add_args=None,
+                  wrap=None, description=None):
     parser = argparse.ArgumentParser(
-        description=__doc__ if hybrid_factory is None else
-        "Fuse BM25 and BGE rankings and evaluate M1-H.",
+        description=description or (
+            __doc__ if hybrid_factory is None else
+            "Fuse BM25 and BGE rankings and evaluate M1-H."
+        ),
     )
     parser.add_argument("--unit", choices=("page", "para512"), default="page")
     parser.add_argument("--regime", choices=("oracle-document", "open-corpus"), required=True)
@@ -42,6 +45,8 @@ def run_retrieval(*, method="dense", hybrid_factory=None):
     if hybrid_factory is not None:
         parser.add_argument("--rrf-k", type=int, default=60,
                             help="Positive RRF rank constant (default: 60)")
+    if add_args is not None:
+        add_args(parser)
     args = parser.parse_args()
     if hybrid_factory is not None and args.rrf_k < 1:
         parser.error("--rrf-k must be positive")
@@ -51,6 +56,8 @@ def run_retrieval(*, method="dense", hybrid_factory=None):
     retriever = DenseRetriever.load_or_build(args.index, units, encoder)
     if hybrid_factory is not None:
         retriever = hybrid_factory(units, retriever, rrf_k=args.rrf_k)
+    if wrap is not None:
+        retriever = wrap(units, retriever, args)
     predictions = [
         rank_question(retriever, q, regime=args.regime, unit=args.unit, method=method)
         for q in corpus.load_questions() if exclusion_reason(q) is None

@@ -80,12 +80,12 @@ class AnswerCliTestCase(unittest.TestCase):
         )
 
     def read_json(self, filename):
-        return json.loads((self.output_dir / filename).read_text())
+        return json.loads((self.output_dir / filename).read_text(encoding="utf-8"))
 
     def read_jsonl(self, filename):
         return [
             json.loads(line)
-            for line in (self.output_dir / filename).read_text().splitlines()
+            for line in (self.output_dir / filename).read_text(encoding="utf-8").splitlines()
         ]
 
 
