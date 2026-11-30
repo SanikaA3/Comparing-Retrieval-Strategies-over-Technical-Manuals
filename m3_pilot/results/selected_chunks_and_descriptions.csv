@@ -1,0 +1,3615 @@
+﻿unit_id,doc_id,page_num,source_text,description,context_scope
+apple_watch:p149:c0,apple_watch,149,"### Audiobooks
+
+##### Add audiobooks to Apple Watch
+
+Apple Watch can sync audiobooks from the Apple Books.
+
+
+_Note:_ Audiobooks from other sources aren’t synced to Apple Watch.
+
+
+1. Open the Apple Watch app on your iPhone.
+
+
+2. Tap My Watch, then tap Audiobooks.
+
+
+3. Tap Add Audiobook, then select audiobooks to add them to your Apple Watch.
+
+
+If there’s available storage space, the entire contents of the audiobook you’re currently
+
+listening to—as well as the one listed below Want to Read—are automatically synced to
+
+your Apple Watch. Five hours from each audiobook you add is also downloaded to your
+
+Apple Watch when there’s available space. Audiobooks sync to Apple Watch when it’s
+
+connected to power.
+
+##### Play audiobooks on Apple Watch
+
+
+You can use the Audiobooks app to play audiobooks from the Book Store on your
+
+Apple Watch.
+
+
+**Play audiobooks stored on Apple Watch**
+
+
+1. After you connect Apple Watch to Bluetooth headphones or speakers, open the
+
+
+Audiobooks app on your Apple Watch.
+
+
+2. Turn the Digital Crown to scroll through the artwork.
+
+
+3. Tap an audiobook to play it.
+
+
+**Play audiobooks on iPhone**
+
+
+1. Open the Audiobooks app on your Apple Watch.
+
+
+2. Tap On iPhone.
+
+
+3. Tap an audiobook to play it on your iPhone.
+
+
+Apple Watch User Guide 149",This passage is in the Apple Watch User Guide (watchOS 8) on page 149. It covers adding and playing audiobooks on Apple Watch.,front_matter_and_page_window
+bosch_oven:p19:c1,bosch_oven,19,"To ensure that the different surfaces are not damaged
+by using the wrong cleaning agent, observe the
+information in the table. Depending on the appliance
+model, not all of the areas listed may be on/in your
+appliance.
+
+**Caution!**
+**Risk of surface damage**
+Do not use:
+
+- Harsh or abrasive cleaning agents,
+
+- Cleaning agents with a high alcohol content,
+
+- Hard scouring pads or cleaning sponges,
+
+- High-pressure cleaners or steam cleaners,
+
+- Special cleaners for cleaning the appliance while it is
+hot.
+
+Wash new sponge cloths thoroughly before use.
+
+**Tip:** Highly recommended cleaning and care products
+can be purchased through the after-sales service.
+Observe the respective manufacturer's instructions.
+
+##### : Warning – Risk of burns!
+
+The appliance becomes very hot. Never touch the
+interior surfaces of the cooking compartment or the
+heating elements. Always allow the appliance to cool
+down. Keep children at a safe distance.
+
+**Appliance exterior**
+
+19","The passage discusses cleaning agents for the Bosch Oven (9001011473_B), focusing on avoiding surface damage by specifying prohibited cleaning agents and safety precautions.",front_matter_and_page_window
+dell_coffeemaker:p35:c0,dell_coffeemaker,35,"7. Reinstall the palmrest assembly.
+
+
+8. Reinstall the keyboard assembly.
+
+
+9. Reinstall the display assembly.
+
+
+10. Reinstall the keyboard bezel.
+
+###### _System Board Assembly_
+
+
+6
+
+
+
+_EMI adhesive sponge_
+
+
+
+
+
+_M2 x 3.5-mm_
+_screws (6)_
+
+
+_PC Card cover_
+
+
+_bottom case_
+
+
+
+
+
+_**Figure 22. System Board Assembly Removal**_
+
+
+To remove the system board assembly, perform the following steps.
+
+
+**NOTICE: If the EMI sponge located between the battery bay and the**
+**USB connector becomes dislodged, reinsert it.**
+
+
+suppport.dell.com _Dell Latitude L400 Service Manual_ _29_","This passage describes steps for reinstalling components like the palmrest, keyboard, display, and keyboard bezel. It focuses on the system board assembly removal process and includes notices about EMI sponge handling.",front_matter_and_page_window
+dewalt_saw:p1:c1,dewalt_saw,1,"~~**2**~~ ~~Poignée principale~~
+~~**3**~~ ~~Verrouillage de lame~~
+~~**4**~~ ~~Capot~~
+~~**5**~~ ~~Poignée auxiliaire~~
+~~**6**~~ ~~Levier de réglage de biseau~~
+~~**7**~~ ~~Mécanisme de réglage~~
+~~**8**~~ ~~Plaque d’assise~~
+~~**9**~~ ~~Protège-lame inférieur~~
+~~**10**~~ ~~Vis de serrage de lame~~
+~~**11**~~ ~~Levier du protège-lame inférieur~~
+~~**12**~~ ~~Protège-lame supérieur~~
+
+~~**1**~~ ~~Gatillo conmutador~~
+
+~~**2**~~ ~~Agarradera principal del ángulo de bisel~~
+~~**3**~~ ~~Bloqueador de la hoja~~
+
+~~**4**~~ ~~Cubierta del extremo~~
+
+~~**5**~~ ~~Agarradera auxiliar~~
+~~**6**~~ ~~Palanca de ajuste del~~
+~~**7**~~ ~~Mecanismo de ajuste~~
+
+~~**8**~~ ~~Base~~
+
+~~**9**~~ ~~Protector inferior de la hoja~~
+~~**10**~~ ~~Tornillo de fijación de la hoja~~
+~~**11**~~ ~~Palanca del protector inferiorángulo de bisel~~
+~~**12**~~ ~~Protector superior de la hoja~~","The passage describes parts of the DeWalt DWE574/575/575SB circular saw, focusing on component labels and their French translations. It identifies the main handle, blade lock, end cap, auxiliary handle, bevel adjustment lever, adjustment mechanism, foot plate, lower blade guard, blade cl",front_matter_and_page_window
+dji_mavic_pro:p63:c1,dji_mavic_pro,63,"|WAY POINT|In Waypoints Mode.|
+|---|---|
+|~~STICK EMI3+AUTO RTH~~<br>|~~Control Sticks are experiencing severe electromagnetic~~<br>interference and cannot function. The aircraft will return to home<br>and land immediately.<br>|
+|~~STICK EMI2+MANUAL RTH~~<br>|~~Control Sticks are experiencing electromagnetic interference and~~<br>may not function. Use Smart RTH and land the aircraft as soon as<br>possible.<br>|
+|~~STICK EMI1~~<br>|~~Control Sticks are experiencing slight electromagnetic~~<br>interference, fy the aircraft to another location.<br>|
+|~~SD FULL~~<br>|~~Micro SD Card is full.~~<br>|
+|~~NO PROP~~<br>|~~No propellers attached.~~<br>|
+|~~BAT TEMP HI~~<br>|~~Intelligent Flight Battery is too hot.~~<br>|
+|~~BATTERY ERR~~<br>|~~Intelligent Flight Battery error.~~<br>|
+|~~BAT TEMP LO~~<br>|~~Intelligent Flight Battery is too cold.~~<br>|
+|~~LOW BATTERY~~<br>|~~Intelligent Flight Battery low battery.~~<br>|
+|~~RC LOW BAT~~<br>|~~Remote Controller low battery.~~<br>|
+|~~NO RC SIGNL~~<br>|~~Remote Controller signal lost.~~<br>|
+|~~RC TEMP HI~~<br>|~~Remote Controller too hot.~~<br>|
+|~~NO RTH~~|~~Aircraft cannot Return to Home.~~|
+
+~~After-Sales Information~~","The passage is from the DJI Mavic Pro User Manual, page 63. It details error messages and system warnings related to the aircraft's status and flight conditions.",front_matter_and_page_window
+dyson_v12:p1:c0,dyson_v12,1,"Dyson V12 detect slim
+
+
+## User manual
+
+### Contents In the box Getting started The LCD screen Charging your machine Changing your click-in battery Caring for your floors Emptying your bin Cleaning your bin
+
+
+
+Top view of the Dyson V12 detect
+slim machine, showing cleaner
+head, wand, bin and main body.
+
+### Washing your filter Clearing blockages Washing your Laser Slim Fluffy™ brush bar Clearing blockages from your Hair screw tool Cleaning your tools Looking after your machine","The passage introduces the Dyson V12 Detect Slim manual, outlining contents and key sections like charging, battery care, floor care, bin emptying, and maintenance procedures. It identifies the equipment and covers initial setup and maintenance topics.",full_document
+electrolux_oven:p38:c0,electrolux_oven,38,"38 electrolux usage, tables and tips
+
+
+Making Preserves
+
+
+Oven function: Bottom heat
+
+- For preserving, use only commercial­
+ly available preserve jars of the same
+size.
+
+- Jars with twist-off or bayonet
+type lids and metal tins are not
+suitable.
+
+- When making preserves, use the
+first shelf position from the bot­
+tom.
+
+- Use the baking tray for making pre­
+serves. There is enough room on this
+for up to six 1-litre preserving jars.
+
+
+Preserves table
+
+
+The times and temperatures for making
+preserves are for guidance only.
+
+
+
+
+- The jars should all be filled to the
+same level and clamped shut.
+
+- Place the jars on the baking tray in
+such a way that they are not touch­
+ing each other.
+
+- Pour approx. 1/2 litre of water into
+the baking tray so that sufficient
+moisture is produced in the oven.
+
+- As soon as the liquid in the first jars
+starts to simmer (after approx. 35-60
+minutes for 1 litre jars), switch off the
+oven or adjust the temperature to
+100 °C (see table).
+
+
+
+Continue to
+cook at 100 °C
+
+
+in mins.
+
+
+
+Temperature
+Preserve
+in °C
+
+
+
+Cooking time
+until simmering
+
+in mins.
+
+
+
+
+|Soft fruit|Col2|Col3|Col4|
+|---|---|---|---|
+|Strawberries, blueberries, rasp­<br>berries, ripe gooseberries|160-170|35-45|---|
+|Unripe gooseberries|160-170|35-45|10-15|
+
+
+
+
+
+|Vegetables|Col2|Col3|Col4|
+|---|---|---|---|
+|Carrots1)|160-170|50-60|5-10|
+|Mushrooms1)|160-170|40-60|10-15|
+|Cucumbers|160-170|50-60|---|
+|Mixed pickles|160-170|50-60|15|
+|Kohlrabi, peas, asparagus|160-170|50-60|15-20|
+|Beans|160-170|50-60|---|
+
+
+1) Leave standing in oven when switched off","This passage is on page 38 of the Electrolux Oven manual. It covers making preserves using the bottom heat function, including jar selection, placement, and temperature guidelines.",front_matter_and_page_window
+ford_mach_e:p162:c0,ford_mach_e,162,"**Charging Your Vehicle**
+
+
+
+
+
+
+
+
+
+Mustang Mach-E (CGW) Canada/Mexico/Philippines/South Africa/United States of America, enUSA, Edition date: 202408, DOM","The passage is part of the ""Charging Your Vehicle"" section in the 2025 Ford Mustang Mach-E Owner's Manual, detailing specifications and indicators related to the vehicle's charging system.",front_matter_and_page_window
+heat_pump_dryer:p58:c1,heat_pump_dryer,58,"|Problem|Possible cause and solution|
+|---|---|
+|**You can hear operating**<br>**noises (buzzing/**<br>**humming).**|This is not a fault.<br>The compressor (heat pump) is operating.<br>No action required. These noises are quite normal<br>and can be heard when the compressor is<br>operating.|
+|**A program does not**<br>**start.**|There is no obvious cause.<br>Connect the power plug.<br>Turn on the tumble dryer.<br>Close the door.<br>Check whether the fuse has tripped.|
+|**A program does not**<br>**start.**|Power outage? When power is restored, any<br>previously running program will restart automatically.|
+|**The display is dark and**<br>**the****_Start/Stop_ button is**<br>**flashing slowly.**|The display has switched off automatically to save<br>energy (Standby mode).<br>The drum will turn at intervals in the Anti-crease<br>phase.<br>Press any button. Standby will end.|
+|**The tumble dryer is**<br>**switched off at the end**<br>**of the program.**|The tumble dryer switches off automatically. This is<br>not a fault, but a normal function.<br>See ""Settings – Appliance switch-off"".|
+|**The display is in a**<br>**different language.**|A different language has been selected in ""Settings,<br>Language"".<br>Set the language you want. The flag symbol will<br>guide you.|
+|**The interior drum**<br>**lighting does not come**<br>**on.**|Not a fault. The drum lighting switches off<br>automatically in the following cases:<br>If the door is closed.<br>If the door remains open for an extended period of<br>time.|
+
+58","Miele Heat Pump Dryer manual, page 58. The passage addresses common issues and their solutions related to the tumble dryer's operation, including noises, program start problems, display issues, and drum lighting.",front_matter_and_page_window
+hilti_hammer:p16:c0,hilti_hammer,16,"Never operate the power tool when the ventilation
+slots are blocked. Clean the ventilation slots carefully
+using a dry brush. Do not permit foreign objects to
+enter the interior of the power tool. Clean the outside
+
+
+**8.3 Service indicator**
+
+**NOTE**
+The power tool is equipped with a service indicator.
+
+
+
+of the power tool at regular intervals with a slightly
+damp cloth. Do not use a spray, steam pressure
+cleaning equipment or running water for cleaning.
+This may negatively affect the electrical safety of the
+power tool.
+
+
+
+**en**
+
+
+
+Indicator Constant red light End of service interval - servicing is due. After the
+
+Blinking red light See section “Troubleshooting”.
+
+
+
+**8.4 Maintenance**
+
+**WARNING**
+**Repairs to the electrical section of the power tool**
+**may be carried out only by trained electrical spe-**
+**cialists.**
+
+
+Check all external parts of the power tool for damage
+at regular intervals and check that all controls operate
+faultlessly. Do not operate the power tool if parts
+
+
+**9. Troubleshooting**
+
+
+
+are damaged or when the controls do not function
+faultlessly. If necessary, the power tool should be
+repaired by Hilti Service.
+
+
+**8.5 Checking the power tool after care and**
+**maintenance**
+
+After carrying out care and maintenance work on
+the power tool, check that all protective and safety
+devices are fitted and that they function faultlessly.
+
+
+
+**Fault** **Possible cause** **Remedy**
+
+
+The power tool doesn’t start. Interruption in the electric supply. Plug in another electric appliance
+and check whether it works.
+
+The supply cord or plug is defective. Have it checked by a trained
+electrical specialist and replaced if
+
+necessary.
+Generator with sleep mode. Apply a load to the generator by
+connecting another appliance (e.g.
+a lamp). Subsequently switch the
+power tool off and on again.
+Other electrical fault. Have it checked by a trained
+electrical specialist.
+The electronic restart interlock is Switch the power tool off and on
+activated after an interruption in the again.
+electric supply.
+
+The control switch is defective. Have it checked by a trained
+electrical specialist and replaced if
+
+necessary.
+
+
+29","The passage discusses ventilation and cleaning procedures for the Hilti TE 60/TE 60-ATC power tool, along with service indicators and maintenance guidelines.",front_matter_and_page_window
+laptop_lenovo_tc_x1:p52:c1,laptop_lenovo_tc_x1,52,"4. Check the amount of free space, and then click **Disk Cleanup** .
+
+5. A list of unnecessary file categories is displayed. Select each file category you want to delete,
+and then click **OK** .
+
+- Turn some Windows features off or remove some unnecessary programs.
+
+1. Depending on your Windows version, do one of the following:
+
+– For Windows 7: Click **Control Panel** on the Start menu.
+
+– For Windows 10: Click the Start button to open the Start menu, and then click **Windows System**
+➙ **Control Panel** .
+
+**42** ThinkCentre X1 User Guide","This passage is in the Troubleshooting section of the Lenovo ThinkCentre X1 User Guide, addressing solutions for insufficient free storage drive space. It explains how to use Disk Cleanup and manage Windows features or programs.",front_matter_and_page_window
+lg_home_theater:p28:c0,lg_home_theater,28,"|Col1|ications|
+|---|---|
+||Power supply|
+||Power consumption|
+||Net Weight|
+||External dimensions (W x H x D)|
+||Operating conditions|
+||Operating humidity|
+||Laser|
+||Signal system|
+||Frequency response (audio)|
+||Signal-to-noise ratio (audio)|
+||Dynamic range (audio)|
+||Harmonic distortion (audio)|
+||Video output|
+||COMPONENT VIDEO OUT|
+|**FM**|Tuning Range|
+|**FM**|Intermediate Frequency|
+|**FM**|Signal-to Noise Ratio|
+|**FM**|Frequency Response|
+|**AM**<br>**[MW]**|Tuning Range|
+|**AM**<br>**[MW]**|Intermediate Frequency|
+|**AM**<br>**[MW]**|Stereo mode|
+|**AM**<br>**[MW]**|Output Power|
+|**AM**<br>**[MW]**|T.H.D|
+|**AM**<br>**[MW]**|Frequency Response|
+|**AM**<br>**[MW]**|Signal-to-noise ratio|
+|**AM**<br>**[MW]**|Type|
+|**AM**<br>**[MW]**|Impedance|
+|**AM**<br>**[MW]**|Frequency Response|
+|**AM**<br>**[MW]**|Sound Pressure Level|
+|**AM**<br>**[MW]**|Rated Input Power|
+|**AM**<br>**[MW]**|Max. Input Power|
+|**AM**<br>**[MW]**|Net Dimensions (W x H x D)|
+|**AM**<br>**[MW]**|Net Weight|","The passage is on page 28 of the LG LFD750 Owner's Manual. It details technical specifications for the amplifier, speakers, tuner, and video output of the mini home theater system.",front_matter_and_page_window
+makita_drill:p7:c0,makita_drill,7,"**Adjusting the fastening torque**
+
+-  **1.** Adjusting ring **2.** Graduation **3.** Arrow
+
+The fastening torque can be adjusted in 22 levels by turning the adjusting ring. Align the graduations with the arrow
+on the tool body. You can get the minimum fastening torque at 1 and maximum torque at marking.
+The clutch will slip at various torque levels when set at the number 1 to 21. The clutch does not work at
+the marking.
+Before actual operation, drive a trial screw into your material or a piece of duplicate material to determine which
+torque level is required for a particular application.
+The following shows the rough guide of the relationship between the screw size and graduation.",Makita XFD12 manual page 7 describes adjusting fastening torque. It explains how to set torque levels using the adjusting ring and graduations.,front_matter_and_page_window
+miele_dishwasher:p4:c6,miele_dishwasher,4,"Water inlet fault ................................................................................................... 98
+Water drainage fault ............................................................................................ 99
+Fault in the AutoDos (automatic dispensing)....................................................... 100
+Spray arm fault .................................................................................................... 102
+General problems with the dishwasher...............................................................","Miele Dishwasher (11200110) manual page 98-100. Topics include water inlet fault, water drainage fault, AutoDos fault, and spray arm fault troubleshooting.",front_matter_and_page_window
+nintendo_2ds_xl:p26:c0,nintendo_2ds_xl,26,"**Performing a System Transfer**
+
+**Nintendo DSi/DSi XL** **New Nintendo 2DS XL** **Transferring from a Nintendo DSi/DSi XL to a New Nintendo 2DS XL**
+
+**IMPORTANT:** The New Nintendo 2DS XL system specifications and the Nintendo 3DS Service are constantly evolving and we may
+update or change the New Nintendo 2DS XL system or the Nintendo 3DS Service in whole or in part, without notice to you. Such up­
+dates may be required for you to play new Nintendo 3DS games, enjoy new features, or continue to access the Nintendo 3DS Service.
+After the Nintendo 3DS menu is updated, any existing or future unauthorized technical modification of the hardware or software
+of your New Nintendo 2DS XL system, or the use of an unauthorized device in connection with your system, will render the system
+permanently unplayable. Content deriving from the unauthorized modification of the hardware or software of your New Nintendo
+2DS XL system will be removed. Failure to accept the update may render games and new features unplayable.
+
+The New Nintendo 2DS XL system automatically updates a list to help limit the use of inappropriate words and a list of access points
+that can be used for network services offered by Nintendo. No prior notice for these or other minor automatic updates will be
+displayed on the screen. For other system updates, a notice will be displayed on the screen, and you will need to select “Accept” to
+receive such updates.
+
+**NOTE:** A broadband wireless network connection is required to connect to the Internet and perform a system update unless you are
+performing a system update from a Game Card. See page 32 for more information on setting up a connection.
+
+**Format System Memory**
+
+**System Update**
+
+**Nintendo 3DS family** **New Nintendo 2DS XL** **Transferring within the Nintendo 3DS family of systems**
+
+**IMPORTANT: You should delete your Nintendo eShop account first (unless you have registered a Nintendo Network ID**
+**on your system), then format your System Memory, prior to selling, recycling, or otherwise transferring your system**
+**to any third party.**
+
+Format System Memory will erase any data saved in System Memory and return the system to its factory-default state. The system
+will keep any updates you have made with the System Update feature.
+
+**IMPORTANT: The following data cannot be restored if it is erased:**","The passage discusses system transfer procedures for the New Nintendo 2DS XL, focusing on important updates, network requirements, and data management when transferring the system to another user or third party.",front_matter_and_page_window
+omron_monitor:p3:c0,omron_monitor,3,"Consult your doctor prior to using in pregnancy or if diagnosed with arrhythmia or arteriosclerosis.
+Please read this section carefully before using the unit.
+
+
+**Warning:**
+
+- Indicates a potentially hazardous situation which, if not avoided, could result in death or serious injury.
+_**(General Usage)**_
+
+
+- AlwaysconsultyourdoctorSelf-diagnosisofmeasurementresultsandself-treatmentaredangerous","The passage is in the ""Important Safety Information"" section of the OMRON HEM-7200-E manual, warning about the risks of using the device during pregnancy or with certain medical conditions.",full_document
+prusa_3d-printer:p5:c4,prusa_3d-printer,5,"8. Regular Maintenance ........................................................................................................................................ 57
+8.1. Flexible Print Sheets ................................................................................................................................ 57
+8.1.1. Double-Sided TEXTURED Print Sheet .............................................................................. 59
+8.1.2. Double-Sided SMOOTH Print Sheet ................................................................................. 59
+8.1.3.","The passage discusses regular maintenance for the Prusa MK4S, focusing on flexible print sheets and their types. It covers double-sided textured, smooth, and satin print sheets.",front_matter_and_page_window
+samsung_phone_zfold:p138:c0,samsung_phone_zfold,138,"###### Settings
+
+#### Motion smoothness
+
+Get smoother scrolling and more realistic animations by increasing the screen’s
+
+
+refresh rate.
+
+
+1. From Settings, tap Display  - Motion smoothness .
+
+
+.
+2. Tap an option, and then tap Apply
+
+#### Eye comfort shield
+
+
+This feature may help you sleep better and reduce eye strain. You can set a schedule
+
+to automatically turn this feature on and off.
+
+
+1. From Settings, tap Display  - Eye comfort shield, and then tap to enable
+
+
+this feature.
+
+
+2. Tap an option to customize:
+
+
+     - Adaptive to automatically adjust your screen’s color temperature based on
+
+your usage patterns and the time of day.
+
+
+     - Custom to set a schedule for when Eye comfort shield should be enabled.
+
+
+– Tap Set schedule and choose Always on, Sunset to sunrise, or Custom .
+
+
+–
+Drag the Color temperature slider to set the opacity of the filter.
+
+
+     - Enhanced comfort to adjust color tones and contrast of the display for more
+
+comfortable viewing.
+
+#### Screen mode
+
+
+Your device has several screen mode options which adjust the screen quality for
+
+different situations. You can select the mode according to your preference.
+
+
+1. From Settings, tap Display  - Screen mode .
+
+
+2. Tap an option to set a different screen mode.
+
+
+    - Drag the slider to adjust the white balance.
+
+
+   - Tap Advanced settings to manually change the RGB values.
+
+
+138","This passage is in the Settings section under Display. It covers Motion smoothness, Eye comfort shield, and Screen mode features.",front_matter_and_page_window
+spot_boston_dynamics:p47:c0,spot_boston_dynamics,47,"### TURNING SPOT OFF
+
+1. Walk Spot to charging, storing, or transport
+
+location. Walk Spot instead of carrying it
+whenever possible.
+
+
+2. Sit Spot.
+
+3. Power off motors with controller.
+
+
+4. Engage lockout button.
+
+5. Power off robot by pressing and holding
+
+blue button at Spot’s rear for two seconds.
+
+
+6. Select controller’s Disconnect option.
+
+
+7. Take battery to charger or plug robot into
+
+
+power source.
+
+
+### SHIPPING
+
+**ROBOT**
+
+
+To ship Spot, remove the battery and load Spot
+
+and the controller into the case.
+
+
+**BATTERY**
+
+
+The Spot Battery is considered Fully Regulated
+Dangerous Goods by the International Air Trans­
+port Association (IATA). Air shipment of any Spot
+Battery is subject to UN3480 - PI965, Section IA,
+[which is covered under IATA regulations (https://](https://www.iata.org/)
+[www.iata.org/).](https://www.iata.org/)
+
+
+**It is your responsibility to ensure compliance**
+**with these requirements** when shipping any Spot
+battery. Always check the full regulations and
+carrier requirements before shipping.
+
+
+**Notable requirements include:**
+
+
+- Batteries must be properly packed in a UN-ap­
+
+proved container, labeled, and declared ac­
+cording to IATA Dangerous Goods Regulations.
+
+
+- The battery state of charge must be =< 30%
+
+of rated capacity.
+
+
+- The weight limit per container is 35 kg.
+
+
+- The battery may be shipped by cargo aircraft
+
+only.
+
+
+- The shipment must be signed by a person
+
+certified in accordance with IATA Dangerous
+Goods Regulations.
+
+
+
+R 2.0
+
+V A
+
+##### **42**","This passage describes the procedure for turning off Spot and shipping procedures, focusing on battery handling and compliance requirements for air transport.",front_matter_and_page_window
+tesla_model_s:p127:c0,tesla_model_s,127,"#### **Using Summon**
+
+Follow these steps to use Summon to park or retrieve your
+Model S. The following steps describe how to operate both
+Dumb Summon, which moves Model S straight into or out of
+a parking space, and Actually Smart Summon, which allows
+Model S to navigate around obstacles to come to you or to
+location of your choosing.
+
+1. (Dumb Summon only) Align Model S with the parking
+space so that Model S can follow a straight path into or
+out of the space in either Drive or Reverse.
+
+2. Open the Tesla mobile app and press **Summon** .
+
+The mobile app displays live camera feeds from Model S
+to assist you in determining if the vehicle's surroundings
+are clear.
+
+**NOTE:** In order to view live camera feeds, your mobile
+device must be set up as a phone key to Model S (see
+Keys on page 24). Whenever you are viewing the camera
+feeds in the Tesla mobile app, the headlights flash
+periodically. If your vehicle is equipped with Premium
+Connectivity, the live camera feed shares the same time
+limit as the **View Live Camera** feature of Sentry Mode,
+which is 1 hour (or 15 minutes for some regions) of
+cumulative usage per day (see Sentry Mode on page
+144). If your vehicle is not equipped with Premium
+Connectivity, the camera stream is limited to 2 minutes.
+However, there is no limit to the camera stream when
+Summon is actively moving Model S, regardless of
+whether or not Model S is equipped with Premium
+Connectivity.
+
+3. (Actually Smart Summon only) **Come to Me** : Position
+yourself anywhere within the blue circle where you have a
+clear line of sight to Model S.
+
+Touch to select **Come to Me** mode. When
+
+selected, the icon is blue.
+
+4. (Actually Smart Summon only) **Go to Target** : Touch the
+crosshair icon, then drag the map to position the pin on a
+chosen destination. To subsequently change the location,
+lift your finger, reposition the map, then press and hold **Go**
+**to Target** again.
+
+Touch to select **Go to Target** mode. When
+selected, the icon is blue.
+
+5. Initiate Summon by pressing and holding:
+
+◦ **Forward** or **Reverse** (Dumb Summon).
+
+◦ **Come to Me** (Actually Smart Summon).
+
+◦ **Go to Target** (Actually Smart Summon).","The passage describes the ""Using Summon"" feature in the Tesla Model S Owner's Manual. It explains how to use Dumb Summon and Actually Smart Summon to park or retrieve the vehicle.",front_matter_and_page_window
+apple_watch:p111:c0,apple_watch,111,"**Modular**
+
+
+This watch face has a digital time display and a grid layout that lets you add many features
+
+to give you a thorough view of your day.
+
+
+               - _Customizable features:_ Color
+
+
+               - _Available complications:_ Activity • Alarms • Astronomy (Moon Phase) • Audiobooks •
+
+
+Blood Oxygen • Calculator • Calendar (Today’s Date, Your Schedule) • Camera Remote
+
+              - Compass (Compass, Elevation) • Contacts • Controls (Battery, Cellular) • Cycle
+
+Tracking • ECG • Find Devices • Find Items • Find People • Heart Rate • Home • Mail •
+
+Maps (Maps, Nearby Transit) • Messages • Mindfulness • Music • News • Noise (Sound
+
+Levels) • Now Playing • Phone • Podcasts • Reminders • Remote • Shortcuts • Sleep •
+
+Stocks • Stopwatch • Timer • Tips • Voice Memos • Walkie-Talkie • Weather • Workout •
+
+World Clock (Sunrise/Sunset)
+
+
+**Modular Compact**
+
+
+With this watch face, available only on Apple Watch SE and Apple Watch Series 4 and later,
+
+you can choose up to three complications as well as a digital or analog dial.
+
+
+               - _Customizable features:_ Color • Dial (Analog, Digital)
+
+
+               - _Available complications:_ Activity • Alarms • Astronomy (Earth, Moon, Solar, Solar
+
+
+System) • Audiobooks • Blood Oxygen • Calculator • Calendar (Today’s Date, Your
+
+Schedule) • Camera Remote • Compass (Compass, Elevation) • Contacts • Controls
+
+(Battery, Cellular) • Cycle Tracking • ECG • Find Devices • Find Items • Find People •
+
+Heart Rate • Home • Mail • Maps (Maps, Nearby Transit) • Messages • Mindfulness •
+
+Music • News • Noise (Sound Levels) • Now Playing • Phone • Podcasts • Reminders •
+
+Remote • Shortcuts • Sleep • Stocks • Stopwatch • Time (Analog Seconds, Analog Time,
+
+Digital Seconds, Digital Time) • Timer • Tips • Voice Memos • Walkie-Talkie • Weather •
+
+Workout • World Clock (Sunrise/Sunset)
+
+
+Apple Watch User Guide 111","This passage describes the ""Modular"" watch face features in the Apple Watch User Guide. It details customizable options and available complications for the watch face layout.",front_matter_and_page_window
+bosch_oven:p17:c1,bosch_oven,17,"The D field lights up red when the appliance is
+switched on. The D field does not light up when the
+appliance is switched off.
+
+17","Bosch Oven manual page 17 describes the childproof lock feature, explaining that the D field lights up red when the appliance is switched on and does not light up when it is switched off.",front_matter_and_page_window
+dell_coffeemaker:p11:c0,dell_coffeemaker,11,"### **_ZIF Connectors_**
+
+Some of the computer’s interface connectors are zero insertion force (ZIF)
+connectors. These connectors are not removable, but they must be released
+to disconnect a cable from them (see Figure 4).
+
+
+_movable part of_
+_connector_
+_(do not remove)_
+
+
+_**Figure 4. Disconnecting an Interface Cable**_
+
+
+**NOTICE: The ZIF connectors are fragile. To avoid damage, do not**
+**apply too much pressure to the movable part of the connector.**
+
+
+To disconnect an interface cable from a ZIF connector, perform the following
+steps:
+
+
+1. Insert a small flat-blade screwdriver under the movable part of the
+
+connector.
+
+
+2. Pull gently upward on the movable part of the connector until it releases
+the interface cable.
+
+
+3. Grasp the interface cable and pull it out of the connector.
+
+
+To reconnect an interface cable to a ZIF connector, perform the following
+steps:
+
+
+1. Use a small flat-blade screwdriver to open the movable part of the ZIF
+
+connector.
+
+
+2. Orient the end of the interface cable with the ZIF connector, and insert the
+end of the cable into the connector.
+
+
+3. While holding the cable in place, close the ZIF connector.
+
+
+To ensure a firm connection, make sure the ZIF connector is completely
+closed.
+
+
+suppport.dell.com _Dell Latitude L400 Service Manual_ _5_","The passage discusses ZIF connectors in the Dell Latitude L400 Service Manual, explaining how to disconnect and reconnect interface cables using a screwdriver. It focuses on the procedure for handling ZIF connectors.",front_matter_and_page_window
+dewalt_saw:p3:c0,dewalt_saw,3,"Fig. C
+Fig. B
+Fig. D
+Fig. F
+Fig. E
+Fig. G
+Fig. I
+Fig. H
+13
+10
+14
+11
+9
+3
+2
+15
+16
+18
+17
+6
+19
+LOOSEN
+DESSERRER
+AFLOJAR
+TIGHTEN
+SERRER
+AJUSTAR
+16","The passage is on page 3 of the DeWalt DWE574/575/575SB manual, detailing part numbers and labels for components and safety instructions. It identifies equipment parts and safety alerts.",front_matter_and_page_window
+dji_mavic_pro:p52:c0,dji_mavic_pro,52,"#### **Flight**
+
+Once pre-flight preparation is complete, it is recommended that you use the flight simulator in the DJI GO
+4 app to hone your flight skills and practice flying safely. Ensure that all flights are carried out in an open
+
+area.
+
+
+~~Flight Environment Requirements~~
+
+
+1. Do not use the aircraft in severe weather conditions. These include wind speeds exceeding 10 m/s,
+
+snow, rain and fog.
+2. Fly in open areas. Tall structures and large metal structures may affect the accuracy of the on-board
+
+compass and GPS system.
+3. Avoid obstacles, crowds, high voltage power lines, trees, and bodies of water.
+4. Minimize interference by avoiding areas with high levels of electromagnetism, including base stations
+
+
+and radio transmission towers.
+
+5. Aircraft and battery performance is subject to environmental factors such as air density and temperature.
+
+Be very careful when flying at altitudes greater than 16404 feet (5000 meters) above sea level, as the
+performance of the battery and aircraft may be affected.
+
+6. The Mavic Pro cannot use P-mode within the polar areas.
+
+
+~~Flight Limits and No-Fly Zones~~
+
+
+All unmanned aerial vehicle (UAV) operators should abide by all regulations set forth by government and
+regulatory agencies including the ICAO and the FAA. For safety reasons, flights are limited by default,
+which helps users operate this product safely and legally. Flight limitations include height limits, distance
+
+limits, and No-Fly Zones.
+When operating in P-mode, height limits, distance limits, and No-Fly Zones function concurrently to
+manage flight safety.
+
+
+Maximum flight altitude & Radius Limits
+
+Maximum flight altitude and radius limits may be changed in the DJI GO 4 app. Be aware that the
+maximum flight altitude cannot exceed 1640 feet (500 meters). In accordance with these settings, your
+Mavic Pro will fly in a restricted cylinder, as shown below:
+
+
+Maximum Flight Altitude Max Radius
+
+
+Home Point
+
+
+Height of aircraft
+when turned on
+
+
+**52** © 2017 DJI All Rights Reserved.","The passage discusses flight environment requirements and restrictions for the Mavic Pro, including weather conditions, flight areas, altitude limits, and No-Fly Zones. It covers safety guidelines and operational limitations.",front_matter_and_page_window
+dyson_v12:p10:c0,dyson_v12,10,"## Washing your Laser Slim Fluffy™ brush bar
+
+Your Laser Slim Fluffy™ cleaner head has a washable brush bar. To maintain
+optimum performance, check and wash your brush bar regularly.
+
+
+Make sure your machine is disconnected from the charger and take care not
+to touch the trigger.
+
+The end cap is
+
+cap.
+
+
+Remove your brush bar
+
+Don’t put any part of your machine in a dishwasher or use detergents,
+polishes or air fresheners.
+
+
+Press the cleaner head release button on the end of the wand. Place the
+cleaner head upside down.
+
+
+Push the end cap up fully and pull the brush bar out of the cleaner head.
+
+
+
+
+
+
+
+Wash and dry your brush bar
+
+Hold your brush bar under running water and gently rub to remove any lint
+or dirt.
+
+
+Stand your brush bar upright as shown. Leave to dry completely for at least
+24 hours.
+
+
+Replace your brush bar
+
+Before replacing, check that your brush bar is completely dry.
+
+
+Reattach the end cap to your brush bar.
+
+
+Slide your brush bar into the cleaner head. Push the end cap back down to
+the closed position.
+
+
+Cleaning your laser lens
+To maintain optimum performance, keep your laser lens clean. Only clean
+the lens when the cleaner head is not attached to your machine.
+
+
+Use a soft, dry, lint-free cloth to wipe the lens.
+
+
+
+
+
+
+
+
+
+The end cap should
+be attached to the
+
+cleaner head at an
+angle less than 90°,
+any angle greater
+than this will not allow
+the end cap to close.","The passage describes washing the Laser Slim Fluffy™ brush bar. It outlines steps to remove, clean, and reattach the brush bar.",full_document
+electrolux_oven:p27:c0,electrolux_oven,27,"usage, tables and tips electrolux 27
+
+|Type of<br>baking|Oven function|Col3|Oven<br>level|Temperature<br>°C|Time<br>Hr: Mins.|
+|---|---|---|---|---|---|
+|Cake with crumble topping<br>(dry)||Convection with<br>ring heating<br>element|3|150-160|0:20-0:40|
+|Buttered almond cake/sugar<br>cakes||Conventional|3|190-2101)|0:15-0:30|
+|Fruit flans <br>(made with yeast dough/<br>sponge mixture)2)||Convection with<br>ring heating<br>element|3|150|0:35-0:50|
+|Fruit flans <br>(made with yeast dough/<br>sponge mixture)2)||Conventional|3|170|0:35-0:50|
+|Fruit flans made with short<br>pastry||Convection with<br>ring heating<br>element|3|160-170|0:40-1:20|
+|Yeast cakes with delicate<br>toppings (e. g, quark, cream,<br>custard)||Conventional|3|160-1801)|0:40-1:20|
+|Pizza (with a lot of topping)2)||Convection with<br>ring heating<br>element|1|180-2001)|0:30-1:00|
+|Pizza (thin crust)||Convection with<br>ring heating<br>element|1|200-2201)|0:10-0:25|
+|Unleavened bread||Convection with<br>ring heating<br>element|1|200-220|0:08-0:15|
+|Tarts (CH)||Convection with<br>ring heating<br>element|1|180-200|0:35-0:50|","Electrolux Oven (E4RM3Q) manual page 27 details baking settings for various items like cakes, flans, pizzas, and breads, specifying oven functions, temperatures, and times. It focuses on convection and conventional modes for different baked goods.",front_matter_and_page_window
+ford_mach_e:p406:c0,ford_mach_e,406,"**Ford Protect**
+
+
+
+**Less Cost to Properly Maintain Your**
+**Vehicle**
+
+
+The Ford Protect extended service plan
+also offers a Premium Maintenance Plan
+that covers all scheduled maintenance,
+and selected wear items. The coverage is
+prepaid, so you never have to worry about
+the cost of your vehicle’s maintenance.
+
+
+Covered maintenance includes:
+
+ Windshield wiper blades.
+
+ Clutch disc - if equipped.
+
+ Brake pads and linings.
+
+ - Shock absorbers.
+
+ - Struts.
+
+ Cabin air filter replacement every
+32,000 km (20,000 mi).
+
+
+**Interest Free Finance Options**
+
+
+Just a 5% down payment provides you
+with an affordable, no interest, no fee
+payment program allowing you all the
+security and benefits Ford Protect
+extended service plan has to offer while
+paying over time. You are pre-approved
+with no credit check or hassles. To learn
+more, call our Ford Protect extended
+service plan specialists at 800-367-3377.
+
+
+Ford Protect Extended Service Plan
+P.O. Box 321067
+Detroit, MI 48232
+
+
+**Ford Protect Extended Service**
+**Plan - Canada Only**
+
+
+You can get more protection for your
+vehicle by purchasing a Ford Protect
+extended service plan. Ford Protect
+extended service plan is the only service
+contract backed by Ford Motor Company
+of Canada, Limited. Depending on the plan
+you purchase, Ford Protect extended
+service plan provides benefits such as:
+
+
+
+
+- Rental reimbursement.
+
+Coverage for certain maintenance and
+wear items.
+
+Protection against repair costs after
+your New Vehicle Limited Warranty
+Coverage expires.
+
+- Roadside Assistance benefits.
+
+
+There are several Ford Protect extended
+service plans available in various time,
+distance and deductible combinations.
+Each plan is tailored to fit your own driving
+needs, including reimbursement for towing
+and rental. When you purchase Ford
+Protect extended service plan, you receive
+added peace-of-mind protection
+throughout Canada, the United States and
+Mexico, provided by a network of
+participating authorized Ford Motor
+Company dealers.
+
+
+**Note:** _Repairs performed outside of Canada_
+_and the United States are not eligible for_
+_Ford Protect extended service plan_
+_coverage._
+
+
+This information is subject to change. Visit
+your local Ford of Canada dealer or
+www.ford.ca to find the Ford Protect
+extended service plan that is right for you.
+
+
+
+402
+
+
+Mustang Mach-E (CGW) Canada/Mexico/Philippines/South Africa/United States of America, enUSA, Edition date: 202408, DOM","The 2025 Ford Mustang Mach-E Owner's Manual discusses the Ford Protect extended service plan, focusing on maintenance coverage, finance options, and benefits like rental reimbursement and roadside assistance.",front_matter_and_page_window
+heat_pump_dryer:p34:c0,heat_pump_dryer,34,"## **Program chart**
+
+|Smoothing Very small load (2.2 lb/1 kg)*|Col2|
+|---|---|
+|**Normal, Hand iron**|**Normal, Hand iron**|
+|Items|– Cotton and linen fabric.<br>– For minimum iron items made of cotton, mixed, or synthetic fiber.<br>For example, pants, jackets, and shirts.|
+|Tip|– This program smoothes out creasing caused during the spin cycle<br>in the washing machine.<br>– This program is also suitable for dry fabrics.<br>– Please remove the garments as soon as the program has finished.|
+|**Woolens/Silks**<br>**Small load** (4.4 lb/2 kg)*|**Woolens/Silks**<br>**Small load** (4.4 lb/2 kg)*|
+|Items|– For woolen garments and fabric containing wool blends. For<br>example, pullovers, knitted jackets, and pantyhose.<br>– Silk garments which are suitable for tumble drying, e.g., blouses<br>and shirts.|
+|Tip|– Woolen garments are loosened and fluffed up in a short amount of<br>time.<br>– The program reduces the amount of creases in silk garments that<br>are suitable for tumble drying.<br>– The items are not dried completely in this program.<br>– Please remove the garments as soon as the program has finished.|
+|**Dress Shirts**<br>**Small load** (4.4 lb/2 kg)*|**Dress Shirts**<br>**Small load** (4.4 lb/2 kg)*|
+|**Normal plus, Normal, Slightly dry, Hand iron****, Hand iron**|**Normal plus, Normal, Slightly dry, Hand iron****, Hand iron**|
+|Items|For all shirts and blouses.|
+|**MobileControl** |**MobileControl** |","The passage is part of the program chart in the Miele Heat Pump Dryer manual. It details specific drying programs for smoothing, woolens/silks, and dress shirts, including load sizes, suitable items, and tips for each program.",front_matter_and_page_window
+hilti_hammer:p18:c1,hilti_hammer,18,"This constitutes Hilti’s entire obligation with regard
+to warranty and supersedes all prior or contemporaneous comments and oral or written agreements
+concerning warranties.
+
+**Hilti Corporation**
+
+**Dietmar Sartor** **Jan Doongaji**
+Head of BA Quality and Process Senior Vice President
+Management
+
+Business Area Electric Tools & Ac- Business Unit Drilling
+cessories and Demolition
+
+03 2008 03 2008
+
+31","This passage is on page 18 of the Hilti TE 60 / TE 60-ATC Operating Instructions. It discusses the warranty terms and Hilti's liability, stating that the warranty supersedes all prior agreements.",front_matter_and_page_window
+laptop_lenovo_tc_x1:p37:c0,laptop_lenovo_tc_x1,37,"1. Click the Start button to open the Start menu.
+
+2. Depending on your Windows version, do one of the following:
+
+– For Windows 7: Click **Control Panel** ➙ **User Accounts** .
+
+– For Windows 10: Click **Settings** ➙ **Accounts** .
+
+3. Follow the instructions on the screen.
+
+### **Using the cover presence switch**
+
+The cover presence switch prevents the computer from logging in to the operating system when the
+computer cover is not properly installed or closed.
+
+To enable the cover-presence-switch connector on the system board, do the following:
+
+1. Start the Setup Utility program. See “Starting the Setup Utility program” on page 29.
+
+2. Select **Security** ➙ **Chassis Intrusion Detection** and press Enter.
+
+3. Select **Enabled** and press Enter.
+
+4. Exit the Setup Utility program. See “Exiting the Setup Utility program” on page 33.
+
+When the cover-presence-switch connector on the system board is enabled, if the cover presence switch
+detects that the computer cover is not correctly installed or closed, an error message will be displayed when
+you turn on the computer. To bypass the error message and log in to the operating system, do the following:
+
+1. Properly install or close the computer cover.
+
+2. Start and then exit the Setup Utility program. See “Starting the Setup Utility program” on page 29 and
+“Exiting the Setup Utility program” on page 33.
+
+### **Using and understanding firewalls**
+
+A firewall can be hardware, software, or a combination of both depending on the level of security required.
+Firewalls work on a set of rules to determine which inbound and outbound connections are authorized. If the
+computer is preinstalled with a firewall program, it helps protect against computer Internet security threats,
+unauthorized access, intrusions, and Internet attacks. It also protects your privacy. For more information
+about how to use the firewall program, refer to the help system of your firewall program.
+
+To use Windows Firewall, do the following
+
+1. Depending on your Windows version, do one of the following:
+
+- For Windows 7: Click **Control Panel** on the Start menu.
+
+- For Windows 10: Click the Start button to open the Start menu, and then click **Windows System** ➙
+**Control Panel** .",The passage describes procedures for accessing security settings and using the cover presence switch on Lenovo ThinkCentre X1 models. It covers enabling the cover presence switch and using Windows Firewall.,front_matter_and_page_window
+lg_home_theater:p7:c4,lg_home_theater,7,"|Col1|Col2|• DIMMER button<br>• DISP.MODE button<br>ECHO VOL. ( / ), MIC<br>• CLEAR button<br>• ZOOM button<br>• MARKER, SEARCH bu<br>VOLUME -/+ buttons<br>TITLE button<br>(Use the TITLE button to<br>included on DVD video<br>DISPLAY button<br>• SOUND MODE button<br>• AUDIO ( ) button<br>• SUBTITLE ( ) button<br>• RETURN ( ) button -<br>SLEEP button<br>Pod button<br>MUTE ( )button<br>Remote Control<br>Remove the bat<br>the Remote Con<br>(size AAA) batte<br>aligned correctly<br>aution<br>o not mix old and new batter<br>pes of batteries (standard, a|Col4|Col5|Col6|
+|---|---|---|---|---|---|
+|||||||","The passage describes the remote control's buttons and their functions for the LG LFD750 Mini Home Theater. It details button labels, operations, and battery installation instructions.",front_matter_and_page_window
+makita_drill:p13:c0,makita_drill,13,"2. **No cargue nunca un cartucho de batería que**
+**esté completamente cargado. La sobrecarga**
+**acortará la vida de servicio de la batería.**
+
+3. **Cargue el cartucho de batería a una tempera-**
+**tura ambiente de 10 °C - 40 °C (50 °F - 104 °F).**
+**Si un cartucho de batería está caliente, déjelo**
+**enfriar antes de cargarlo.**
+4. **Cargue el cartucho de batería si no va a utili-**
+**zarlo durante un período prolongado (más de**
+**seis meses).**
+
+#### **DESCRIPCIÓN DEL** **FUNCIONAMIENTO**
+
+**Indicación de la capacidad restante**
+**de la batería**
+
+_**Sólo para cartuchos de batería con una “B” al final**_
+_**del número de modelo**_
+
+**Instalación o extracción del**
+
+**cartucho de batería**
+
+-  **1.** Luces indicadoras **2.** Botón de verificación
+
+Oprima el botón de verificación en el cartucho de la
+batería para que indique la capacidad restante de la
+batería. Las luces indicadoras se iluminarán por algunos segundos.","The passage discusses battery charging guidelines and battery status indicators for the Makita XFD12. It covers proper charging conditions, avoiding overcharging, and using indicator lights to check battery level.",front_matter_and_page_window
+miele_dishwasher:p3:c0,miele_dishwasher,3,"## **Contents**
+
+Refill reminders.................................................................................................... 43
+AutoOpen ............................................................................................................ 43
+Extra clean........................................................................................................... 44
+Extra dry ..............................................................................................................","Miele Dishwasher (11200110) manual: This passage discusses refill reminders and features like AutoOpen, Extra Clean, and Extra Dry settings. It covers program options and operational features.",front_matter_and_page_window
+nintendo_2ds_xl:p25:c0,nintendo_2ds_xl,25,**46** **47**,"The passage discusses transferring data between New Nintendo 2DS XL systems and other Nintendo 3DS family systems, detailing the process, limitations, and consequences of system transfers. It focuses on data transfer rules and ID registration.",front_matter_and_page_window
+omron_monitor:p2:c2,omron_monitor,2,"4.4 Storage................................................ 17
+**5. Optional Parts.........................................18**
+**6. Technical Data ........................................19**
+
+**7.** **Some Useful Information about Blood Pressure.... 22**","The passage is in the storage section of the manual, discussing storage instructions for the device. It also includes sections on optional parts and technical data.",full_document
+prusa_3d-printer:p2:c0,prusa_3d-printer,2,"Original Prusa MK4S: Official Instructions
+
+_Handbook version 1.01 - September 26th, 2024_
+
+If you need to download this handbook in other languages, such as Deutsch, Français,
+Italiano, Español, Čeština, and Polski, visit [https://prusa.io/mk4s or scan the QR code on](https://prusa.io/mk4s)
+the right. This link will also take you to a hub containing the latest downloads (firmware,
+handbook, drivers, PrusaSlicer) and help articles.
+
+In this handbook, you will learn everything you need to set up your printer, use it, perform
+routine maintenance, and more. Assembly instructions, along with other useful information,
+can be found at [prusa.io/mk4s.](https://prusa.io/mk4s)
+
+The handbook primarily references the Original Prusa MK4S, as it is virtually identical to
+the MK3.9S from the user's perspective. Therefore, the instructions provided are equally
+applicable to the MK3.9S.
+
+Quick Guide to the First Print
+
+1. Read the Safety Instructions carefully (page 8).
+
+2. Place the printer on a flat and stable surface and plug it in. (page 15)
+
+3. If you bought the assembled printer, remove the test print from the print sheet (remove the
+sheet, bend it, remove the print), then place the print sheet back. (page 17)
+
+4. Calibrate the printer using the Selftest Wizard. (page 18)
+
+5. Insert the USB drive that came with your printer and print your first object. (page 23)
+
+Tips, advice or important information that will help you when working with the printer.
+
+This part of the text is very important, please read it carefully! It is directly related to the correct
+operation of the printer and its safe operation.
+
+This information applies to the Original Prusa MK4S 3D printer assembly kit.
+
+How to contact Prusa Research technical support:","The passage introduces the Original Prusa MK4S 3D printer handbook, covering its purpose, language options, and applicability to both MK4S and MK3.9S models. It outlines the first steps for setup and initial printing.",front_matter_and_page_window
+samsung_phone_zfold:p51:c0,samsung_phone_zfold,51,"###### Getting started
+
+
+     - Bitmoji : Create your own personal emoji and use it in stickers.
+
+
+     Mojitok : Create your own stickers or insert automatically suggested ones.
+
+
+     - AR Emoji : Create your own personal emoji and use it in stickers you can
+
+
+share.
+
+
+     - Keyboard size : Adjust the height and width of the keyboard.
+
+
+     - Text editing : Use an editing panel to help pinpoint text that you want to
+
+
+cut, copy, and paste.
+
+##### Configure the Samsung keyboard
+
+
+Set customized options for the Samsung keyboard.
+
+###### ◌ [From the Samsung keyboard, tap] Settings for the following options:
+
+
+     - Languages and types : Set the keyboard type and choose which languages
+
+are available on the keyboard.
+
+
+– To switch between languages, swipe the Space bar left or right.
+
+
+Smart typing
+
+
+     - Predictive text : Display suggested words and phrases as you type.
+
+
+     - Suggest emojis : Display suggested emojis as you type.
+
+
+     - Suggest stickers while typing : Display suggested stickers as you type.
+
+
+     - Auto replace : Automatically replace what you type with predictive text
+
+
+recommendations.
+
+
+     - Suggest text corrections : Underline misspelled words in red and suggest
+
+
+corrections.
+
+
+     - Text shortcuts : Create shortcuts for frequently used phrases.
+
+
+     - More typing options : Customize additional typing options.
+
+
+Style and layout
+
+
+     - Keyboard toolbar : Show or hide the keyboard toolbar.
+
+
+     - High contrast keyboard : Adjust the size of the Samsung keyboard and
+
+change its colors to increase the contrast between the keys and the
+
+
+background.
+
+
+     - Theme : Choose a theme for your keyboard.
+
+
+51","This passage is in the ""Getting started"" section of the Samsung Galaxy Z Fold5/Flip5 manual. It covers configuring the Samsung keyboard, including language settings, smart typing features, and style/layout options.",front_matter_and_page_window
+spot_boston_dynamics:p41:c1,spot_boston_dynamics,41,##### **36**,"The passage discusses waypoints and actions during mission recording and replay. It explains how Spot places waypoints, tracks features, and executes actions based on location.",front_matter_and_page_window
+tesla_model_s:p19:c0,tesla_model_s,19,"### **Instrument Panel**
+
+|Indicator|Description|
+|---|---|
+||**(Canada)**A parking brake fault is detected. Contact Tesla. SeeParking Brake on page 83.|
+||**(USA and Mexico)** The parking brake is manually applied. SeeParking Brake on page 83.|
+||**(Canada)**The parking brake is manually applied. SeeParking Brake on page 83.|
+||Tire pressure warning. The pressure of a tire is out of range. If a fault with the Tire Pressure Monitoring<br>System (TPMS) is detected, the indicator flashes. For a TPMS fault, contact Tesla. SeeTire Care and<br>Maintenance on page 186.|
+||A seat belt for an occupied seat is not fastened. SeeSeat Belts on page 42.|
+||Airbag safety. If this red indicator does not flash on briefly when Model S prepares to drive, or if it remains on,<br>contact Tesla immediately. SeeAirbags on page 51.|
+||Front fog lights are on, if equipped. SeeLights on page 77.|
+||Rear fog lights, if equipped. SeeLights on page 77.|
+||Parking lights (side marker lights, tail lights, and license plate lights) are on. SeeLights on page 77.|
+||Low beam headlights are on.|
+
+
+
+**Overview** **17**","Tesla Model S Owner's Manual, Instrument Panel section. The passage describes indicator lights and their meanings related to parking brake status, tire pressure, seat belts, airbag safety, and lighting systems.",front_matter_and_page_window
+apple_watch:p215:c0,apple_watch,215,"**View a photo memory on the watch face**
+
+
+In addition to viewing photo memories in the Photos app on your Apple Watch, you can
+
+view them on the Siri and Photos watch faces.
+
+
+               - _See a recent memory from the Siri watch face:_ Choose the Siri watch face, then tap a
+
+
+memory.
+
+
+               - _See photos from Memories on the Photos watch face:_ Open the Apple Watch app on
+
+
+your iPhone, tap Face Gallery, tap the Photos watch face, then tap Dynamic.
+
+
+The Dynamic watch face displays photos from your recent Memories, and it updates
+
+when you have new ones.
+
+
+**View a Live Photo on Apple Watch**
+
+
+Look for the Live Photo symbol in the bottom-left corner of a photo, then touch and
+
+hold the photo.
+
+
+[For more information about Live Photos, see the iPhone User Guide.](https://support.apple.com/guide/iphone/welcome/ios)
+
+
+**Share a photo**
+
+
+While viewing a photo in the Photos app on your Apple Watch, tap, then choose a
+
+sharing option.
+
+
+**Create a photo watch face**
+
+
+While viewing a photo in the Photos app on your Apple Watch, tap, turn the
+
+Digital Crown to scroll up, then tap Create Face. You can also create a Kaleidoscope watch
+
+face based on the photo, or add a new Photos watch face in the Apple Watch app on your
+
+iPhone. See Customize the watch face.
+
+
+**Tip:** You can easily create a watch face on your iPhone. Open the Photos app on your
+
+iPhone, tap a photo, tap, swipe up, then tap Create Watch Face.
+
+
+To learn how to choose a different photo album, see Choose a photo album and
+
+manage storage.
+
+
+Apple Watch User Guide 215",This passage is in the Apple Watch User Guide (watchOS 8) on page 215. It covers viewing photo memories and Live Photos on the watch face and creating photo-based watch faces.,front_matter_and_page_window
+bosch_oven:p45:c0,bosch_oven,45,# 6,"The passage discusses grilling features in a Bosch oven, explaining how to use a universal pan to catch liquid and keep the cooking compartment cleaner. It focuses on the grilling function and its setup.",front_matter_and_page_window
+dell_coffeemaker:p10:c1,dell_coffeemaker,10,"|Table 1. Screw Placeme and Sizes|ent Mat With Component|t Screw Counts|
+|---|---|---|
+|**Speaker:**<br>M2 x 5 mm<br>(2 each, silver,<br>with rubber washer)|**Audio I/O Cover:**<br>M2 x 4 mm (2 each)|**System Board**<br>**Assembly:**<br>M2 x 3.5 mm (6 each)|
+
+_4_ _Dell Latitude L400 Service Manual_","The passage is part of a screw placement mat table in the Dell Latitude L400 Service Manual, detailing screw specifications for the Speaker, Audio I/O Cover, and System Board Assembly.",front_matter_and_page_window
+dewalt_saw:p11:c2,dewalt_saw,11,"As you finish a cut, release the trigger switch and allow the
+blade to stop before lifting the saw from the work. As you
+lift the saw, the spring-tensioned lower blade guard will
+automatically close under the blade. Remember the blade
+is exposed until this occurs. Never reach under the work
+for any reason. When you have to retract the lower blade
+guard manually (as is necessary for starting pocket cuts),
+always use the retracting lever.
+
+## � [WARNING:] [ When cutting thin strips, be careful to ensure ]
+
+_that small cutoff pieces don’t hang up on the inside of the_
+_lower blade guard._
+**Ripping (Fig. P)**
+Ripping is the process of cutting wider boards into narrower
+strips – cutting grain lengthwise. Hand guiding is more
+
+**English**
+
+difficult for this type of sawing and the use of a D e WALT rip
+fence is recommended.
+
+**Pocket Cutting (Fig. Q)**
+
+## � [WARNING:] [ Never tie the lower blade guard in a raised ]
+
+_position. Never move the saw backwards when pocket_
+_cutting. This may cause the saw to raise up off the work_
+_surface, which could cause injury._
+A pocket cut is one that is made in a floor, wall or other
+flat surface.
+
+1. Adjust the saw shoe so the blade cuts at desired depth.
+2. Tilt the saw forward and rest front of the shoe on
+
+material to be cut.
+
+3. Using the lower blade guard retracting lever, retract the
+lower blade guard to an upward position. Lower the rear of
+the shoe until the blade teeth almost touch the cutting line.
+4. Release the lower blade guard (its contact with the work
+will keep it in position to open freely as you start the cut).
+Remove your hand from the lower blade guard retracting
+lever and firmly grip the auxiliary handle ~~**5**~~, as shown in
+Figure Q. Position your body and arm to allow you to resist
+kickback if it occurs.
+
+5. Make sure blade is not in contact with cutting surface
+before starting saw.
+6. Start the motor and gradually lower the saw until its shoe
+rests flat on the material to be cut. Advance saw along the
+cutting line until cut is completed.
+7. Release the trigger switch and allow the blade to stop
+completely before withdrawing the blade from the material.
+8. When starting each new cut, repeat the above steps.
+
+**MAINTENANCE**","The passage discusses safe saw operation and pocket cutting procedures for the DeWalt DWE574/575/575SB circular saw, focusing on blade guard mechanics, proper cutting techniques, and safety warnings.",front_matter_and_page_window
+dji_mavic_pro:p30:c0,dji_mavic_pro,30,"Mavic Pro User Manual
+
+
+
+
+
+
+
+Charging the Intelligent Flight Battery
+
+
+1. Connect the Battery Charger to a power source (100-240V, 50/60Hz).
+2. Connect the Battery to the Charger to start charging.
+
+3. The Battery Level Indicator will display the current battery level as it is charging.
+4. The Intelligent Flight Battery is fully charged when the Battery Level Indicators are all off. Detach the
+
+battery from the Charger.
+5. Allow battery temperature to drop to room temperature before storing for an extended period.
+6. The charger will stop charging the battery if the battery cell’s temperature is not within the operating
+
+range (5°C to 40°C).
+
+
+Always turn off the battery before inserting it or removing it from the Mavic Pro. Never insert or
+
+remove a battery when it is turned on.
+
+
+Power Outlet
+Intelligent Flight Battery Charger
+
+
+
+
+
+
+
+
+
+
+
+**30** © 2017 DJI All Rights Reserved.","The passage is in the Mavic Pro User Manual, section on Charging the Intelligent Flight Battery. It details the process of charging the battery, including connection steps, indicators, temperature considerations, and safety precautions.",front_matter_and_page_window
+dyson_v12:p12:c0,dyson_v12,12,"## Clearing blockages from your Hair screw tool
+
+Your Hair screw tool doesn't have a washable brush bar. To maintain optimum
+performance, check your brush bar regularly and clear any obstructions.
+
+
+Make sure your machine is disconnected from the charger and take care not to
+touch the trigger.
+
+
+Remove the cover and brush bar
+
+
+Remove the Hair screw tool from the wand or machine.
+
+
+Push the base plate open. Press the red lever down to release the cleaner head
+
+cover.
+
+
+Pull the cleaner head cover off the main body of the tool.
+
+
+Look for obstructions
+
+Pull your brush bar firmly to remove it from the main body.
+
+
+Check and remove any obstructions from all three parts of your Hair screw
+tool.
+
+
+Your Hair screw tool isn't washable. Wipe over with a damp lint-free cloth.
+
+
+Don’t put any part of your machine in a dishwasher or use detergents,
+polishes or air fresheners.
+
+
+Re–assemble Hair screw tool",The passage describes clearing blockages from the Hair screw tool. It outlines steps to remove and check the tool's components for obstructions.,full_document
+electrolux_oven:p31:c1,electrolux_oven,31,"|Food to be<br>cooked|Oven function|Col3|Shelf<br>position|Temperature<br>°C|Time|
+|---|---|---|---|---|---|
+|Frozen pizza||Conventional|3|as per manufac­<br>turer’s instruc­<br>tions|as per manufac­<br>turer’s instruc­<br>tions|
+|Chips1) <br>(500 g)||Convection with<br>ring heating<br>element|3|200-220|as per manufac­<br>turer’s instruc­<br>tions|
+|Baguettes||Conventional|3|as per manufac­<br>turer’s instruc­<br>tions|as per manufac­<br>turer’s instruc­<br>tions|
+|Fruit flans||Conventional|3|as per manufac­<br>turer’s instruc­<br>tions|as per manufac­<br>turer’s instruc­<br>tions|
+
+1) Comments: Turn chips 2 or 3 times during cooking","The passage is on page 31 of the Electrolux Oven manual, detailing cooking times and temperatures for frozen meals. It covers frozen pizza, chips, baguettes, and fruit flans.",front_matter_and_page_window
+ford_mach_e:p167:c0,ford_mach_e,167,"**Charging Your Vehicle**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mustang Mach-E (CGW) Canada/Mexico/Philippines/South Africa/United States of America, enUSA, Edition date: 202408, DOM","The passage is part of the ""Charging Your Vehicle"" section in the 2025 Ford Mustang Mach-E Owner's Manual, detailing fault indicators related to charging system issues.",front_matter_and_page_window
+heat_pump_dryer:p69:c0,heat_pump_dryer,69,"**Product dimensions**
+
+
+**Dimensions**
+
+
+ 5.2 ft (1.6 m) drain hose,
+
+detachable, top right on the rear
+
+
+ 6.5 ft (2 m) power cord, bottom
+
+right on the rear
+
+
+**Installation on a plinth**
+
+
+– WTS 510
+
+
+## **Installation and connection**
+
+**Washer-dryer stack**
+
+
+– WTV502 or WTV512
+
+
+69","This passage discusses the product dimensions and installation options for the Miele Heat Pump Dryer, specifically focusing on the drain hose and power cord lengths, and compatible plinth and washer-dryer stack models.",front_matter_and_page_window
+hilti_hammer:p11:c0,hilti_hammer,11,"g) **Avoid touching rotating parts. Switch the power**
+**tool on only after bringing it into position at**
+**the workpiece.** Touching rotating parts, especially
+rotating insert tools, may lead to injury.
+h) **Always lead the supply cord and extension cord**
+**away from the power tool to the rear while**
+**working.** This helps to avoid tripping over the cord
+while working.
+i) **When using the power tool for mixing, set the**
+**function selector switch to “Hammer drilling”**
+**and wear protective gloves.**
+j) **Children must be instructed not to play with the**
+**appliance.**
+k) **The appliance is not intended for use by chil-**
+**dren, by debilitated persons or those who have**
+**received no instruction or training.**
+l) Dust from material such as paint containing lead,
+some wood species, minerals and metal may be
+harmful. Contact with or inhalation of the dust
+may cause allergic reactions and/or respiratory
+diseases to the operator or bystanders. Certain
+kinds of dust are classified as carcinogenic such
+as oak and beech dust especially in conjunction
+with additives for wood conditioning (chromate,
+wood preservative). Material containing asbestos
+must only be treated by specialists. **Where the**
+**use of a dust extraction device is possible it**
+**shall be used. To achieve a high level of dust**
+**collection, use a suitable vacuum cleaner of the**
+**type recommended by Hilti for wood dust and/or**
+**mineral dust together with this tool. Ensure that**
+**the workplace is well ventilated. The use of a**
+**dust mask of filter class P2 is recommended.**
+**Follow national requirements for the materials**
+**you want to work with.**
+
+**5.2.2 Power tool use and care**","The passage is in the ""Power tool use and care"" section of the Hilti TE 60/TE 60-ATC manual. It covers safety precautions during operation, handling rotating parts, cord management, mixing functions, child safety, and dust protection measures.",front_matter_and_page_window
+laptop_lenovo_tc_x1:p75:c1,laptop_lenovo_tc_x1,75,"Lenovo, as a producer, bears the cost incurred in connection with the fulfillment of Lenovo’s obligations
+under Hungary Law No. 197/2014 (VIII.1.) subsections (1)-(5) of section 12.
+
+### **Recycling information for Japan**
+
+**Collecting and recycling a disused Lenovo computer or monitor**
+
+If you are a company employee and need to dispose of a Lenovo computer or monitor that is the property
+of the company, you must do so in accordance with the Law for Promotion of Effective Utilization of
+Resources. Computers and monitors are categorized as industrial waste and should be properly disposed
+of by an industrial waste disposal contractor certified by a local government. In accordance with the Law
+
+© Copyright Lenovo 2016, 2017 **65**","This passage discusses recycling and disposal regulations for Lenovo products in Japan, specifically addressing the proper handling of disused computers and monitors as industrial waste.",front_matter_and_page_window
+lg_home_theater:p1:c0,lg_home_theater,1,"|Col1|FB162_A0U_JA1ULL5|Col3|
+|---|---|---|
+||**Mini Home Theater**<br>**OWNER’S MANUAL**<br>**MODEL: LFD750**<br>**LFD750**<br>**FBS162V**<br>**Before connecting, operating or adjusting this product,**<br>**please read this instruction booklet carefully and completely.**<br>© Copyright 2007, LG Electronics U.S.A., Inc.<br>For service/<br>support Call:<br>Toll Free Number<br>1-800-243-0000||
+||||","The passage introduces the LG LFD750 Mini Home Theater manual, outlining the model number, copyright information, and service support contact details. It sets the context for the manual's purpose and provides initial contact information.",front_matter_and_page_window
+makita_drill:p15:c0,makita_drill,15,"**NOTA:** Cuando la herramienta se sobrecaliente, ésta
+se detendrá automáticamente y la lámpara comenzará a destellar. En este caso, suelte el gatillo interruptor. La lámpara se apagará en un minuto.
+
+**NOTA:** Utilice un paño seco para quitar la suciedad de
+la lente de la lámpara. Tenga cuidado de no rayar la lente
+de la lámpara ya que la iluminación podría disminuir.
+
+**Accionamiento del conmutador de**
+**inversión de giro**
+
+**Cambio de velocidad**
+
+-  **1.** Palanca de cambio de velocidad
+
+-  **1.** Palanca del interruptor de inversión
+
+|Número<br>desplegado|Velocidad|Torsión|Operación<br>aplicable|
+|---|---|---|---|
+|1|Baja|Alta|Operación de<br>carga pesada|
+|2|Alta|Baja|Operación de<br>carga ligera|
+
+Esta herramienta tiene un conmutador de inversión para
+cambiar la dirección de rotación. Presione la palanca del
+conmutador de inversión desde el lado A para una rotación
+en sentido de las manecillas del reloj o desde el lado B, para
+una rotación en sentido inverso al de las manecillas del reloj.
+Cuando la palanca del conmutador de inversión esté en la
+posición neutral, no se podrá jalar el gatillo conmutador.
+
+**Ajuste de la torsión de apriete**","The passage describes the tool's overheating protection and speed control mechanism in the Makita XFD12 cordless driver drill manual. It covers automatic shutdown, lamp behavior, and speed adjustment settings.",front_matter_and_page_window
+miele_dishwasher:p63:c0,miele_dishwasher,63," Close the AutoDos lid and turn it until
+
+the lid handle is directly below the
+ symbol.
+
+
+If the PowerDisk is not in the correct
+starting position, it will be rotated
+automatically and the  _AutoDos_
+function will be activated.
+Wait until this procedure ends before
+you start a programme.
+
+
+The AutoDos lid must be closed to
+prevent damage to the AutoDos.
+Always close the AutoDos lid before
+you close the dishwasher door.
+Otherwise, the AutoDos may
+become damaged.
+
+
+Programmes cannot start when the
+AutoDos lid is open.
+
+
+## **Detergent**
+
+The detergent powder must be dry
+so that it does not clump together.
+Do not fill the AutoDos with any type
+of fluid.
+
+
+In order to ensure that the AutoDos
+
+works at its best, check it each time
+you replace the PowerDisk and clean
+it if needed (see “Cleaning and care –
+Cleaning the AutoDos”).
+
+
+63","The passage describes the AutoDos lid closing procedure and its importance for the dishwasher's operation. It covers AutoDos functionality, lid positioning, PowerDisk rotation, and precautions to prevent damage.",front_matter_and_page_window
+nintendo_2ds_xl:p19:c0,nintendo_2ds_xl,19,"**Setup using Search for Access Point**
+
+**NOTE:** You will not be able to search for and configure access points that use WPA2-PSK(TKIP) security.
+
+If you know the name of your wireless network (also known as an access point), and aren’t using Wi-Fi Protected Setup or AOSS to
+configure your system, follow these steps:
+
+If you are using the guided setup Tutorial and selected **No/I don’t know**, proceed to step 2.
+
+**Setup using Wi-Fi Protected Setup**
+
+Setup is easy if you use a wireless router that includes the Wi-Fi Protected Setup feature. Read the instruction manual for your router
+for additional information on using this feature.
+**NOTE:** You will not be able to configure an access point using Wi-Fi Protected Setup if its security type is set to WEP. See the table
+on page 34 for more information on security encryption methods.
+
+If you are using the guided setup Tutorial, proceed to step 2.
+
+##### **1**
+
+Tap **Search for Access Point** .
+
+##### **1**
+
+Tap [to begin configuration.]
+
+##### 2 [Tap the name of your wireless network to select it.] 3 [Enter a password, code, or key if required.]
+
+A screen will be displayed if your access point has security settings configured.
+You must enter the security password for the access point for your system to
+be able to connect to it. This may also be called an encryption key or network
+password on your wireless network setup.
+**For information on accessing and locating the security settings on**
+**your router, refer to the user manual for your router.**
+
+##### 4 [Tap OK to save the settings.] 5 [Tap OK to run a connection test.]
+
+**NOTE:** If the connection test fails and an error code is displayed, follow the instructions displayed in the error message, or
+visit support.nintendo.com and use the Error Code Lookup tool for information on resolving the error.
+
+##### 2 [Tap the connection method that matches your router.]
+
+##### 3 [On your Wi-Fi Protected Setup compatible router, you will have either one of the following options:]",The passage discusses setting up the New Nintendo 2DS XL system to connect to a wireless network using the Search for Access Point method. It explains the steps and notes limitations with specific security types.,front_matter_and_page_window
+omron_monitor:p2:c1,omron_monitor,2,"**2. Preparation ...............................................4**
+2.1 Installing/Replacing the Batteries...........4
+2.2 Setting the Buzzer/ Date and Time ........5
+**3. Using the Unit ...........................................6**
+3.1 Applying the Arm Cuff ............................6
+3.2 How to Sit Correctly ...............................7
+3.3 Taking a Reading...................................8
+3.4 Using the Memory Function .................10
+
+**4. Troubleshooting and Maintenance.......12**
+4.1 The Icons and Error Messages ........... 12
+4.2 Troubleshooting................................... 14
+4.3 Maintenance........................................ 16","The passage describes preparation and usage procedures for the OMRON M3 blood pressure monitor, covering battery installation, settings, applying the cuff, correct sitting posture, taking readings, and memory functions. It also includes troubleshooting and maintenance guidance.",full_document
+prusa_3d-printer:p56:c0,prusa_3d-printer,56,"7.7. PA (Polyamide) / PA11CF
+
+Polyamide (also known as Nylon) is a versatile material known for its durability and is commonly
+used for 3D printing special models due to its high difficulty in printing (not applicable to PA11CF)
+and higher costs. There are several types of polyamide, which differ in properties such as
+temperature resistance, water absorption and adhesion to different types of surfaces. Prusament
+PA11CF has great temperature resistance (up to 192 °C), strong resistance to a range of
+chemicals, and prints easily. Some polyamides, including the PA11CF, are reinforced with carbon
+fibers to reduce shrinkage, often at the expense of mechanical strength. We recommend the
+PA11CF for printing extremely stressed parts, such as plastic engine components, etc.
+
+Best printed in the Original Prusa Enclosure.
+
+Advantages Disadvantages
+
+- Great temperature resistance (up to 192 °C)
+
+- Resistance to a range of chemicals
+
+- Hard and resilient in thick layers, flexible in
+thin layers
+
+- Smooth glossy surface of clean PA
+
+- Excellent layer adhesion
+
+- Suitable insulation material
+
+- Not suitable for printing small/highly detailed
+models
+
+- Prone to warping (not applicable to PA11CF)
+
+- Challenging bridging and overhangs
+
+- Strong (or too weak) adhesion to the surface
+
+- Cannot be smoothed with commonly
+available solvents, dissolvable only in
+dangerous chemicals
+
+- Difficult to remove supports
+
+- Highly hygroscopic material
+
+Typical use: Mechanical parts, holders and housings, electrical insulation parts, movable parts,
+and parts requiring high temperature resistance.
+
+Tips and tricks: It is absolutely essential to keep the filament dry, otherwise its adhesion and
+overall printing quality will significantly worsen. Therefore, we recommend drying the filament for
+at least 4 hours at a maximum temperature of 90 °C before printing. The print from a dried
+polyamide should have a smooth and glossy surface, while materials reinforced with carbon fibers
+have a matte surface.","The passage discusses PA (Polyamide)/PA11CF material properties, advantages, disadvantages, and printing tips for the Original Prusa MK4S 3D printer.",front_matter_and_page_window
+samsung_phone_zfold:p32:c0,samsung_phone_zfold,32,"###### Getting started
+
+##### Easy mode
+
+The Easy mode layout has larger text and icons, making for a more straightforward
+
+visual experience. Switch between the default screen layout and a simpler layout.
+
+
+Apps list
+
+
+1. From Settings, tap Display  - Easy mode .
+
+
+2. Tap to enable this feature. The following options appear:
+
+
+     - Touch and hold delay : Set how long it takes for a continuous touch to be
+
+recognized as a touch and hold.
+
+
+     - High contrast keyboard : Choose a keyboard with high contrast colors.
+
+
+Devices and software are constantly evolving — illustrations are for reference only.
+
+
+32","This passage is in the ""Getting started"" section of the Samsung Galaxy Z Fold5/Flip5 manual. It explains the Easy mode feature and how to enable it through the Settings app.",front_matter_and_page_window
+spot_boston_dynamics:p23:c0,spot_boston_dynamics,23,"**BATTERY LIFE**
+
+
+Spot’s battery provides power for about 90
+minutes of normal operation and about four
+hours in standby (sit) mode. Payloads, high
+activity and computation levels, and low
+### BATTERY POWER temperatures can reduce this runtime.
+
+The battery should be removed from Spot if it
+
+will be unused for 72 hours or more.
+
+
+
+**INSERTING THE BATTERY**
+
+
+NOTE: Before inserting battery, document
+the information on robot label in battery
+compartment by taking a photo or re­
+cording the information. This information is
+needed to connect Spot to network.
+
+
+With Spot on its back, slide the battery’s nonhandle side into the rear of Spot’s battery
+compartment; latch the handle. Ensure the
+battery is properly latched.
+
+
+
+R 2.0
+
+V A
+
+##### **18**
+
+
+
+Spot is powered by a removable lithium-ion
+battery pack. The battery can be charged stand
+alone or while inside the robot.
+
+
+**CAUTION** : To reduce the risk of electric
+shock and fire:
+
+
+   - Only use Boston Dynamics approved
+
+charger
+
+
+   - Use properly grounded outlet. Do not
+
+use ground adapters or replace plug.
+
+
+   - Do not touch uninsulated parts of
+
+output connector or battery terminals.
+
+
+   - Do not open or disassemble charger.
+
+
+   - Do not use if AC cord is damaged.
+
+
+**DETERMINING THE BATTERY LEVEL**
+
+
+The SOC button on the battery illuminates LEDs
+to show the battery level (state of charge).
+
+
+Spot’s controller shows the battery level in the
+Boston Dynamics app. The battery icon is in the
+info bar at the top of the screen.","This passage discusses the battery life and handling procedures for Spot, including runtime, removal guidelines, insertion steps, and safety precautions related to battery use.",front_matter_and_page_window
+tesla_model_s:p115:c0,tesla_model_s,115,"### **Traffic Light and Stop Sign Control**
+
+**Traffic Lights**
+
+When driving with Autosteer or Traffic-Aware Cruise Control engaged, and Traffic Light and Stop Sign Control enabled,
+Model S is designed to respond as follows when approaching intersections controlled by a traffic light:","Tesla Model S Owner's Manual, page 115: Traffic Light and Stop Sign Control explains how the vehicle responds to traffic lights when using Autosteer or Traffic-Aware Cruise Control. It details the vehicle's intended responses and driver responsibilities.",front_matter_and_page_window
+apple_watch:p202:c0,apple_watch,202,"### News
+
+##### Read news stories on Apple Watch
+
+The News app on your Apple Watch helps keep you up to date with current events,
+
+presenting stories selected with your interests in mind.
+
+
+_Note:_ The News app is not available in all countries or regions.
+
+
+**View stories in the News app**
+
+
+You can view news stories in several ways:
+
+
+          - Open the News app on your Apple Watch.
+
+
+           - Tap the News complication on a watch face.
+
+
+            - Tap a news item on the Siri watch face.
+
+
+           - Tap a notification from News.
+
+
+**Read a news story**
+
+
+1. Open the News app on your Apple Watch.
+
+
+2. Scroll through the story summary by turning the Digital Crown.
+
+
+3. To read the story on your iPhone, iPad, or Mac, scroll to the bottom of the story, then
+
+
+tap Save for Later.
+
+
+4. To open the story on your compatible device, do one of the following:
+
+
+                 - _iPhone or iPod touch:_ Open the News app on an iPhone or iPod touch, tap Following,
+
+
+tap Saved Stories, then tap the story.
+
+
+                 - _iPad:_ On an iPad, open the News app, tap Saved Stories in the sidebar, then tap the
+
+
+story.
+
+
+                 - _Mac:_ On a Mac, open the News app, click Saved Stories in the sidebar, then click the
+
+
+story.
+
+
+To read stories from just the channels you follow, open the Settings app on your iPhone,
+
+tap News, then turn on Restrict Stories in Today.
+
+
+_Note:_ Restricting stories significantly limits the variety of stories that appear in Today and
+
+all other feeds. For example, if you restrict stories and follow only one entertainment
+related channel, your Entertainment topic feed will contain stories only from that channel.
+
+When you restrict stories, you won’t see Top Stories and Trending Stories.
+
+
+**Go to the next or previous news story**
+
+
+1. Open the News app on your Apple Watch.
+
+
+2. Swipe left to read the next story, if one is available.
+
+
+3. Swipe right to see the previous story.
+
+
+If you’ve scrolled to read the summary, tap Next Story at the bottom of the screen.
+
+
+Apple Watch User Guide 202","The passage is in the Apple Watch User Guide (watchOS 8) on page 202. It explains how to read news stories on Apple Watch, including viewing, reading, and navigating news content.",front_matter_and_page_window
+bosch_oven:p16:c1,bosch_oven,16,"The appliance is in standby mode. When the appliance
+starts, the cooking time counts down on the display.
+
+Once the cooking time has elapsed, an audible signal
+sounds. The appliance stops heating. The cooking time
+00 m 00 s is shown on the display.
+You can set another cooking time using the s field, or
+continue the operation without a cooking time using the
+l Start/Stop button.
+
+When your dish is ready, switch the appliance off using
+the ÿ On/Off button.
+
+**Changing and cancelling**
+
+To change the end time, interrupt the operation using
+the l Start/Stop button and then touch the s field
+twice. The end time is highlighted white and can be
+changed using the rotary selector. Continue the
+operation using the l Start/Stop button.
+
+If you want to cancel the end time, reset the end time to
+zero. You can start the set cooking time immediately
+using the l Start/Stop button.
+
+**Note:** The end time can only be changed if the cooking
+time has not elapsed. Otherwise the cooking result
+would no longer be satisfactory.","Bosch Oven (9001011473_B) manual describes cooking time settings and managing end time adjustments. It explains how the appliance operates during cooking time, including stopping heating, displaying time, and changing or canceling the end time.",front_matter_and_page_window
+dell_coffeemaker:p14:c0,dell_coffeemaker,14,"#### **_Keyboard Bezel_**
+
+
+
+
+
+_**Figure 7. Keyboard Bezel Removal**_
+
+
+**NOTICE: To avoid damaging the system board, you must remove the**
+**main battery before you service the computer.**
+
+
+**NOTICE: To avoid damaging the microphone, do not put any objects**
+**into the microphone hole (see Figure 7).**
+
+
+1. Place the point of a paper clip or a tool of similar size in the keyboard bezel
+hole and carefully push down (see Figure 7).
+
+
+2. While pushing down, slide the keyboard bezel to the left until it releases.
+
+
+3. Lift the keyboard bezel.
+
+
+_8_ _Dell Latitude L400 Service Manual_",This passage describes the removal of the keyboard bezel from the Dell Latitude L400. It includes safety notices and step-by-step instructions for safely detaching the bezel.,front_matter_and_page_window
+dewalt_saw:p8:c1,dewalt_saw,8,"|Volts|Col2|Total Length of Cord in Feet<br>(meters)|Col4|Col5|Col6|
+|---|---|---|---|---|---|
+|120V|120V|25 (7.6)|50 (15.2)|100 (30.5)|150 (45.7)|
+|240V<br>|240V<br>|50 (15.2)|100 (30.5)|200 (61.0)|300 (91.4)|
+|~~**Ampere Rating**~~<br><br>|~~**Ampere Rating**~~<br><br>|**American Wire Gauge**|**American Wire Gauge**|**American Wire Gauge**|**American Wire Gauge**|
+|~~**More**~~<br>**Than**|~~**Not**~~<br>**More**<br>**Than**|~~**Not**~~<br>**More**<br>**Than**|~~**Not**~~<br>**More**<br>**Than**|~~**Not**~~<br>**More**<br>**Than**|~~**Not**~~<br>**More**<br>**Than**|
+|0|6|18|16|16|14|
+|6|10|18|16|14|12|
+|10|12|16|16|14|12|
+|12|16|14|12|Not Recommended|Not Recommended|
+
+**.**
+
+_**sanding, sawing, grinding, drilling, and other**_
+_**construction activities. Wear protective clothing and**_
+_**wash exposed areas with soap and water.**_ _Allowing dust_
+_to get into your mouth, eyes, or lay on the skin may promote_
+_absorption of harmful chemicals._
+
+## � [WARNING: ] [Use of this tool can generate and/or disperse ] .","The passage discusses electrical specifications and safety precautions for the DeWalt DWE574/575/575SB circular saw. It covers cord length, amperage ratings, and wire gauge requirements for safe operation.",front_matter_and_page_window
+dji_mavic_pro:p56:c0,dji_mavic_pro,56,"Mavic Pro User Manual
+
+
+~~Starting/Stopping the Motors~~
+
+
+Starting the Motors
+
+
+A Combination Stick Command (CSC) is used to start the motors. Push both sticks to the bottom
+inner or outer corners to start the motors. Once the motors have started spinning, release both sticks
+
+simultaneously.
+
+
+OR
+
+
+Stopping the Motors
+
+
+There are two methods to stop the motors.
+Method 1: When Mavic Pro has landed, push the left stick down, then conduct the same CSC that was
+
+used to start the motors, as described above . Motors will stop immediately. Release both sticks once
+
+motors stop.
+Method 2: When the aircraft has landed, push and hold the left stick down. The motors will stop after three
+
+seconds.
+
+
+OR
+
+
+Method 1 Method 2
+
+
+Stop Motors Mid-flight
+
+Stop motors mid-flight will cause the aircraft to crash. The motors can only be stopped mid-flight when the
+
+flight controller detects a critical error. (This setting can be changed in the DJI GO 4 app)
+
+
+~~Flight Test~~
+
+Takeoff/Landing Procedures
+
+1. Place the aircraft in an open, flat area with the battery level indicators facing towards you.
+2. Turn on the remote controller and your mobile device, then turn on the Intelligent Flight Battery.
+3. Launch the DJI GO 4 app and enter the Camera page.
+4. Wait until the Aircraft Indicator blinks green. This means the Home Point is recorded and it is now safe
+
+to fly. If they flash yellow, the Home Point has not been recorded.
+5. Push the left stick up slowly to take off or use Auto Takeoff.
+6. Shoot photos and videos using the DJI GO 4 app.
+7. Pull down the left stick to descend, the aircraft will hover at 1.5 ft (0.5 m) above the ground for about 1
+
+second, then hold the left stick at its lowest position until you touch the ground and the motors stop.
+8. Turn off the Intelligent Flight Battery first, then the Remote Controller.
+
+
+**56** © 2017 DJI All Rights Reserved.",The passage describes motor starting and stopping procedures and takeoff/landing steps for the Mavic Pro drone. It covers manual motor control and flight test procedures.,front_matter_and_page_window
+dyson_v12:p3:c0,dyson_v12,3,1. Quantity and size of dust displayed on screen varies depending on usage. Automatic suction adaptation only occurs in auto mode.,"The passage discusses the LCD screen's display of dust quantity and size, specifying that automatic suction adaptation is only in auto mode. It is part of the manual's section on the LCD screen.",full_document
+electrolux_oven:p44:c0,electrolux_oven,44,"44 electrolux cleaning and care
+
+
+Oven door glass
+
+
+The oven door is fitted with three panels
+of glass mounted one behind the oth­
+er.The inner panels can be removed for
+cleaning.
+
+
+Important! Rough handling, espe­
+cially around the edges of the front
+panel, can cause the glass to break.
+
+
+Removing the door glass panels
+1. Open the oven door as far as it will
+
+go.
+
+
+2. Undo the clamping levers (A) on
+both door hinges fully
+
+
+3. Close the oven door as far as the first
+position (approx. 45°).
+
+
+|ing, espe­ of the front ass to break.|Col2|Col3|Col4|
+|---|---|---|---|
+|s panels<br> far as it will<br>vers (A) on<br> <br>|s panels<br> far as it will<br>vers (A) on<br> <br>|s panels<br> far as it will<br>vers (A) on<br> <br>||
+|s panels<br> far as it will<br>vers (A) on<br> <br>||||
+|s panels<br> far as it will<br>vers (A) on<br> <br>||||
+|s panels<br> far as it will<br>vers (A) on<br> <br>||||
+|s panels<br> far as it will<br>vers (A) on<br> <br>||||
+|s panels<br> far as it will<br>vers (A) on<br> <br>||||
+|s panels<br> far as it will<br>vers (A) on<br> <br>||||
+|ar as the first||||",The passage describes the oven door glass on an Electrolux Oven (E4RM3Q). It explains how to remove the inner glass panels for cleaning and warns about handling to prevent breakage.,front_matter_and_page_window
+ford_mach_e:p391:c0,ford_mach_e,391,"**Phone**
+
+
+
+
+
+
+
+
+|Menu Item|Action and Description|
+|---|---|
+|Contacts|You can then select the<br>name of the contact you<br>want to call. Any numbers<br>stored for that contact<br>display along with any<br>stored contact photos. You<br>can then select the<br>number that you want to<br>call. The system begins the<br>call.|
+
+
+
+
+
+
+
+
+
+
+|Menu Item|Action and Description|
+|---|---|
+|Recent Call<br>List|You can then select an<br>entry that you want to call.<br>The system begins the call.|
+
+
+
+
+
+
+
+
+|Menu Item|Action and Description|
+|---|---|
+|Favorites|You can then select an<br>entry that you want to call.<br>The system begins the call.|
+
+
+
+
+|Menu Item|Action and Description|
+|---|---|
+|Phone<br>Keypad|Select the digits of the<br>number you wish to call.|
+|Call|The system begins the call.|
+
+
+
+
+
+Mustang Mach-E (CGW) Canada/Mexico/Philippines/South Africa/United States of America, enUSA, Edition date: 202408, DOM","The passage is part of the 2025 Ford Mustang Mach-E Owner's Manual, detailing phone menu items and their functions. It explains how to use contact, recent call list, favorites, keypad, and call features within the vehicle's phone system.",front_matter_and_page_window
+heat_pump_dryer:p15:c0,heat_pump_dryer,15,"**Control panel**
+
+
+a **Control field**
+
+
+The control field consists of a
+display and various sensor buttons.
+The individual sensor buttons are
+explained in the following sections.
+
+
+b **Display**
+
+The following values are displayed
+and/or selected on the display:
+1. The program names, the drying
+
+level, and the duration of the
+selected program
+
+
+2. The individual values of the
+
+selection lists for the settings
+
+c **Sensor buttons** 
+
+The values in the display can be
+changed with the  sensor
+buttons. The  sensor button
+
+increases the value or moves the
+selection list up; the  sensor
+button decreases the value or moves
+
+the selection list down.
+
+
+## **Operating the tumble dryer**
+
+d **OK sensor button**
+
+
+Confirm the selected values with the
+
+_OK_ sensor button.
+After selecting the program, you can
+confirm your selection with the _OK_
+button or wait until _OK_ goes out by
+itself.
+
+
+e **Perfect Dry indicator** 
+
+With programs with a selectable
+drying level, the Perfect Dry system
+calculates the residual moisture
+present in the laundry to ensure a
+precise drying result.
+The _Perfect Dry_ indicator. . .
+. . . will flash after the program has
+started and go out when the
+program duration appears in the
+display.
+. . . will light up again when the
+selected drying level is reached and
+remain on until the end of the
+
+program.
+. . . will remain dark with the
+following programs: _Woolens/Silks,_
+_Time Dry, Cold Air_ .
+
+
+15","The passage describes the control panel of the Miele Heat Pump Dryer, focusing on the control field, display, and sensor buttons for program selection and settings.",front_matter_and_page_window
+hilti_hammer:p15:c0,hilti_hammer,15,"this kind are available from Hilti. For example, when
+the keyless quick-release chuck is fitted, smoothshank drill bits for wood or steel can be used to
+drill without hammering. The function selector switch
+must be set to the “Hammer drilling” position when
+the power tool is used in this way.
+
+**7.2.7 Control switch lock** 8
+
+When chiseling, the control switch can be locked in
+the “on” position.
+1. Push the control switch lock above the grip forward.
+2. Press the control switch fully.
+The power tool then operates in sustained mode.
+3. To cancel sustained operating mode, slide the
+control switch lock to the rear.
+
+The power tool then switches off.
+
+**7.2.8 Mixing**
+
+1. Turn the function selector switch until it engages
+in the “Hammer drilling” position.
+2. Insert the quick-release chuck in the power tool’s
+chuck.
+
+3. Insert the mixing paddle.
+4. Check that the insert tool has engaged correctly
+by pulling it.
+5. Bring the side handle into the desired position
+and check that it is fitted correctly and secured.
+6. Plug the supply cord into the power outlet.
+7. Position the mixing paddle in the container holding the substance to be mixed.
+8. To begin mixing, press the control switch slowly.
+9. Press the control switch fully to continue working
+at full power.
+10. Guide the mixing paddle carefully in order to avoid
+splashing and spillage.
+
+**8.2 Care of the power tool**
+
+**CAUTION**
+**Keep the power tool, especially its grip surfaces,**
+**clean and free from oil and grease. Do not use**
+**cleaning agents which contain silicone.**
+
+The outer casing of the power tool is made from
+impact-resistant plastic. Sections of the grip are made
+from a synthetic rubber material.
+
+**en**","The passage describes the Hilti TE 60/TE 60-ATC power tool's control switch lock feature and mixing procedure. It covers chiseling, function selector switch settings, and maintenance instructions.",front_matter_and_page_window
+laptop_lenovo_tc_x1:p58:c0,laptop_lenovo_tc_x1,58,"Use the instructions shipped with the option to help you make the connection and install any software
+or device drivers that are required for the option.
+
+### **Replacing the power adapter**
+
+
+**Attention:** Do not open your computer or attempt any repair before reading and understanding the “Read
+this first: Important safety information” on page iii.
+
+
+To replace the power adapter, do the following:
+
+
+1. Remove all media from the drives and turn off all attached devices and the computer. Then, disconnect
+all power cords from electrical outlets and disconnect all cables that are connected to the computer.
+
+
+2. Disconnect the power adapter cable from the computer.
+
+
+Figure 8. Disconnecting the power adapter
+
+
+**48** ThinkCentre X1 User Guide","The passage is in the ""Replacing the power adapter"" section of Chapter 7, detailing steps to replace the power adapter on Lenovo ThinkCentre X1 models. It focuses on safety precautions and the process of disconnecting the old power adapter.",front_matter_and_page_window
+lg_home_theater:p13:c1,lg_home_theater,13,"|Col1|Col2|Col3|
+|---|---|---|
+Next, press**STOP**( x )<br>and hold it for five seconds before releasing it. The<br>video output will be restored to the standard setting,<br>and a picture will once again be visible on a<br>conventional analog TV or monitor.||
+
+|Col1|Col2|Col3|
+|---|---|---|
+||||",The passage is on page 13 of the LG LFD750 Owner's Manual. It describes the procedure to reset the progressive scan setting.,front_matter_and_page_window
+makita_drill:p11:c1,makita_drill,11,"5. **No utilice la herramienta donde no alcance.**
+**Mantenga los pies sobre suelo firme y el equi-**
+**librio en todo momento.** Esto permite un mejor
+control de la herramienta eléctrica en situaciones
+inesperadas.
+6. **Use vestimenta apropiada. No use ropas suel-**
+**tas ni joyas. Mantenga el cabello, la ropa y los**
+**guantes alejados de las piezas móviles.** Las
+prendas de vestir holgadas, las joyas y el cabello
+suelto podrían engancharse en las piezas móviles.
+7. **Si dispone de dispositivos para la conexión de**
+**equipos de extracción y recolección de polvo,**
+**asegúrese de conectarlos y utilizarlos debida-**
+**mente.** Hacer uso de la recolección de polvo puede
+reducir los riesgos relacionados con el polvo.
+
+**Mantenimiento y uso de la herramienta eléctrica**
+
+1. **No fuerce la herramienta eléctrica. Utilice la**
+**herramienta eléctrica correcta para su aplica-**
+**ción.** La herramienta eléctrica adecuada hará un
+mejor trabajo y de forma más segura a la velocidad para la que ha sido fabricada.","The passage discusses personal safety and proper tool handling for the Makita XFD12 cordless driver drill. It covers posture, clothing, and dust extraction during use.",front_matter_and_page_window
+miele_dishwasher:p4:c2,miele_dishwasher,4,"**Programme options** ........................................................................................... 81
+Selecting programme options ............................................................................. 81
+IntenseZone  .............................................................................................. 81
+Express ...................................................................................................... 81","Miele Dishwasher (11200110) manual discusses programme options, focusing on IntenseZone and Express settings. It explains how to select these options during a wash cycle.",front_matter_and_page_window
+nintendo_2ds_xl:p5:c1,nintendo_2ds_xl,5,"These terms have different levels of meaning as outlined below. Please read and understand these terms and the information that
+appears after them before using your New Nintendo 2DS XL system:
+
+Warns you about incorrect use of the system that could result in serious personal injury.
+
+Cautions you about incorrect use of the system that could result in personal injury or damage to the
+system, components, games, or accessories.
+
+Informs you about incorrect use of the system that could result in damage to the system, components,
+**IMPORTANT:**
+games, or accessories.
+
+**Health and Safety Information**
+
+**6** **7**",The passage is on page 6 of the Nintendo 2DS XL Operations Manual. It explains warning and caution terms related to health and safety information.,front_matter_and_page_window
+omron_monitor:p12:c0,omron_monitor,12,"### 3.4 Using the Memory Function
+
+The monitor automatically stores the result up to 60 sets. It can also calculate an
+average reading based on the measurements from the last three readings taken
+within 10 minutes. If there are only two readings in memory for that period, the
+averagewillbebasedontworeadings.Ifthereisonereadinginmemoryforthat","The passage describes the memory function of the Omron HEM-7200-E blood pressure monitor, explaining how it stores up to 60 readings and calculates averages based on recent measurements.",full_document
+prusa_3d-printer:p63:c1,prusa_3d-printer,63,"If you have tried multiple USB drives and none of them can be read, there may be a problem with
+the mainboard. Contact our technical support. USB drive is recognized but no files are visible in
+the file browser:
+
+1. Make sure you are using compatible G-code
+
+2. Make sure the file is correctly written to the drive (in Windows use the “Safely remove”
+
+function before ejecting the drive)
+
+3. Try a different USB drive and a different G-code file
+
+4. Try renaming the file to something simpler, e.g. model.gcode
+
+63","This passage discusses USB drive issues on the Prusa MK4S, focusing on troubleshooting when the printer does not recognize or read the USB drive. It outlines steps to resolve the problem and when to contact technical support.",front_matter_and_page_window
+samsung_phone_zfold:p163:c0,samsung_phone_zfold,163,"###### Settings
+
+
+     - Amplify ambient sound : Enable this feature and connect headphones to your
+
+device to amplify the sounds of conversations.
+
+
+     - Adapt sound : Customize the sound for each ear and enhance your listening
+
+experience.
+
+
+     - Mute all sounds : Turn off all notifications and audio for privacy.
+
+
+     - Mono audio : Switch audio from stereo to mono.
+
+
+     - Left/right sound balance : Use the sliders to adjust the left and right balance
+
+for connected audio and device speakers.
+
+#### Interaction and dexterity
+
+
+You can configure Accessibility features to assist with limited dexterity when
+
+interacting with your device.
+
+##### Alternate input
+
+
+You can control your device using different kinds of inputs and controls.
+
+###### ◌ [From Settings, tap] Accessibility > Interaction and dexterity and tap an option:
+
+
+     - Universal switch : Control your device with your customized switches.
+
+
+     - Assistant menu : Improve device accessibility for users with reduced
+
+dexterity.
+
+
+     - Voice Access : Use voice commands to open apps, tap buttons, scroll, type,
+
+
+and more.
+
+
+163","This passage is in the Settings section of the Samsung Galaxy Z Fold5/Flip5 manual, focusing on audio customization and accessibility features related to sound settings and interaction dexterity.",front_matter_and_page_window
+spot_boston_dynamics:p46:c0,spot_boston_dynamics,46,"**Robot fails to replay a mission**
+
+
+Symptom: The robot starts but doesn’t
+complete a mission.
+
+
+Possible causes: Robots may not successfully
+follow a mission if the mission space has changed
+significantly since the mission was recorded.
+
+
+Solution: Clear the mission route of large obsta­
+cles. Re-record the mission, if necessary.
+
+
+**Incompatible constraints error message**
+
+
+Symptom: This error message appears on the
+robot controller when attempting to replay a
+
+recorded mission.
+
+
+Possible causes: A mission was recorded during
+which the robot did not have enough room to
+turn around backwards before traversing down a
+ramp or a step. The mission recording completed
+but on replay the error message appears.
+
+
+Solution: Tap “Continue” to continue the mission.
+Tap “Abort” to halt the mission replay. Re-record
+the mission, checking to make sure the robot has
+enough space to turn around before descending.
+
+
+CAUTION: Continuing the mission will
+cause the robot to descend steps facing
+forwards, increasing the risk of the robot
+falling.
+
+
+
+R 2.0
+
+V A
+
+##### **41**
+
+
+
+NOTE: Delete incomplete missions from
+your controller so they no longer appear in
+the list of missions to replay. See “Deleting
+a Mission” on page 42 for more information.
+
+
+**The robot stops and sits down during replay**
+
+
+Symptom: During mission replay, the robot
+stops, sits, and powers down motors.
+
+
+Possible causes:
+
+
+- The robot is lost
+
+
+- The robot has lost connection to the controller
+
+
+- The robot battery is nearly drained
+
+
+- The controller battery has drained.
+
+
+Solutions:
+
+
+- Relocalize the robot to a fiducial on the
+
+mission.
+
+
+- Recharge the controller battery using a
+
+
+standard micro-USB cable.
+
+
+- Recharge or replace the robot battery with a
+
+fully charged battery and resume or restart
+mission playback.
+
+
+- Move the controller closer to Spot.
+
+
+**The robot stops during mission replay**
+
+
+Symptom: The robot has lost its localization.
+
+
+Possible causes: Something has changed in the
+recorded mission environment — a fiducial was
+replaced, moved, or removed, for example, or the
+environment has changed significantly since the
+mission was recorded (moved equipment, new
+construction, etc.).
+
+
+Solution: Relocalize the robot to a fiducial on the
+mission.","Boston Dynamics Spot manual, page 41: Troubleshooting mission replay issues, including robot failure to complete missions, error messages, localization loss, and solutions involving fiducials and environment changes.",front_matter_and_page_window
+tesla_model_s:p249:c0,tesla_model_s,249,"### **Troubleshooting Alerts**
+
+For more information on troubleshooting Mobile Connector or Wall Connector status lights, refer to the product's Owner's
+[Manual at Charging & Adapter Product Guides.](https://www.tesla.com/support/charging-product-guides)
+
+For more information on charging, see Charging Instructions on page 172.
+
+**CP_a010**
+#### **Charging equipment communication error** **Try again or try different equipment**
+
+**What this alert means:**
+
+Your vehicle is unable to charge because it cannot communicate effectively with the external charging equipment. It cannot
+sense a valid control pilot signal coming from the charging equipment.
+
+This alert is usually specific to external charging equipment and power sources and does not typically indicate an issue with
+your vehicle that can be resolved by scheduling service.
+
+**What to do:**
+
+First, confirm the lack of effective communication is caused by the external charging equipment rather than an issue with your
+vehicle. This is usually the case.
+
+Try charging the vehicle using different external charging equipment (including charge cable, charging station, or charging
+stall).
+
+- If the vehicle begins charging, the issue was likely with the equipment.
+
+- If the vehicle still does not charge, the issue may be with the vehicle.
+
+If the issue is suspected to be with the vehicle, inspect the charge port inlet and the charge cable connector for any
+obstructions, such as debris, moisture, and/or foreign objects. Make sure any charge port inlet obstruction has been removed
+and any moisture has been allowed to dry, then try re-inserting the cable into the charge port.
+
+You can also try charging your vehicle using a Tesla Supercharger or Destination Charging location, all of which can be located
+through the map on your vehicle's touchscreen display. See Maps and Navigation on page 157 for more details.
+
+For more information on troubleshooting Mobile Connector or Wall Connector status lights, refer to the product's Owner's
+[Manual at Charging & Adapter Product Guides.](https://www.tesla.com/support/charging-product-guides)
+
+For more information on charging, see Charging Instructions on page 172.
+
+**CP_a043**
+#### **Charge port door sensor fault** **Charge port may not operate as expected**
+
+**What this alert means:**","Tesla Model S Owner's Manual, page 249: Troubleshooting Alerts section. The passage discusses charging issues, specifically communication errors with external charging equipment and charge port sensor faults.",front_matter_and_page_window
+apple_watch:p195:c0,apple_watch,195,"**Browse your completed Meditations**
+
+When you complete most or all of a Meditation, it appears in My Library, which you can find
+
+on your Apple Watch and in the Fitness app on your iPhone.
+
+1. Open the Mindfulness app on your Apple Watch.
+
+2. Tap Fitness+ Audio Meditations.
+
+3. Scroll to the bottom of the screen, then tap My Library to show any Meditations you’ve
+
+played.
+
+4. Tap to learn more about the Meditation, download it, remove it from your library, or
+
+play its playlist in the Music app .
+
+5. Tap a Meditation to play it again.
+
+You can also browse My Library on your iPhone, iPad, or Apple TV. Open the Fitness app on
+
+your device (tap Fitness+ on iPhone), then go to My Library.
+
+### Music
+
+##### Add music to Apple Watch
+
+When you add music to your Apple Watch, you can listen to it wherever you go, even when
+
+you don’t have your iPhone with you.
+
+You can add specific playlists and albums to your Apple Watch using the Apple Watch app
+
+on your iPhone. If you’re an Apple Music subscriber, you can also add music with the Music
+
+app directly on your Apple Watch.
+
+You don’t have to choose specific music to add to your Apple Watch if you’re an
+
+Apple Music subscriber. Music you’ve recently listened to is added automatically. (If you
+
+haven’t listened to anything, music recommended by Apple Music is added.)
+
+_Note:_ If you’re an Apple Music Voice subscriber, you can add music you’ve purchased to
+
+your Apple Watch. To add songs, albums, and playlists from Apple Music, upgrade to a full
+
+Apple Music subscription.
+
+**Add music using your iPhone**
+
+1. Open the Apple Watch app on your iPhone.
+
+2. Tap My Watch, then tap Music.
+
+3. Below Playlists & Albums, tap Add Music.
+
+4. Select albums and playlists to sync to your Apple Watch.
+
+Music is added when Apple Watch is connected to power and placed near your iPhone.
+
+**Tip:** Use the Music app on your iPhone to create playlists specifically for music you
+
+want to listen to on your Apple Watch—music that motivates you during a workout, for",The passage discusses browsing completed meditations and adding music to Apple Watch. It covers accessing meditations in the Mindfulness app and steps to add music via iPhone or Apple Watch.,front_matter_and_page_window
+bosch_oven:p6:c0,bosch_oven,6,"**en** Causes of damage
+
+## ] Causes of damage
+
+Causes of damage **General information**
+
+**Caution!**
+
+- Accessories, foil, greaseproof paper or ovenware on
+the cooking compartment floor: do not place
+accessories on the cooking compartment floor. Do
+not cover the cooking compartment floor with any
+sort of foil or greaseproof paper. Do not place
+ovenware on the cooking compartment floor if a
+temperature of over 50 ºC has been set. This will
+cause heat to accumulate. The baking and roasting
+times will no longer be correct and the enamel will
+be damaged.
+
+- Aluminium foil: Aluminium foil in the cooking
+compartment must not come into contact with the
+door glass. This could cause permanent
+discolouration of the door glass.
+
+- Water in a hot cooking compartment: do not pour
+water into the cooking compartment when it is hot.
+This will cause steam. The temperature change can
+cause damage to the enamel.
+
+- Moisture in the cooking compartment: Over an
+extended period of time, moisture in the cooking
+compartment may lead to corrosion. Allow the
+cooking compartment to dry after use. Do not keep
+moist food in the closed cooking compartment for
+extended periods of time. Do not store food in the
+cooking compartment.
+
+- Cooling with the appliance door open: Following
+operation at high temperatures, only allow the
+cooking compartment to cool down with the door
+closed. Do not trap anything in the appliance door.
+Even if the door is only left open a crack, the front of
+nearby furniture may become damaged over time.
+Only leave the cooking compartment to dry with the
+door open if a lot of moisture was produced whilst
+the oven was operating.
+
+- Fruit juice: when baking particularly juicy fruit pies,
+do not pack the baking tray too generously. Fruit
+juice dripping from the baking tray leaves stains that
+cannot be removed. If possible, use the deeper
+universal pan.
+
+- Extremely dirty seal: If the seal is very dirty, the
+appliance door will no longer close properly during
+operation. The fronts of adjacent units could be
+damaged. Always keep the seal clean.
+
+- Appliance door as a seat, shelf or worktop: Do not
+sit on the appliance door, or place or hang anything
+on it. Do not place any cookware or accessories on
+the appliance door.
+
+- Inserting accessories: depending on the appliance
+model, accessories can scratch the door panel
+when closing the appliance door. Always insert the
+accessories into the cooking compartment as far as
+they will go.","The passage discusses causes of damage to the Bosch Oven (9001011473_B) and provides warnings about improper use, such as placing items on the cooking floor, using foil, moisture, and improper cooling.",front_matter_and_page_window
+dell_coffeemaker:p21:c0,dell_coffeemaker,21,"b. Lower the bottom end of the LCD panel into the top cover, making sure
+the LCD flex cable lines up with the opening that is to the right of the
+left hinge.
+
+
+c. Make sure the narrow part of the flex cable that goes to the inverter is
+visible at the bottom edge of the LCD panel.
+
+
+d. Press the LCD panel into the top cover.
+
+
+5. Connect the narrow flex cable to the ZIF connector on the left side of the
+
+inverter.
+
+
+6. With the connector side of the inverter facing up, connect the two-wire
+back-light plug to the connector on the right end of the inverter.
+
+
+When the plug is all the way in the connector, the key slot in the center of
+the plug should _not_ be visible. If you can see the key slot, the plug is not in
+the connector correctly. Pull the plug out, turn the plug over, and reinsert it
+into the connector.
+
+
+7. Roll the inverter over (away from you), so the connector side of the inverter
+is up.
+
+
+8. Place the inverter into the top cover, aligning the posts in the top cover
+with the alignment holes in the inverter.
+
+
+9. Holding the inverter in place, reinstall the M2 x 3.5-mm screw that secures
+the inverter to the top cover.
+
+
+10. Reinstall the four M2 x 3.5-mm screws, in the left and right ends of the top
+cover, that secure the LCD panel to the top cover.
+
+
+11. Reinstall the display assembly latch.
+
+
+12. Reinstall the display assembly bezel.
+
+#### **_Display Assembly Hinges_**
+
+
+1. Remove the keyboard bezel.
+
+
+2. Remove the display assembly.
+
+
+3. Remove the display bezel.
+
+
+4. Remove the two M2.6 x 4-mm screws that secure the left hinge to the top
+cover (see Figure 9).
+
+
+5. Remove the two M2.6 x 4-mm screws that secure the right hinge to the
+top cover.
+
+
+When replacing the left and right hinges, make sure they are installed
+correctly. An _L_ is stamped on the left hinge and an _R_ is stamped on the right
+hinge.
+
+
+suppport.dell.com _Dell Latitude L400 Service Manual_ _15_","This passage describes the reinstallation of the LCD panel and inverter in the Dell Latitude L400, focusing on aligning and connecting the flex cables and securing components within the top cover.",front_matter_and_page_window
+dewalt_saw:p18:c3,dewalt_saw,18,"**Réglage de l’angle de biseau (Fig. A, H)**
+La plage complète des angles de biseau s’étend entre 0 et
+57 degrés; le réglage s’effectue par échelons de 1 degré. À
+l’avant de la scie se trouve le mécanisme de réglage d’angle
+de biseau représenté par un cadran étalonné et un levier de
+réglage de biseau ~~**6**~~ .
+**Pour effectuer le réglage de l’angle de biseau**
+1. Desserrez (vers la gauche) le levier de réglage de
+biseau ~~**6**~~ et inclinez le patin ( ~~**8**~~, Fig. A) sur l’angle désiré en
+alignant l’index sur le repère d’angle voulu.
+2. Resserrez le levier fermement (vers la droite).
+
+**Réglage du patin pour les coupes de 90° (Fig. H, I)**
+**Si un réglage supplémentaire s'avère**
+**nécessaire, on doit**
+1. Régler la scie à un angle de biseau de 0°.
+2. Rétractez le protège-lame inférieur. Placez la scie sur le
+côté lame.
+
+3. Desserrez le levier de réglage de biseau ( ~~**6**~~, Fig. H), puis
+placer une équerre contre la lame et le patin pour régler
+l’angle à 90°.
+4. Tournez la vis de calibrage ( ~~**19**~~, Fig. I) de façon à ce que
+le patin s’arrête sur l’angle voulu.
+5. Confirmer la précision du réglage en vérifiant la
+perpendicularité d’une coupe qu’on a effectuée sur un
+matériel de retaille.","The passage describes adjusting the bevel angle on a DeWalt DWE574/575/575SB circular saw, including the procedure for setting the bevel angle and adjusting the foot plate for 90° cuts.",front_matter_and_page_window
+dji_mavic_pro:p8:c0,dji_mavic_pro,8,"Mavic Pro User Manual
+
+
+~~Aircraft Diagram~~
+
+
+1
+
+
+2
+3
+
+4
+
+5
+
+
+6
+
+
+7
+
+
+8
+9
+
+
+
+11
+
+
+10
+
+
+
+1. Propeller
+
+
+2. Motor
+
+
+3. Front LED Indicator
+
+
+4. Forward Vision System
+
+
+5. Landing Gear
+
+(with built-in antennas)
+
+
+6. Gimbal and Camera
+
+
+7. Intelligent Flight Battery
+
+
+8. Link Button
+
+
+9. Linking Status Indicator
+
+
+10. Camera Micro SD Card Slot
+
+
+11. Control Mode Switch
+
+
+12. Micro USB Port
+
+
+13. Aircraft Status Indicator
+
+
+14. Downward Vision System
+
+
+1. Antennas
+
+
+Relays aircraft control and video
+
+
+signal.
+
+
+2. Return to Home (RTH) Button
+
+
+Press and hold the button to initiate
+
+
+Return to Home (RTH). Press again to
+
+
+cancel RTH.
+
+
+3. Power Button
+
+
+Used to turn the remote controller on
+
+
+and off.
+
+
+4. Control Stick
+
+
+Controls the orientation and
+
+
+movement of the aircraft.
+
+
+
+12
+
+
+~~Remote Controller Diagram~~
+
+
+1
+
+
+
+5
+4
+
+
+
+8
+
+
+**8** © 2017 DJI All Rights Reserved.","The passage describes the Aircraft and Remote Controller Diagrams in the DJI Mavic Pro User Manual, identifying parts of the drone and remote controller with labels and functions.",front_matter_and_page_window
+dyson_v12:p2:c0,dyson_v12,2,"In the box
+Combination tool
+Soft dusting brush
+Vacuum cleaner
+Wand
+Laser Slim Fluffy™ cleaner head
+Direct drive cleaner head
+Crevice tool
+Stubborn dirt brush
+Hair screw tool
+Two tools in one – wide 
+nozzle and brush, 
+for quick switching 
+between cleaning and 
+dusting tasks around 
+your home or car.
+Enclosed in a skirt 
+of soft nylon bristles 
+for gentle, vacuum-
+assisted dusting of 
+delicate objects and 
+surfaces.
+Engineered for precise 
+cleaning around 
+tricky edges and into 
+hard-to-reach narrow 
+spaces.
+Stiff nylon bristles 
+dislodge ground-in dirt 
+from coarse carpets, 
+high traffic areas and 
+car interiors.
+Anti-tangle conical 
+brush bar spirals hair 
+off and into the bin. 
+Motor-driven cleaning 
+for smaller spaces.
+A precisely-angled laser makes 
+invisible dust visible on hard 
+floors.
+Deep cleans carpets and 
+hard floors.
+Charger
+Charges your vacuum with 
+or without a dock.
+Wall dock
+Charges your vacuum with 
+or without a dock.
+Your machine will come with one or more of these cleaner heads – 
+not all will be included.
+Wand clip","The passage describes the included tools and accessories for the Dyson V12 Detect Slim, focusing on their functions and features. It lists the equipment provided and explains their specific uses for various cleaning tasks.",full_document
+electrolux_oven:p22:c0,electrolux_oven,22,"22 electrolux operating the oven
+
+
+End time
+
+1. Press Selection button repeated­
+ly, until the function indicator End
+time flashes.
+
+
+2. Using the or button, set the re­
+
+quired switch-off time.
+
+
+After approx. 5 seconds, the display re­
+turns to the current time.
+
+The function indicator End time will
+light up.
+
+
+When the time has lapsed, the function
+indicator will flash, an acoustic signal will
+sound for 2 minutes and the oven will
+
+switch itself off.
+
+
+3. Press any button to switch off the
+signal and the programme.",This passage explains how to set the End time function on the Electrolux oven to automatically switch it off after a specified period. It details the steps to activate and set the End time.,front_matter_and_page_window
+ford_mach_e:p379:c2,ford_mach_e,379,"Mustang Mach-E (CGW) Canada/Mexico/Philippines/South Africa/United States of America, enUSA, Edition date: 202408, DOM","The passage is part of the 2025 Ford Mustang Mach-E Owner's Manual, addressing audio system troubleshooting, specifically error messages related to satellite radio and their recommended actions.",front_matter_and_page_window
+heat_pump_dryer:p66:c1,heat_pump_dryer,66,"|Leveling the tumble dryer After installation, downtime of 1<br>hour is required before connecting<br>Ensure that no closeable door, the tumble dryer to the electricity<br>sliding door, or an oppositely hinged supply.<br>door is installed that would hinder Otherwise, the heat pump could be<br>the door of the dryer being opened in damaged.<br>any way.<br>Ventilation<br>The cool air intake at the front of<br>the dryer must not be blocked or<br>covered. This would hinder a<br>sufficient intake of cool air for the<br>heat exchanger.<br>Do not block the gap between<br>the bottom of the tumble dryer and<br>the floor with toekicks, deep pile<br>carpet, etc. This would otherwise<br>hinder a sufficient flow of air to the<br>The appliance must stand perfectly tumble dryer.<br>level to ensure safe and proper<br>operation. The hot air that is blown out from the<br>heat exchanger warms the room air.<br>Ensure sufficient ventilation of the<br>room: e.g., open the window. The<br>drying time will otherwise take longer<br>(higher energy requirement).<br>Before moving the tumble dryer<br>again<br>A small quantity of condensed water<br>that remains in the area around the<br>pump after the drying process can run<br>out if the dryer is tilted.|Col2|After installation, downtime of 1<br>hour is required before connecting<br>the tumble dryer to the electricity<br>supply.<br>Otherwise, the heat pump could be<br>damaged.|Col4|
+|---|---|---|---|
+|<br>slidi<br>doo<br>the<br>any|Ensure that no closeable door,<br>ng door, or an oppositely hinged<br>r is installed that would hinder<br>door of the dryer being opened in<br>way.|Ensure that no closeable door,<br>ng door, or an oppositely hinged<br>r is installed that would hinder","Miele Heat Pump Dryer (11365160) manual discusses installation and connection, focusing on leveling the dryer, ventilation requirements, and avoiding obstructions to ensure safe operation.",front_matter_and_page_window
+hilti_hammer:p10:c2,hilti_hammer,10,"a) **Do not force the power tool. Use the correct**
+**power tool for your application.** The correct power
+tool will do the job better and safer at the rate for
+which it was designed.
+b) **Do not use the power tool if the switch does not**
+**turn it on and off.** Any power tool that cannot be
+controlled with the switch is dangerous and must
+be repaired.
+c) **Disconnect the plug from the power source**
+**and/or the battery pack from the power tool**
+**before making any adjustments, changing ac-**
+
+23
+
+**en**","The passage is in the ""Power tool use and care"" section of the Hilti TE 60 / TE 60-ATC manual. It discusses proper use and maintenance of the power tool to ensure safety and effectiveness.",front_matter_and_page_window
+laptop_lenovo_tc_x1:p57:c1,laptop_lenovo_tc_x1,57,"You can connect external options to the computer, such as external speakers, a printer, or a scanner. For
+some external options, you must install additional software in addition to making the physical connection.
+When installing an external option, see “Hardware locations” on page 1 to identify the required connector.
+
+© Copyright Lenovo 2016, 2017 **47**","Lenovo ThinkCentre X1 User Guide: Chapter 7 on installing or replacing hardware. The passage discusses connecting external options like speakers, printers, or scanners and identifying connectors using ""Hardware locations"" on page 1.",front_matter_and_page_window
+lg_home_theater:p12:c0,lg_home_theater,12,"|Col1|Col2|Col3|
+|---|---|---|
+||**12**<br>**Displaying Disc Information**<br>**On - screen**<br>You can display various information about the disc<br>loaded on-screen.<br>1. Press**DISPLAY** to show various playback<br>information.<br>The displayed items differ depending on the disc<br>type or playing status.<br>2. You can select an item by pressingv /V and<br>change or select the setting by pressingb /B.<br>z Title (Track) – Current title (or track) number/<br>total number of titles (or tracks).<br>z Chapter – Current chapter number/total number<br>of chapters.<br>z Time – Elapsed playing time.<br>z Audio – Selected audio language or channel.<br>z Subtitle – Selected subtitle.<br>z Angle – Selected angle/ total number of angles.<br>z Sound – Selected sound mode.<br>Note:<br>If any button is not pressed for a few seconds,<br>the on-screen display disappears.<br>**Initial Settings**<br>By using the Setup menu, you can make various<br>adjustments to items such as picture and sound. You<br>can also set a language for the subtitles and the<br>Setup menu, among other things. For details on each<br>Setup menu item, see the pages 12 to 15.<br>**To display and exit the Menu:**<br>Press**SETUP** to display the menu. A second press of<br>SETUP will take you back to initial screen.<br>**To go to the next level:**PressB. <br>**To go back to the previous level:**Pressb. <br>**GENERAL OPERATION**<br>1. Press**SETUP**. The Setup menu appears.<br>2. Usev / V to select the desired option then press<br>B to move to the second level.",The passage is on page 12 of the LG LFD750 Owner's Manual. It explains how to display and navigate disc information on-screen and describes the Setup menu for initial settings and general operation.,front_matter_and_page_window
+makita_drill:p11:c2,makita_drill,11,"2. **No utilice la herramienta eléctrica si el inte-**
+**rruptor no la enciende y apaga.** Cualquier herramienta eléctrica que no pueda ser controlada con
+el interruptor es peligrosa y debe ser reemplazada.
+3. **Desconecte la clavija de la fuente de energía**
+**y/o la batería de la herramienta eléctrica antes**
+**de realizar ajustes, cambiar accesorios o guar-**
+**dar las herramientas eléctricas.** Dichas medidas
+de seguridad preventivas reducen el riesgo de
+que la herramienta se inicie accidentalmente.
+4. **Guarde la herramienta eléctrica que no use**
+**fuera del alcance de los niños y no permita**
+**que las personas que no están familiarizadas**
+**con ella o con las instrucciones la operen.** Las
+herramientas eléctricas son peligrosas en manos
+de personas que no saben operarlas.
+
+5. **Realice el mantenimiento a las herramientas**
+**eléctricas. Compruebe que no haya partes móvi-**
+**les desalineadas o estancadas, piezas rotas y**
+**cualquier otra condición que pueda afectar al**
+**funcionamiento de la herramienta eléctrica. Si la**
+**herramienta eléctrica está dañada, haga que se**
+**la reparen antes de utilizarla.** Muchos accidentes
+son ocasionados por herramientas eléctricas con
+mantenimiento inadecuado.","The passage discusses safety precautions for the Makita XFD12 cordless driver drill, focusing on proper use, storage, and maintenance of the tool to prevent accidents.",front_matter_and_page_window
+miele_dishwasher:p21:c0,miele_dishwasher,21,"**Closing the door**
+
+
+ Push the baskets right in.
+
+
+## **Before using for the first time**
+
+**Activating the safety lock**
+
+
+Use the safety lock to prevent children
+
+
+ To lock the door, push the slide
+
+underneath the door grip to the right.
+
+
+ To unlock the door, push the slide to
+
+the left.
+
+
+21",Miele Dishwasher (11200110) manual page 21 describes closing the door and activating the safety lock. It explains how to lock and unlock the door using the slide underneath the door grip.,front_matter_and_page_window
+nintendo_2ds_xl:p21:c0,nintendo_2ds_xl,21,"**Configuring Parental Controls**
+
+**NOTE** : A single New Nintendo 2DS XL system can only have one Parental Controls configuration. It is recommended that if you want
+to restrict the use of content for multiple users, configure the system with settings to match the restrictions for the youngest user
+and share the PIN only with those allowed to view restricted content. Please visit www.nintendo.com for more details.
+
+##### 1 [From System Settings, tap ] [Parental Controls] [ to begin the setup procedure and then follow the on-screen instructions. ]
+
+Information and directions for the Parental Controls feature will be displayed on the screens. Carefully read and follow the
+
+instructions.
+
+##### 2 [Enter a four-digit PIN.]
+
+Enter the PIN a second time to confirm your choice.
+**NOTE: You will need to enter this PIN each time you would like to suspend or**
+**change Parental Controls settings.**
+
+## **Data Management**
+
+You can check the software data and settings of software saved in system memory or on a
+microSD card.
+
+You can check, erase, or move downloaded software, manage activation of StreetPass
+software, or manage blocked-user settings. To do so, tap **Data Management** in System
+Settings and then tap the item you want to manage.
+
+##### **3** **4**
+
+Select a secret question and enter an answer.
+
+**Your answer must be four or more characters.** Use the keyboard to enter characters
+and follow the on-screen instructions. If you forget your PIN, you can answer the secret
+question to retrieve it.
+
+You can also choose **Create your own secret question** if you would like to create
+your own. (Both your question and answer must be four or more characters.)
+
+Register your e-mail address.
+
+By registering your e-mail address, you will be able to receive a master key for
+resetting your PIN or the answer to your secret question.
+
+**NOTE: Consider who has access to this email address if you need to**
+**protect this information from children.**
+
+##### 5 [Tap ] [Set Restrictions] [ and select a category to set and follow the
+]
+
+on-screen instructions.
+
+When you are finished with your selections, tap **Done** .","The passage describes configuring Parental Controls on the New Nintendo 2DS XL system, including setting a PIN, secret question, and restrictions. It also covers Data Management features for managing software and settings.",front_matter_and_page_window
+omron_monitor:p2:c0,omron_monitor,2,"# **Contents**
+
+Thank you for purchasing the OMRON M3 Digital Automatic Blood Pressure Monitor.
+The OMRON M3 is a compact, fully automatic blood pressure monitor, operating on the
+oscillometric principle. It measures your blood pressure and pulse rate simply and quickly. For
+comfortable controlled inflation without the need of pressure pre-setting or re-inflation the
+devices uses its advanced “IntelliSense” technology.
+
+Intended Use
+This product is designed to measure the blood pressure and pulse rate of people within the
+range of the designated arm cuff, following the instructions in this instruction manual.
+It is mainly designed for general household use. Please read the Important Safety Information
+in this instruction manual before using the unit.
+
+**Important Safety Information........................1**
+**1. Overview ...................................................3**","The passage introduces the OMRON M3 Digital Automatic Blood Pressure Monitor, outlining its features, intended use, and important safety information. It serves as the introduction to the manual's contents.",full_document
+prusa_3d-printer:p38:c0,prusa_3d-printer,38,"###### 6. Printing Your Own Models
+
+Your Original Prusa MK4S should be now fully calibrated and the first print was a success. And
+now, you want to print your own model - be it something you already modeled, or something you
+downloaded from the internet.
+
+
+Here's a little catch: it's not possible to print models downloaded from the internet directly.
+Before you can print a model, you need to prepare it for the printer - we call this process ""slicing"".
+Generally speaking, you need to tell the printer what should be inside the printed object (infill),
+how detailed the model should be and a couple of other things. Plus, you need to keep in mind
+several things like the stability or durability of the print.
+
+
+We'll go through the process with you. We'll introduce our own slicing software PrusaSlicer and
+tell you the basics about slicing.
+
+
+38","The passage discusses printing own models on the Prusa MK4S, explaining the need to slice models before printing and introducing PrusaSlicer. It covers preparing models for the printer and the slicing process.",front_matter_and_page_window
+samsung_phone_zfold:p92:c0,samsung_phone_zfold,92,"###### Apps
+
+##### Secret mode
+
+Pages visited in Secret mode are not listed in your browser history or search history,
+
+and leave no traces (such as cookies) on your device. Secret tabs are a darker shade
+
+
+than the normal tab windows.
+
+
+Any downloaded files remain on your device after you close the Secret tab.
+
+
+1. From Internet, tap Tabs  - Turn on Secret mode .
+
+
+2. Tap Start to begin browsing in Secret mode.
+
+###### Secret mode settings
+
+
+Require a password or biometric lock to use Secret mode.
+
+
+1. From Internet, tap Tabs .
+
+
+2. Tap More options  - Secret mode settings for the following options:
+
+
+     - Use password : Create a password to enable Secret mode and use
+
+
+biometrics.
+
+
+     - Reset Secret mode : Erase your Secret mode data and restore defaults.
+
+###### Turn off Secret mode
+
+
+Disable Secret mode and return to normal browsing.
+
+###### ◌ [From] Internet, tap Tabs > Turn off Secret mode .
+
+##### Internet settings
+
+
+Modify settings associated with using the Internet app.
+
+###### ◌ [From] Internet, tap Tools > Settings .
+
+
+92","This passage discusses Secret mode in the Internet app on Samsung Galaxy Z Fold5/Flip5, explaining its features, activation steps, settings, and how to turn it off. It is part of the Apps section under Internet settings.",front_matter_and_page_window
+spot_boston_dynamics:p29:c0,spot_boston_dynamics,29,"R 2.0
+
+V A
+
+##### **24**
+
+
+### STOPPING THE ROBOT
+
+**REGULAR STOP**
+
+
+Press the controller’s **B button** to stop Spot.
+It will pause and stand in place. If Spot is seated,
+it will remain seated. **In an emergency, use the**
+**emergency stop as described below.**
+
+
+**EMERGENCY STOP**
+
+
+Spot’s Emergency Stop (STOP) provides a secure
+way to cut motor power. It takes priority over all
+other robot controls. When STOP is commanded,
+motor power is cut, causing Spot to collapse to
+the ground. Motors cannot be turned on until the
+
+STOP is canceled.
+
+
+**In an emergency, use the STOP option to halt**
+**Spot immediately, unless on stairs or other such**
+**position where a collapsing Spot would cause**
+
+**more harm than the failure to STOP the robot.**
+
+
+- Press controller **trigger buttons** and **B button**
+
+simultaneously.
+
+- To immediately power off all motors, select
+
+red **STOP button** in controller’s top right
+corner. Select Confirm.
+
+
+- Spot will collapse to the ground.
+
+
+- Motors cannot power on again until
+
+Emergency Stop is canceled.
+
+is canceled.
+
+
+CAUTION: Emergency Stop makes
+robot collapse. **Emergency stopping Spot**
+**on stairs is dangerous.** Robot will collapse
+and may fall down stairs. Never stand below
+a robot on stairs. If Spot trips or is stopped
+it will fall down stairs and can injure anyone
+below it.
+
+
+
+**AUTOMATIC STOP**
+
+
+Spot monitors its sensors and can automatically
+pause movement or cut power in certain situations.
+
+
+**Signal loss:** After 3 seconds without controller
+communication, Spot will sit. After 8 seconds
+without communication, Spot will turn off
+its motors.
+
+
+WARNING: Losing signal on stairs could
+result in a fall. Use caution to ensure strong
+signals on stairs.
+
+
+**Smart freeze:** When Spot detects a fall it will
+cushion leg movement to minimize damage from
+
+the fall.
+
+### TURNING ON MOTORS
+
+
+Before turning on motors, release lockout button.
+Button light will pulse red.
+
+
+**Turn on motor power:**
+
+
+1. Ensure that no person is within 2m of Spot.
+
+
+2. Announce loudly: “Power on Spot.”
+
+
+3. Turn on motor power using on-screen
+
+instructions in controller app.","The passage is on page 24 of the Boston Dynamics Spot User Manual. It covers stopping the robot, including regular, emergency, and automatic stop procedures.",front_matter_and_page_window
+tesla_model_s:p289:c1,tesla_model_s,289,"If you believe that your Model S has a defect which could
+cause a crash or could cause injury or death, you should
+immediately inform Transport Canada, in addition to notifying
+Tesla. To contact Transport Canada, call their toll-free
+number: 1-800-333-0510.
+
+**Consumer Information** **287**","The passage is in the ""Reporting Safety Defects"" section of the Tesla Model S Owner's Manual, detailing how to report safety defects in Canada. It provides contact information for Transport Canada.",front_matter_and_page_window

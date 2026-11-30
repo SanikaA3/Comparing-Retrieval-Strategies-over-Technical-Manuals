@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "manuals": 20,
+  "corpus_chunks": 3040,
+  "descriptions": 100,
+  "questions_per_condition": 480,
+  "conditions": 9,
+  "per_question_records": 4320,
+  "top50_rankings": 4320,
+  "descriptions_before_attention_patch": 43,
+  "descriptions_after_attention_patch": 57,
+  "source_and_input_hashes_match": true,
+  "summary_recomputed_from_saved_metrics": true,
+  "new_model_inference_performed": false,
+  "scope": "Saved artifact integrity and internal consistency; not independent regeneration of model outputs."
+}

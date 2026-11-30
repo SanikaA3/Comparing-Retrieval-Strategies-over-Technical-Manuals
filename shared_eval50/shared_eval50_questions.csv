@@ -1,0 +1,51 @@
+﻿question_id,manual_id,question_text
+apple_watch_Q024,apple_watch,"If I don't respond to a notification when it arrives, where is it saved?"
+apple_watch_Q042,apple_watch,What type of cloth should be used to clean the Apple Watch?
+apple_watch_Q053,apple_watch,Where can the serial number of the Apple Watch be found?
+bosch_oven_Q072,bosch_oven,What is the permissible temperature range when utilizing the Sabbath mode?
+bosch_oven_Q107,bosch_oven,What is the maximum settable cooking time for an operation?
+bosch_oven_Q121,bosch_oven,What information does the display ring provide when a setting value is being changed?
+dell_coffeemaker_Q023,dell_coffeemaker,What should I do with the tape covering the wide flex-cable connector on the back of the LCD panel after lifting it?
+dell_coffeemaker_Q037,dell_coffeemaker,"How many screws are required for the Display Assembly Bezel, and what is their size?"
+dell_coffeemaker_Q053,dell_coffeemaker,What does 'CAUTION' signify in this document?
+dell_coffeemaker_Q094,dell_coffeemaker,Is the processor user-replaceable?
+dewalt_saw_Q043,dewalt_saw,What should be used to clean dirt and dust from air vents?
+dewalt_saw_Q052,dewalt_saw,What does the symbol 'V' on the tool label signify?
+dewalt_saw_Q091,dewalt_saw,"For the DWE575SB model, what is the designed stopping time for the blade due to the electric brake after trigger release?"
+dji_mavic_pro_Q014,dji_mavic_pro,When is Failsafe RTH automatically activated?
+dji_mavic_pro_Q044,dji_mavic_pro,What type of Micro SD card is recommended for saving high-resolution video?
+dji_mavic_pro_Q115,dji_mavic_pro,What's the second thing on the pre-flight checklist?
+dji_mavic_pro_Q122,dji_mavic_pro,What is the function of the Flight Pause Button?
+dyson_v12_Q029,dyson_v12,Which cleaning agents should be avoided for cleaning the bin to prevent damage to the machine?
+dyson_v12_Q078,dyson_v12,"If the Hair screw tool needs cleaning, what should be used to wipe it over?"
+dyson_v12_Q121,dyson_v12,Where can the machine's serial numbers be found?
+ford_mach_e_Q016,ford_mach_e,How do I start the car using the backup start passcode if my phone isn't detected?
+ford_mach_e_Q029,ford_mach_e,Are the exterior LED lamps serviceable items I can replace myself?
+ford_mach_e_Q106,ford_mach_e,What does California Proposition 65 warn about regarding vehicle maintenance?
+laptop_lenovo_tc_x1_Q022,laptop_lenovo_tc_x1,What kind of lock can I use with the security-lock slot?
+laptop_lenovo_tc_x1_Q063,laptop_lenovo_tc_x1,What is the consequence of blocking the air vents?
+laptop_lenovo_tc_x1_Q115,laptop_lenovo_tc_x1,What is the adjustment range for the Orchid Tilt Stand?
+lg_home_theater_Q023,lg_home_theater,What happens if I press 'SLEEP' while the sleep time is already displayed?
+lg_home_theater_Q055,lg_home_theater,What does DRC stand for in the AUDIO menu?
+lg_home_theater_Q100,lg_home_theater,What is the caution regarding mixing battery types in the remote?
+makita_drill_Q020,makita_drill,What is the purpose of the hook that can be installed on the tool?
+makita_drill_Q043,makita_drill,What type of batteries are stipulated for use to prevent potential hazards like fire or injury?
+makita_drill_Q125,makita_drill,"What meaning is assigned to the ""V"" symbol in the manual's symbol list?"
+miele_dishwasher_Q052,miele_dishwasher,How do I open the dishwasher door?
+miele_dishwasher_Q078,miele_dishwasher,What is the length of the standard water inlet hose?
+miele_dishwasher_Q124,miele_dishwasher,What is a possible cause if the 'Intake temperature too low' message appears on the display during the SolarSave programme?
+nintendo_2ds_xl_Q013,nintendo_2ds_xl,What does it mean when the recharge light is on?
+nintendo_2ds_xl_Q017,nintendo_2ds_xl,How do I take a game cartridge out?
+nintendo_2ds_xl_Q053,nintendo_2ds_xl,How long does it take to charge the battery?
+omron_monitor_Q001,omron_monitor,What is the full model designation for the OMRON M3 as listed in the technical data?
+omron_monitor_Q100,omron_monitor,What is the measurement method utilized by the OMRON M3 (HEM-7200-E/ HEM-7200-E8) blood pressure monitor?
+omron_monitor_Q129,omron_monitor,Under what medical conditions is it advised to consult a doctor before using this monitor?
+prusa_3d-printer_Q052,prusa_3d-printer,What should I use to degrease the print sheet surface?
+prusa_3d-printer_Q053,prusa_3d-printer,What might happen if I accidentally release the end of the filament?
+prusa_3d-printer_Q107,prusa_3d-printer,What is the default installed nozzle diameter on the MK4S?
+samsung_phone_zfold_Q001,samsung_phone_zfold,"What is the minimum safe distance that the Samsung device, which contains magnets, should be kept from medical devices?"
+samsung_phone_zfold_Q011,samsung_phone_zfold,What type of SIM card does my device use?
+samsung_phone_zfold_Q030,samsung_phone_zfold,"What is the potential downside of saving pictures as ""High efficiency pictures""?"
+spot_boston_dynamics_Q017,spot_boston_dynamics,Where is the State of Charge (SOC) button?
+spot_boston_dynamics_Q109,spot_boston_dynamics,What is the specified input voltage and frequency for the charger?
+spot_boston_dynamics_Q133,spot_boston_dynamics,What is the correct emergency procedure for a battery fire?

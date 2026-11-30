@@ -1,0 +1,83 @@
+[
+  {
+    "variant": "original",
+    "ranker": "bm25",
+    "n_questions": 480,
+    "recall_at_1": 0.5041666666666667,
+    "recall_at_5": 0.6854166666666667,
+    "recall_at_10": 0.7604166666666666,
+    "mrr": 0.5921369028909165
+  },
+  {
+    "variant": "original",
+    "ranker": "dense",
+    "n_questions": 480,
+    "recall_at_1": 0.5395833333333333,
+    "recall_at_5": 0.7520833333333333,
+    "recall_at_10": 0.8375,
+    "mrr": 0.6404760024166088
+  },
+  {
+    "variant": "original",
+    "ranker": "hybrid",
+    "n_questions": 480,
+    "recall_at_1": 0.5916666666666667,
+    "recall_at_5": 0.7854166666666667,
+    "recall_at_10": 0.8458333333333333,
+    "mrr": 0.6809460652300784
+  },
+  {
+    "variant": "matched100",
+    "ranker": "bm25",
+    "n_questions": 480,
+    "recall_at_1": 0.5041666666666667,
+    "recall_at_5": 0.6833333333333333,
+    "recall_at_10": 0.75625,
+    "mrr": 0.5917044874594446
+  },
+  {
+    "variant": "matched100",
+    "ranker": "dense",
+    "n_questions": 480,
+    "recall_at_1": 0.5395833333333333,
+    "recall_at_5": 0.7541666666666667,
+    "recall_at_10": 0.8354166666666667,
+    "mrr": 0.6404087649113361
+  },
+  {
+    "variant": "matched100",
+    "ranker": "hybrid",
+    "n_questions": 480,
+    "recall_at_1": 0.5916666666666667,
+    "recall_at_5": 0.7833333333333333,
+    "recall_at_10": 0.8479166666666667,
+    "mrr": 0.6800279276814258
+  },
+  {
+    "variant": "partial_m3_100",
+    "ranker": "bm25",
+    "n_questions": 480,
+    "recall_at_1": 0.5083333333333333,
+    "recall_at_5": 0.6895833333333333,
+    "recall_at_10": 0.7625,
+    "mrr": 0.594950017597231
+  },
+  {
+    "variant": "partial_m3_100",
+    "ranker": "dense",
+    "n_questions": 480,
+    "recall_at_1": 0.5375,
+    "recall_at_5": 0.7729166666666667,
+    "recall_at_10": 0.8395833333333333,
+    "mrr": 0.6436379547376105
+  },
+  {
+    "variant": "partial_m3_100",
+    "ranker": "hybrid",
+    "n_questions": 480,
+    "recall_at_1": 0.59375,
+    "recall_at_5": 0.7875,
+    "recall_at_10": 0.8479166666666667,
+    "mrr": 0.6835193187836546
+  }
+]
