@@ -490,6 +490,7 @@ baselines. `answer_scores` reproduces the published B1-open numbers exactly
 (ROUGE-L 0.375790, Token F1 0.347467, corrected pass rate 71.875%).
 
 ```sh
+bash scripts/m2_m4.sh prepare     # caches every pinned checkpoint; needs network
 bash scripts/m2_m4.sh retrieval   # no GPU needed; gives Recall@5
 bash scripts/m2_m4.sh generate    # GPU: Qwen3-8B BF16, ~16 GB of weights
 bash scripts/m2_m4.sh evaluate    # no GPU; ROUGE-L and Token F1
@@ -499,13 +500,18 @@ bash scripts/m2_m4.sh report      # prints the rows, on the shared 50 and all 48
 ```
 
 On a Slurm cluster submit `scripts/pace_m2_m4.sbatch <stage>` with the account,
-partition and GPU supplied at submission time. On Colab use
+partition and GPU supplied at submission time. Run `prepare` first on a
+node with network access, sharing `HF_HOME` with the compute node:
+`prepare_baselines.py` fetches the generator and the NLTK resources but not
+the retrieval checkpoints, so an offline compute node would fail at the
+retrieval stage rather than here. On Colab use
 `notebooks/run_m2_m4.ipynb`, which calls the same stages.
 
 | Path | Role |
 | --- | --- |
 | `run_m2_m4_answers.py` | Registration, replay, generation, scoring, reporting |
 | `scripts/m2_m4.sh` | Stage runner, sharing the Task 3 environment |
+| `scripts/prepare_m2_m4.py` | Caches the encoder and cross-encoder checkpoints |
 | `scripts/pace_m2_m4.sbatch` | Slurm wrapper for one stage |
 | `notebooks/run_m2_m4.ipynb` | Colab path through the same stages |
 | `tests/test_m2_m4_answers.py` | Registration, replay and reporting tests |

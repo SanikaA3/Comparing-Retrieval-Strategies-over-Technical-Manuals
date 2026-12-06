@@ -2,6 +2,7 @@
 # Run M2 and M4 end to end. Mirrors scripts/task3.sh and shares its environment,
 # Python and pinned checkpoints, so the numbers are comparable to the baselines.
 #
+#   bash scripts/m2_m4.sh prepare     # downloads every pinned checkpoint
 #   bash scripts/m2_m4.sh retrieval   # no GPU needed, gives the R@5 column
 #   bash scripts/m2_m4.sh generate    # GPU: Qwen3-8B in BF16, ~16 GB of weights
 #   bash scripts/m2_m4.sh evaluate    # no GPU, gives ROUGE-L and Token F1
@@ -21,6 +22,10 @@ DEVICE="${M2M4_DEVICE:-cuda}"
 COMMON=(--device "$DEVICE" --batch-size "${M2M4_BATCH:-32}")
 
 case "${1:-help}" in
+  prepare)
+    "$TASK3_PY" prepare_baselines.py
+    "$TASK3_PY" scripts/prepare_m2_m4.py
+    ;;
   retrieval)
     # M4 first: it replays M3's saved pools, needs no dense index and finishes
     # quickly, so an interruption during M2 does not cost both results.
@@ -56,7 +61,7 @@ case "${1:-help}" in
     "$TASK3_PY" run_m2_m4_answers.py --run-dir "$RUN_DIR" --stage all
     ;;
   *)
-    sed -n '2,10p' "$0"
+    awk '/^set -euo/{exit} NR > 1' "$0"
     [[ "${1:-help}" == help ]]
     ;;
 esac
