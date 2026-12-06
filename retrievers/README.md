@@ -455,3 +455,70 @@ MRR@10 from the replay is 0.6765 against M3's full-ranking MRR of 0.6835. The
 two are not meant to agree: truncating at ten can only lower a reciprocal rank,
 because a gold page found below rank ten contributes zero instead of its
 reciprocal. Any M4 run should be compared against M3 on Recall and MRR@10.
+
+## Answer quality for M2 and M4
+
+Retrieval gives the Recall@5 column. The ROUGE-L, Token F1 and judge Pass%
+columns need generated answers, and `run_m2_m4_answers.py` produces them.
+
+M2 and M4 need no new answer pipeline. `run_baselines.run_experiment` accepts any
+object with the shared retrieve contract, and `evaluate_baselines` iterates the
+condition registry, so both slot in by registration. Generator, prompt, context
+packing, checkpointing, judge and scoring are the baselines' own, which is what
+makes the numbers comparable to B0/B1/B2.
+
+Three details are worth knowing before reading a result from it.
+
+**Every stage runs in one process.** `evaluate_baselines` reads the registry at
+call time, so a separate process would not see M2 or M4 at all. That is the whole
+reason this driver exists rather than a sequence of command-line calls.
+
+**Generation replays the saved rankings** written by `run_rerank.py` and
+`run_m4.py` instead of retrieving again. Each answer is then grounded in exactly
+the ranking that was scored, and nothing but the generator occupies the GPU.
+
+**Both conditions are scored on the `common` population only** — the 480
+full-answerable questions. That is precisely the set the retrieval runners rank,
+so the reports are complete rather than partial, and `--allow-incomplete` is
+never needed. The driver refuses to run if the saved rankings cover a different
+set. `evaluate_baselines.COMMON_ONLY` holds the conditions scored this way; B2
+was already one of them, for the same reason.
+
+Pass% applies the explicit-refusal correction imported from
+`scripts/postprocess_judge_refusals.py`, so it means what it means for the
+baselines. `answer_scores` reproduces the published B1-open numbers exactly
+(ROUGE-L 0.375790, Token F1 0.347467, corrected pass rate 71.875%).
+
+```sh
+bash scripts/m2_m4.sh retrieval   # no GPU needed; gives Recall@5
+bash scripts/m2_m4.sh generate    # GPU: Qwen3-8B BF16, ~16 GB of weights
+bash scripts/m2_m4.sh evaluate    # no GPU; ROUGE-L and Token F1
+bash scripts/m2_m4.sh calibrate   # GPU; check counts.failed is zero
+bash scripts/m2_m4.sh judge       # GPU; Pass%
+bash scripts/m2_m4.sh report      # prints the rows, on the shared 50 and all 480
+```
+
+On a Slurm cluster submit `scripts/pace_m2_m4.sbatch <stage>` with the account,
+partition and GPU supplied at submission time. On Colab use
+`notebooks/run_m2_m4.ipynb`, which calls the same stages.
+
+| Path | Role |
+| --- | --- |
+| `run_m2_m4_answers.py` | Registration, replay, generation, scoring, reporting |
+| `scripts/m2_m4.sh` | Stage runner, sharing the Task 3 environment |
+| `scripts/pace_m2_m4.sbatch` | Slurm wrapper for one stage |
+| `notebooks/run_m2_m4.ipynb` | Colab path through the same stages |
+| `tests/test_m2_m4_answers.py` | Registration, replay and reporting tests |
+
+### Generation protocol
+
+`configs/baselines.json` is used unchanged: Qwen3-8B, BF16, greedy, seed 42,
+`max_new_tokens` 256, a 6144-token context budget inside an 8192-token input
+budget. This matches B0/B1/B2, which are the only other conditions with answer
+metrics, so M2 and M4 are directly comparable to them.
+
+`shared_eval50/README.txt` pins a different generator configuration — NF4 double
+quantization in FP16, chosen for a T4 — and asks that BF16 results be labeled if
+used instead. Label them. No M-method has published answer metrics under either
+configuration yet, so the comparison that exists is against the BF16 baselines;
+switching to NF4 would make M2 and M4 comparable to nothing.
