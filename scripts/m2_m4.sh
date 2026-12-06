@@ -9,6 +9,7 @@
 #   bash scripts/m2_m4.sh calibrate   # GPU, check counts.failed is zero first
 #   bash scripts/m2_m4.sh judge       # GPU, gives Pass%
 #   bash scripts/m2_m4.sh report      # prints the table rows
+#   bash scripts/m2_m4.sh confusion  # twin-manual error analysis, no GPU
 set -euo pipefail
 source "$(dirname "$0")/task3_env.sh"
 cd "$TASK3_ROOT"
@@ -43,6 +44,11 @@ case "${1:-help}" in
     "$TASK3_PY" run_dense.py --unit para512 --regime open-corpus \
       --revision "$BGE_REVISION" --index "$INDEX" "${COMMON[@]}" \
       --output-dir results/retrieval/m1-para512-open-corpus
+    # M1-H is the ranking M2 reorders, and the confusion analysis needs it as
+    # the row that reranking is measured against.
+    "$TASK3_PY" run_hybrid.py --unit para512 --regime open-corpus \
+      --revision "$BGE_REVISION" --index "$INDEX" "${COMMON[@]}" \
+      --output-dir results/retrieval/m1-h-para512-open-corpus
     # M2 last: its hybrid first stage ranks the whole corpus for every question.
     "$TASK3_PY" run_rerank.py --unit para512 --regime open-corpus \
       --revision "$BGE_REVISION" --reranker-revision "$RERANKER_REVISION" \
@@ -52,6 +58,14 @@ case "${1:-help}" in
   generate|evaluate|judge|report)
     "$TASK3_PY" run_m2_m4_answers.py --run-dir "$RUN_DIR" --stage "$1"
     ;;
+  confusion)
+    "$TASK3_PY" scripts/analyze_manual_confusion.py \
+      --run-dir results/retrieval/m1-para512-open-corpus \
+      --run-dir results/retrieval/m1-h-para512-open-corpus \
+      --run-dir results/retrieval/m2-para512-open-corpus \
+      --run-dir results/retrieval/m4-partial_m3_100-hybrid \
+      --output results/manual_confusion
+    ;;
   calibrate)
     "$TASK3_PY" scripts/run_calibration.py
     ;;
@@ -59,6 +73,7 @@ case "${1:-help}" in
     bash "$0" retrieval
     bash "$0" calibrate
     "$TASK3_PY" run_m2_m4_answers.py --run-dir "$RUN_DIR" --stage all
+    bash "$0" confusion
     ;;
   *)
     awk '/^set -euo/{exit} NR > 1' "$0"

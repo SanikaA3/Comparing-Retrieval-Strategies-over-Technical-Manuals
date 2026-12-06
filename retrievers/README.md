@@ -297,34 +297,82 @@ standalone BM25 and dense runs using the same corpus snapshot.
 Para512 improved all three open-corpus metrics. In oracle-document mode,
 Para512 improved Recall@5 and MRR, while Page had higher Recall@10.
 
-### M1-H twin-manual analysis
+### Twin-manual confusion analysis
 
-The analysis uses the saved open-corpus rankings and counts distinct pages.
-Each row covers 30 questions from the target manual. Bosch oven versus
-Electrolux oven is the same-category comparison. Miele dishwasher versus
-Miele dryer is an exploratory cross-category comparison.
+Open-corpus retrieval has to pick the right manual before it can pick the right
+page, and the manuals most easily confused are the ones that describe the same
+thing. Two pairs, chosen on orthogonal axes:
 
-| Target → competitor | Unit | Competitor in top 5 | Gold page in top 5 | Competitor in top 5 and gold missed |
-| --- | --- | ---: | ---: | ---: |
-| Bosch oven → Electrolux oven | Page | 15/30 | 25/30 | 3/30 |
-| Bosch oven → Electrolux oven | Para512 | 15/30 | 26/30 | 1/30 |
-| Miele dishwasher → Miele dryer | Page | 9/30 | 25/30 | 0/30 |
-| Miele dishwasher → Miele dryer | Para512 | 7/30 | 25/30 | 0/30 |
+| Target → competitor | Similar how |
+| --- | --- |
+| Bosch oven → Electrolux oven | Same appliance, different brand |
+| Miele dishwasher → Miele heat pump dryer | Same brand, different appliance |
 
-For Bosch oven questions, the competitor appeared in the top five on 15
-questions with either unit. The number of questions with both a competitor
-appearance and a gold miss fell from three with Page to one with Para512.
-These counts describe overlap in the saved rankings.
+Neither competitor contributes a single scored question, so a competitor page in
+a ranking is always a false positive and nothing has to be disentangled. Each row
+below covers the 30 scored questions of the target manual.
 
-Reproduce the analysis from the repository root using the saved predictions.
+The column that matters is **twin above gold**: how often the competitor is
+ranked ahead of the page that actually holds the answer. A competitor merely
+*appearing* in the top five is common and usually harmless.
+
+| Method | Unit | Twin in top 5 | Gold in top 5 | Twin above gold | Twin in top 5, gold missed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| M1 dense | Page | 21/30 | 23/30 | **9/30** | 4/30 |
+| M1-H | Page | 15/30 | 25/30 | **6/30** | 3/30 |
+| M1 dense | Para512 | 17/30 | 22/30 | **8/30** | 4/30 |
+| M1-H | Para512 | 15/30 | 26/30 | **5/30** | 1/30 |
+
+Bosch oven against Electrolux oven. Adding the lexical ranking roughly halves the
+harmful cases: twin-above-gold falls from 9 to 6 on Page and from 8 to 5 on
+Para512. That is the expected mechanism — a bi-encoder reads two oven manuals as
+nearly the same text, while BM25 catches the model number and the brand string.
+
+The same-brand pair barely moves, 4/30 either way on both units. Shared brand
+vocabulary is exactly what a lexical signal cannot disambiguate, so the hybrid's
+advantage here is specific to the same-appliance, different-brand case.
+
+### Running it on another method
+
+`scripts/analyze_manual_confusion.py` takes saved retrieval runs and reads the
+method, unit and regime from the predictions rather than inferring them from the
+directory name, because the runs are not named uniformly — compare
+`m2-para512-open-corpus` against `m4-partial_m3_100-hybrid`.
 
 ```sh
-PYTHONPATH=. python3 scripts/analyze_m1_manual_confusion.py \
-  --method m1-h --output results/m1_h_manual_confusion
+python scripts/analyze_manual_confusion.py \
+  --run-dir results/retrieval/m1-para512-open-corpus \
+  --run-dir results/retrieval/m1-h-para512-open-corpus \
+  --run-dir results/retrieval/m2-para512-open-corpus \
+  --run-dir results/retrieval/m4-partial_m3_100-hybrid \
+  --output results/manual_confusion
 ```
 
-[Summary metrics](../results/m1_h_manual_confusion/summary.json) ·
-[Per-question results](../results/m1_h_manual_confusion/per_question.jsonl)
+`bash scripts/m2_m4.sh confusion` runs exactly that. It needs no GPU, but it does
+need `predictions.jsonl` from each run, and **those are not committed** — only
+`aggregate.json` and `per_question.jsonl` are. Run the retrieval stage in the same
+job, or on the same machine, as the analysis.
+
+Truncated rankings are handled explicitly, which is what the M4 row requires. M4
+reorders a depth-50 pool, so a gold page M3 never retrieved is absent from the
+ranking altogether, as is a competitor no stage surfaced. An absent page is not in
+the top k, and a competitor that appears while the gold page never does counts as
+outranking it. A full ranking cannot produce either case, so the M1 and M1-H
+figures above are unaffected — verified by reconstructing the rankings from the
+earlier M1-only analysis and re-deriving all 2,400 per-question flags, which match
+exactly.
+
+Reported MRR is **MRR@10**. A truncated ranking has no full-ranking MRR, so
+MRR@10 is the only figure comparable across every method.
+
+| Path | Role |
+| --- | --- |
+| `scripts/analyze_manual_confusion.py` | The analysis, for any saved retrieval run |
+| `tests/test_manual_confusion.py` | Truncation semantics and input validation |
+| `results/manual_confusion/` | Summary and per-question output |
+| `results/m1_manual_confusion/`, `results/m1_h_manual_confusion/` | The committed M1 and M1-H output the table above reports |
+
+### M1 and M1-H files
 
 | Path | Role |
 | --- | --- |

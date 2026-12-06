@@ -8,9 +8,9 @@
 # Run `bash scripts/m2_m4.sh prepare` on a node with network access first; the
 # compute node reads the cached checkpoints from HF_HOME.
 #
-# The GPU-free stages (prepare, retrieval, evaluate, report) run without --gres,
-# but retrieval is much faster with one. generate, calibrate and judge need a
-# GPU with at least 24 GB: the pinned Qwen3-8B is loaded in BF16.
+# The GPU-free stages (prepare, retrieval, evaluate, report, confusion) run
+# without --gres, though retrieval is much faster with one. generate, calibrate
+# and judge need a GPU with at least 24 GB: Qwen3-8B is loaded in BF16.
 #SBATCH --job-name=manualqa-m2m4
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -20,7 +20,8 @@
 #SBATCH --output=m2m4-%j.out
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit this job from the project root}"
-stage="${1:?Give a stage: prepare, retrieval, generate, evaluate, calibrate, judge, report or full}"
+stage="${1:?Give a stage: prepare, retrieval, generate, evaluate, calibrate,
+judge, report, confusion or full}"
 case "$stage" in
   generate|calibrate|judge|full)
     nvidia-smi
