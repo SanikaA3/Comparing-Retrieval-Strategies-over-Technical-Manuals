@@ -1,0 +1,72 @@
+[
+  {
+    "method": "bm25",
+    "regime": "open-corpus",
+    "unit": "para512",
+    "n_evaluated": 480,
+    "n_skipped": 220,
+    "skip_reasons": {
+      "no_gold_page": 80,
+      "scoring=none": 105,
+      "scoring=answers_only": 35
+    },
+    "recall_at_1": 0.5041666666666667,
+    "recall_at_3": 0.65,
+    "recall_at_5": 0.6854166666666667,
+    "recall_at_10": 0.7604166666666666,
+    "mrr": 0.5921369028909165,
+    "mrr_at_10": 0.5862979497354497,
+    "latency_ms": {
+      "n": 480,
+      "mean": 73.72966729890322,
+      "median": 70.99250005558133,
+      "p95": 112.76479494990781,
+      "total_s": 35.39024030347355
+    },
+    "by_category": {
+      "Conditional Logic/Causal Reasoning": {
+        "n": 80,
+        "recall_at_1": 0.525,
+        "recall_at_5": 0.7875,
+        "recall_at_10": 0.8375,
+        "mrr_at_10": 0.6348412698412699
+      },
+      "Location/Definition": {
+        "n": 80,
+        "recall_at_1": 0.4,
+        "recall_at_5": 0.5625,
+        "recall_at_10": 0.6125,
+        "mrr_at_10": 0.4705357142857143
+      },
+      "Procedural Step Inquiry": {
+        "n": 80,
+        "recall_at_1": 0.5,
+        "recall_at_5": 0.675,
+        "recall_at_10": 0.825,
+        "mrr_at_10": 0.5854265873015873
+      },
+      "Safety Information Lookup": {
+        "n": 80,
+        "recall_at_1": 0.575,
+        "recall_at_5": 0.7625,
+        "recall_at_10": 0.85,
+        "mrr_at_10": 0.6633482142857143
+      },
+      "Specification Lookup": {
+        "n": 80,
+        "recall_at_1": 0.475,
+        "recall_at_5": 0.625,
+        "recall_at_10": 0.65,
+        "mrr_at_10": 0.538139880952381
+      },
+      "Tool/Material Identification": {
+        "n": 80,
+        "recall_at_1": 0.55,
+        "recall_at_5": 0.7,
+        "recall_at_10": 0.7875,
+        "mrr_at_10": 0.6254960317460317
+      }
+    },
+    "device": "cpu"
+  }
+]

@@ -79,7 +79,13 @@ def main():
         for q in questions
     ]
     export_run(args.output_dir, predictions,
-               evaluate_run(predictions, method="m4", regime=regime, unit=unit))
+               evaluate_run(predictions, method="m4", regime=regime, unit=unit),
+               # M4's first stage is replayed from disk, so the measured latency is
+               # the reranking only and understates the true per-query cost by
+               # whatever M3's retrieval costs. Recorded so the gap is not hidden.
+               metadata={"device": args.device,
+                         "latency_excludes": "replayed first stage",
+                         "source_method": args.source_method})
 
 
 if __name__ == "__main__":

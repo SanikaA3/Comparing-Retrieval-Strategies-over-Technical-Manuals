@@ -1,11 +1,12 @@
 """Run BM25 retrieval and evaluate its ranked predictions."""
 
 import argparse
-import json
 from pathlib import Path
+from time import perf_counter
 
 import corpus
-from evaluation.retrieval import evaluate_run, aggregate_results
+from evaluation.retrieval import evaluate_run
+from run_dense import export_run
 from retrievers.bm25 import BM25Retriever
 
 
@@ -41,12 +42,14 @@ def main():
     predictions = []
 
     for number, question in enumerate(questions, start=1):
+        started = perf_counter()
         ranked = retriever.retrieve(
             question["question_text"],
             regime=args.regime,
             doc_id=question["doc"],
             top_k=None,
         )
+        elapsed_ms = (perf_counter() - started) * 1000
 
         predictions.append({
             "question_id": question["question_id"],
@@ -54,7 +57,15 @@ def main():
             "regime": args.regime,
             "unit": args.unit,
             "ranking_complete": True,
+            "retrieval_ms": elapsed_ms,
             "ranked_unit_ids": [u.unit_id for u in ranked],
+            # BM25 ranks units, not scored hits, so the per-chunk detail the other
+            # runners export is reconstructed here from the same unit order.
+            "ranked_chunks": [
+                {"unit_id": u.unit_id, "doc_id": u.doc_id, "page_num": u.page_num,
+                 "extraction": u.extraction, "rank": rank, "score": None}
+                for rank, u in enumerate(ranked, start=1)
+            ],
         })
 
         if number % 50 == 0 or number == len(questions):
@@ -75,26 +86,9 @@ def main():
         args.output_dir
         or f"results/retrieval/bm25_{args.regime}_{args.unit}"
     )
-    output.mkdir(parents=True, exist_ok=True)
-
-    with (output / "per_question.jsonl").open(
-        "w", encoding="utf-8"
-    ) as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-    print(f"Saved per-question results to {output / 'per_question.jsonl'}")
-
-    summary = aggregate_results(rows)
-
-    summary_path = output / "aggregate.json"
-    summary_path.write_text(
-        json.dumps(summary, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-    print(json.dumps(summary, indent=2))
-    print(f"Saved aggregate results to {summary_path}")
+    export_run(output, predictions, rows, metadata={"device": "cpu"})
+    print(f"Saved rankings, per-question rows and aggregate to {output}")
+    print((output / "aggregate.json").read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     main()

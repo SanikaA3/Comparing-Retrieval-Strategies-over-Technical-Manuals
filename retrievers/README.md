@@ -504,12 +504,15 @@ two are not meant to agree: truncating at ten can only lower a reciprocal rank,
 because a gold page found below rank ten contributes zero instead of its
 reciprocal. Any M4 run should be compared against M3 on Recall and MRR@10.
 
-## Answer quality for M2 and M4
+## Answer quality for the retrieval methods
 
 Retrieval gives the Recall@5 column. The ROUGE-L, Token F1 and judge Pass%
-columns need generated answers, and `run_m2_m4_answers.py` produces them.
+columns need generated answers, and `run_m2_m4_answers.py` produces them for
+M1, M1-H, M2, M3 and M4 in one process. All five are included because answer
+quality is the point of varying retrieval: scoring only the reranking
+conditions would compare them to the baselines and to nothing else.
 
-M2 and M4 need no new answer pipeline. `run_baselines.run_experiment` accepts any
+None of them needs a new answer pipeline. `run_baselines.run_experiment` accepts any
 object with the shared retrieve contract, and `evaluate_baselines` iterates the
 condition registry, so both slot in by registration. Generator, prompt, context
 packing, checkpointing, judge and scoring are the baselines' own, which is what
@@ -557,7 +560,8 @@ retrieval stage rather than here. On Colab use
 
 | Path | Role |
 | --- | --- |
-| `run_m2_m4_answers.py` | Registration, replay, generation, scoring, reporting |
+| `run_m2_m4_answers.py` | Registration, replay, generation, scoring, reporting for M1, M1-H, M2, M3 and M4 |
+| `run_m3_export.py` | M3's published pool as an evaluator run |
 | `scripts/m2_m4.sh` | Stage runner, sharing the Task 3 environment |
 | `scripts/prepare_m2_m4.py` | Caches the encoder and cross-encoder checkpoints |
 | `scripts/pace_m2_m4.sbatch` | Slurm wrapper for one stage |
@@ -576,3 +580,87 @@ quantization in FP16, chosen for a T4 — and asks that BF16 results be labeled 
 used instead. Label them. No M-method has published answer metrics under either
 configuration yet, so the comparison that exists is against the BF16 baselines;
 switching to NF4 would make M2 and M4 comparable to nothing.
+
+## Per-query latency
+
+Every runner now times its own queries, so the accuracy–cost comparison can be
+read off the same `aggregate.json` as the accuracy. `latency_ms` reports `n`,
+`mean`, `median`, `p95` and `total_s`, and the run's `device` sits beside it,
+without which the numbers mean nothing.
+
+The timer wraps the whole first stage plus any reranking, since what matters is
+what a query costs end to end. It excludes index building and model loading,
+which are paid once, and it measures one query at a time with no batching, which
+is the serving case rather than the benchmark case. The distribution is reported
+rather than a mean alone: reranking adds a fixed cost per candidate, so its tail
+is what decides whether it is affordable.
+
+A run is timed or it is not — `latency_summary` returns `None` unless every
+evaluated question carries a measurement, so a partially timed run cannot be
+quoted as if it were complete. Runs saved before this existed report `None`.
+
+Two caveats travel with the numbers, recorded in the aggregate itself rather than
+left to a footnote:
+
+- **M4** replays its first stage from disk, so its `latency_ms` is the reranking
+  only and understates the true per-query cost by whatever M3's retrieval costs.
+  Its aggregate carries `latency_excludes: "replayed first stage"`.
+- **M3** as exported is a pure replay, so its timings measure a dictionary lookup
+  and say nothing about serving cost at all. Its aggregate carries
+  `latency_excludes: "all retrieval; this is a replay"` and `device: "none"`.
+
+For a defensible M4 cost figure, add M3's measured retrieval time to M4's
+reranking time. For a defensible M3 figure, the contextual index has to be built
+and queried directly.
+
+## Per-category retrieval scores
+
+The benchmark balances seven categories at 100 questions each, so which method
+wins is a question about category and not only about the mean. Each aggregate row
+now carries `by_category` with `n`, Recall@1/5/10 and MRR@10 per category,
+computed over evaluated questions only. The Unanswerable category has no gold
+page and is skipped, so it never appears — six categories are reported.
+
+The answer evaluator already emitted `by_category` for lexical scores and
+abstention; this closes the same gap on the retrieval side.
+
+## M3 as an evaluator run
+
+M3's pilot published candidate pools, not a run directory, so M3 had no
+`predictions.jsonl` — which is what the answer driver replays and what the
+twin-manual analysis reads. `run_m3_export.py` writes one. No model and no GPU:
+the saved order is exported unchanged.
+
+```sh
+python run_m3_export.py \
+  --candidates m3_pilot/results/top50_candidates.jsonl.gz \
+  --output-dir results/retrieval/m3-partial_m3_100-hybrid
+```
+
+The export reproduces M3's published figures exactly, which is what shows the
+unit ids resolve and the order survives:
+
+| Metric | Exported | M3 published |
+| --- | ---: | ---: |
+| Recall@1 | 0.593750 | 0.593750 |
+| Recall@5 | 0.787500 | 0.787500 |
+| Recall@10 | 0.847917 | 0.847917 |
+
+MRR@10 is 0.676496 against M3's full-ranking MRR of 0.683519. Those are not meant
+to agree — truncating at ten can only lower a reciprocal rank — so compare M3 and
+M4 on Recall and MRR@10.
+
+This is also the control M4 is measured against: M4 reranks exactly the pool this
+exports, so the pair isolates what the cross-encoder adds.
+
+## Saved rankings are not committed
+
+`predictions.jsonl` is excluded from the repository. A depth-50 pool is about 4 MB
+per run and a complete ranking over the 3,040 para512 units is roughly sixty times
+that, so the rankings are regenerated rather than stored. `aggregate.json` and
+`per_question.jsonl` are kept.
+
+This matters for anyone reproducing a result: the answer driver and the
+twin-manual analysis both read `predictions.jsonl`, so the retrieval stage has to
+run first, on the same machine. `bash scripts/m2_m4.sh full` does that in one job,
+which is why it is the recommended entry point.

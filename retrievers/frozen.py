@@ -37,3 +37,13 @@ class FrozenRanking:
         if query not in self.rankings:
             raise KeyError(f"No saved ranking for question text: {query[:60]!r}")
         return self.rankings[query][:top_k]
+
+    def retrieve_scored(self, query, *, regime, doc_id=None, top_k=None):
+        """The same candidates, paired with a score of None.
+
+        The saved run recorded an order, not the scores behind it, so there is
+        nothing truthful to report per candidate. Completing the contract lets the
+        source ranking be exported and scored on its own, without a reranker.
+        """
+        return [(unit, None)
+                for unit in self.retrieve(query, regime=regime, doc_id=doc_id, top_k=top_k)]

@@ -1,4 +1,4 @@
-"""Tests for the M2/M4 answer driver: registration, replay and reporting.
+"""Tests for the answer driver: registration, replay and reporting.
 
 Generation is not covered here -- it needs the pinned 8B generator on a GPU.
 What is covered is everything that decides whether the reported numbers mean
@@ -52,23 +52,27 @@ class RegisterTest(unittest.TestCase):
 
     def test_baselines_are_not_left_in_the_registry(self):
         driver.register()
-        self.assertEqual(set(run_baselines.EXPERIMENTS), {"m2", "m4"})
+        self.assertEqual(set(run_baselines.EXPERIMENTS), set(driver.RETRIEVAL))
 
     def test_method_and_regime_match_what_generation_writes(self):
         driver.register()
-        self.assertEqual(run_baselines.EXPERIMENTS["m2"], ("M2", "open-corpus"))
-        self.assertEqual(run_baselines.EXPERIMENTS["m4"], ("M4", "open-corpus"))
+        for name, (label, _) in driver.RETRIEVAL.items():
+            self.assertEqual(run_baselines.EXPERIMENTS[name], (label, "open-corpus"))
 
-    def test_both_conditions_are_scored_on_the_common_population_only(self):
+    def test_every_condition_is_scored_on_the_common_population_only(self):
         driver.register()
-        self.assertLessEqual({"m2", "m4"}, evaluate_baselines.COMMON_ONLY)
+        self.assertLessEqual(set(driver.RETRIEVAL), evaluate_baselines.COMMON_ONLY)
         # B2's own entry must survive; it is the rule this reuses.
         self.assertIn("b2", evaluate_baselines.COMMON_ONLY)
 
     def test_registration_is_idempotent(self):
         driver.register()
         driver.register()
-        self.assertEqual(set(run_baselines.EXPERIMENTS), {"m2", "m4"})
+        self.assertEqual(set(run_baselines.EXPERIMENTS), set(driver.RETRIEVAL))
+
+    def test_labels_are_distinct_so_predictions_cannot_be_confused(self):
+        labels = [label for label, _ in driver.RETRIEVAL.values()]
+        self.assertEqual(len(labels), len(set(labels)))
 
 
 class ReplayTest(unittest.TestCase):
@@ -167,8 +171,9 @@ class RefusalRuleTest(unittest.TestCase):
 class ReportTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
-        self.retrieval = {name: self.root / name for name in ("m2", "m4")}
-        for name, folder in self.retrieval.items():
+        self.retrieval = {name: (label, self.root / name)
+                          for name, (label, _) in driver.RETRIEVAL.items()}
+        for _, folder in self.retrieval.values():
             write_jsonl(folder / "per_question.jsonl",
                         [{"question_id": "q1", "status": "evaluated", "recall_at_5": 1.0}])
         self.saved = driver.RETRIEVAL

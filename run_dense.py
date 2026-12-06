@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
+from time import perf_counter
 
 import corpus
 from evaluation.retrieval import aggregate_results, evaluate_run, exclusion_reason
@@ -11,12 +12,22 @@ from retrievers.dense import BGEEncoder, DenseRetriever
 
 
 def rank_question(retriever, question, *, regime, unit, top_k=None, method="dense"):
+    """Rank one question and record how long the retriever took.
+
+    The timer covers the whole first stage plus any reranking, since the cost
+    comparison is about what a query costs end to end. It excludes index build
+    and model load, which are paid once, and it measures one query at a time
+    with no batching, which is the serving case.
+    """
+    started = perf_counter()
     hits = retriever.retrieve_scored(
         question["question_text"], regime=regime, doc_id=question["doc"], top_k=top_k,
     )
+    elapsed_ms = (perf_counter() - started) * 1000
     return {
         "question_id": question["question_id"], "method": method,
         "regime": regime, "unit": unit, "ranking_complete": top_k is None,
+        "retrieval_ms": elapsed_ms,
         "ranked_unit_ids": [chunk.unit_id for chunk, _ in hits],
         "ranked_chunks": [
             {**{k: v for k, v in asdict(chunk).items() if k != "text"},
@@ -25,15 +36,20 @@ def rank_question(retriever, question, *, regime, unit, top_k=None, method="dens
         ],
     }
 
-def export_run(output_dir, predictions, rows):
-    """Write the rankings, the per-question rows, and the aggregate summary."""
+def export_run(output_dir, predictions, rows, *, metadata=None):
+    """Write the rankings, the per-question rows, and the aggregate summary.
+
+    metadata is merged into every aggregate row; it carries the hardware the
+    latency was measured on, without which the numbers cannot be compared.
+    """
     output_dir.mkdir(parents=True, exist_ok=True)
     for name, records in (("predictions.jsonl", predictions), ("per_question.jsonl", rows)):
         with (output_dir / name).open("w", encoding="utf-8") as handle:
             for row in records:
                 handle.write(json.dumps(row) + "\n")
+    summaries = [{**summary, **(metadata or {})} for summary in aggregate_results(rows)]
     (output_dir / "aggregate.json").write_text(
-        json.dumps(aggregate_results(rows), indent=2) + "\n", encoding="utf-8",
+        json.dumps(summaries, indent=2) + "\n", encoding="utf-8",
     )
 
 
@@ -74,7 +90,7 @@ def run_retrieval(*, method="dense", hybrid_factory=None, add_args=None,
         for q in corpus.load_questions() if exclusion_reason(q) is None
     ]
     rows = evaluate_run(predictions, method=method, regime=args.regime, unit=args.unit)
-    export_run(args.output_dir, predictions, rows)
+    export_run(args.output_dir, predictions, rows, metadata={"device": args.device})
 
 
 def main():

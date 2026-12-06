@@ -1,6 +1,7 @@
-"""Generate, evaluate and report M2 and M4 answers by replaying saved retrieval.
+"""Generate, evaluate and report answers for M1, M1-H, M2, M3 and M4.
 
-M2 and M4 need no new answer pipeline. ``run_baselines.run_experiment`` accepts
+Each condition replays a saved retrieval run, so none of them needs a new answer
+pipeline. ``run_baselines.run_experiment`` accepts
 any object with the shared retrieve(query, *, regime, doc_id, top_k) contract and
 ``evaluate_baselines`` iterates the EXPERIMENTS registry, so the two conditions
 slot in by registration. Generator, prompt, context packing, checkpointing, judge
@@ -32,11 +33,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 UNIT = "para512"
 REGIME = "open-corpus"
-# Saved retrieval runs, one per condition. Both are para512 open-corpus: M4's
-# pools are para512, and M2 matches so the two compare to each other and to M3.
+# Saved retrieval runs, one per condition: the label recorded in the predictions,
+# and the directory to replay. All para512 open-corpus -- M3's pools are para512,
+# so everything matches them and the five conditions compare to each other.
+#
+# M1 and M1-H are here because they are the rows M2 and M4 are measured against,
+# and because answer quality is the whole point of varying retrieval; leaving
+# them out would compare the reranking conditions only to the baselines.
 RETRIEVAL = {
-    "m2": ROOT / "results/retrieval/m2-para512-open-corpus",
-    "m4": ROOT / "results/retrieval/m4-partial_m3_100-hybrid",
+    "m1": ("M1", ROOT / "results/retrieval/m1-para512-open-corpus"),
+    "m1_h": ("M1-H", ROOT / "results/retrieval/m1-h-para512-open-corpus"),
+    "m2": ("M2", ROOT / "results/retrieval/m2-para512-open-corpus"),
+    "m3": ("M3", ROOT / "results/retrieval/m3-partial_m3_100-hybrid"),
+    "m4": ("M4", ROOT / "results/retrieval/m4-partial_m3_100-hybrid"),
 }
 
 
@@ -51,7 +60,7 @@ def register():
     import evaluate_baselines
     import run_baselines
 
-    conditions = {name: (name.upper(), REGIME) for name in RETRIEVAL}
+    conditions = {name: (label, REGIME) for name, (label, _) in RETRIEVAL.items()}
     run_baselines.EXPERIMENTS.clear()
     run_baselines.EXPERIMENTS.update(conditions)
     evaluate_baselines.COMMON_ONLY.update(conditions)
@@ -90,7 +99,8 @@ def generate(run_dir: Path):
     eligible = run_baselines.select_questions(corpus.load_questions(), None, config["seed"])
     by_id = {q["question_id"]: q for q in eligible}
 
-    replays = {name: replay(folder, by_id, config["top_k"]) for name, folder in RETRIEVAL.items()}
+    replays = {name: replay(folder, by_id, config["top_k"])
+               for name, (_, folder) in RETRIEVAL.items()}
     covered = set.intersection(*({q["question_id"] for q in eligible
                                   if q["question_text"] in r} for r in replays.values()))
     questions = [q for q in eligible if q["question_id"] in covered]
@@ -188,15 +198,15 @@ def report(run_dir: Path):
         print(f"{'Method':<10}{'R@5':>9}{'ROUGE-L':>10}{'Token F1':>10}{'Pass %':>9}"
               f"{'n':>6}{'judged':>8}")
         print("-" * 62)
-        for name, folder in RETRIEVAL.items():
+        for name, (label, folder) in RETRIEVAL.items():
             recall, n_retrieval = retrieval_recall(folder, ids)
             answers = run_dir / "evaluation" / name / "common"
             if not (answers / "per_question.jsonl").exists():
-                print(f"{name.upper():<10}{cell(recall):>9}{'-':>10}{'-':>10}{'-':>9}"
+                print(f"{label:<10}{cell(recall):>9}{'-':>10}{'-':>10}{'-':>9}"
                       f"{n_retrieval:>6}{'-':>8}   <- no answer report yet")
                 continue
             scores = answer_scores(answers, ids)
-            print(f"{name.upper():<10}{cell(recall):>9}{cell(scores['rouge_l']):>10}"
+            print(f"{label:<10}{cell(recall):>9}{cell(scores['rouge_l']):>10}"
                   f"{cell(scores['token_f1']):>10}{cell(scores['pass_pct'], 2):>9}"
                   f"{scores['n']:>6}{scores['n_judged']:>8}")
     print("\nR@5 is page-level recall on para512 units, open-corpus.")

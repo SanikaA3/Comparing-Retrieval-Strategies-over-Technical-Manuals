@@ -3,13 +3,13 @@
 # Python and pinned checkpoints, so the numbers are comparable to the baselines.
 #
 #   bash scripts/m2_m4.sh prepare     # downloads every pinned checkpoint
-#   bash scripts/m2_m4.sh retrieval   # no GPU needed, gives the R@5 column
-#   bash scripts/m2_m4.sh generate    # GPU: Qwen3-8B in BF16, ~16 GB of weights
+#   bash scripts/m2_m4.sh retrieval   # no GPU, gives every R@5 and latency
+#   bash scripts/m2_m4.sh generate    # GPU: 5 conditions x 480 questions
 #   bash scripts/m2_m4.sh evaluate    # no GPU, gives ROUGE-L and Token F1
 #   bash scripts/m2_m4.sh calibrate   # GPU, check counts.failed is zero first
 #   bash scripts/m2_m4.sh judge       # GPU, gives Pass%
 #   bash scripts/m2_m4.sh report      # prints the table rows
-#   bash scripts/m2_m4.sh confusion  # twin-manual error analysis, no GPU
+#   bash scripts/m2_m4.sh confusion   # twin-manual error analysis, no GPU
 set -euo pipefail
 source "$(dirname "$0")/task3_env.sh"
 cd "$TASK3_ROOT"
@@ -44,6 +44,15 @@ case "${1:-help}" in
     "$TASK3_PY" run_dense.py --unit para512 --regime open-corpus \
       --revision "$BGE_REVISION" --index "$INDEX" "${COMMON[@]}" \
       --output-dir results/retrieval/m1-para512-open-corpus
+    # M3 as an evaluator run: no model, it exports its published pool so M3
+    # can be scored and replayed like the others. M4 reranks exactly this.
+    "$TASK3_PY" run_m3_export.py \
+      --candidates m3_pilot/results/top50_candidates.jsonl.gz \
+      --output-dir results/retrieval/m3-partial_m3_100-hybrid
+    # B1 on the same unit, so the confusion analysis spans lexical through
+    # reranked rather than starting at dense.
+    "$TASK3_PY" run_bm25.py --unit para512 --regime open-corpus \
+      --output-dir results/retrieval/b1-para512-open-corpus
     # M1-H is the ranking M2 reorders, and the confusion analysis needs it as
     # the row that reranking is measured against.
     "$TASK3_PY" run_hybrid.py --unit para512 --regime open-corpus \
@@ -60,9 +69,11 @@ case "${1:-help}" in
     ;;
   confusion)
     "$TASK3_PY" scripts/analyze_manual_confusion.py \
+      --run-dir results/retrieval/b1-para512-open-corpus \
       --run-dir results/retrieval/m1-para512-open-corpus \
       --run-dir results/retrieval/m1-h-para512-open-corpus \
       --run-dir results/retrieval/m2-para512-open-corpus \
+      --run-dir results/retrieval/m3-partial_m3_100-hybrid \
       --run-dir results/retrieval/m4-partial_m3_100-hybrid \
       --output results/manual_confusion
     ;;
