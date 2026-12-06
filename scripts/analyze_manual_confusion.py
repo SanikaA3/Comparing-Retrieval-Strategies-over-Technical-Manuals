@@ -22,8 +22,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from statistics import mean
+
+# Python puts this script's own directory on sys.path, not the repository
+# root, so the project modules below are not importable without this. Mirrors
+# scripts/run_calibration.py, which needs it for the same reason.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import corpus
 from evaluation.metrics import unique_pages
@@ -47,6 +53,12 @@ def targets() -> dict[str, tuple[str, str, dict]]:
 
 
 def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        # predictions.jsonl is not committed, so a clone has the aggregates but
+        # none of the rankings. Say which step produces it rather than raising a
+        # bare FileNotFoundError from inside the analysis.
+        raise SystemExit(f"Missing {path}. Run the retrieval stage first: "
+                         f"bash scripts/m2_m4.sh retrieval")
     with path.open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
 

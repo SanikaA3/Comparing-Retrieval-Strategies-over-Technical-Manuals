@@ -10,7 +10,15 @@ revision, so that cache entry is populated too; without it an offline run fails
 on a second, differently keyed lookup of the same model.
 """
 
+import sys
+from pathlib import Path
+
 from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
+
+# Python puts this script's own directory on sys.path, not the repository
+# root, so the project modules below are not importable without this. Mirrors
+# scripts/run_calibration.py, which needs it for the same reason.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import corpus
 from retrievers.rerank import MODEL as RERANKER
