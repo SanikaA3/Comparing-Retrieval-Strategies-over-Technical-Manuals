@@ -5,6 +5,10 @@ import os
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
+# Conditions scored only on the 480 full-answerable questions, because they
+# have no prediction for the 115 questions outside it: B2 is fed the gold
+# page, and the retrieval conditions rank only questions that have one.
+COMMON_ONLY={'b2'}
 
 
 def main():
@@ -46,7 +50,7 @@ def main():
         first=json.loads(path.open(encoding='utf-8').readline())
         if (first['method'],first['retrieval_regime'])!=(method,regime):
             raise ValueError(f'Wrong method/regime in {path}')
-        populations=[('common','full-answerable')] if name=='b2' else [('primary','primary'),('common','full-answerable')]
+        populations=[('common','full-answerable')] if name in COMMON_ONLY else [('primary','primary'),('common','full-answerable')]
         for label,population in populations:
             kwargs={}
             if args.judge:

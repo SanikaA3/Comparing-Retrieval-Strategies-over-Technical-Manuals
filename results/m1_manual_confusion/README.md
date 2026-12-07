@@ -68,7 +68,9 @@ condition and that the gold ranks, Recall@5, Recall@10, and reciprocal ranks
 agree with the saved evaluator records. Reproduce from the repository root:
 
 ```sh
-python -m scripts.analyze_m1_manual_confusion --output results/m1_manual_confusion
+# The script was generalised to any method and renamed; this run used the
+# M1-only predecessor, which produced identical figures.
+python scripts/analyze_manual_confusion.py --run-dir results/retrieval/m1-page-open-corpus --run-dir results/retrieval/m1-para512-open-corpus --output results/m1_manual_confusion
 ```
 
 Saved BM25 evaluator reports provide gold ranks but lack complete rankings.

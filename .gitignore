@@ -6,3 +6,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Local extraction of M3 artifacts for validation
+.m3ref/
+
+# Retrieval rankings. A depth-50 pool is ~4 MB per run; a complete ranking over
+# 3,040 units is ~60x that, so these are regenerated rather than stored:
+# `bash scripts/m2_m4.sh retrieval` writes them, and every analysis that reads
+# them runs in the same job. aggregate.json and per_question.jsonl are kept.
+results/retrieval/*/predictions.jsonl

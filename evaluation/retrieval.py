@@ -2,7 +2,7 @@ from collections import Counter
 import corpus
 import json
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median, quantiles
 from evaluation.metrics import score_ranking
 
 VALID_REGIMES = {"oracle-document", "open-corpus"}
@@ -146,6 +146,8 @@ def evaluate_run(predictions, *, method, regime, unit):
             "method": method,
             "regime": regime, 
             "unit": unit,
+            # .get, matching exclusion_reason: the field is not guaranteed.
+            "category": question.get("category"),
             "gold_pages": sorted(gold_pages(question))
         }
         reason = exclusion_reason(question)
@@ -159,6 +161,9 @@ def evaluate_run(predictions, *, method, regime, unit):
             prediction, ranked_units = prediction_index[question_id]
             
             row["ranking_complete"] = prediction["ranking_complete"]
+            # Present only when the runner timed the query; older runs have none.
+            if "retrieval_ms" in prediction:
+                row["retrieval_ms"] = prediction["retrieval_ms"]
             row.update(
                 score_ranking(
                     ranked_units, gold_pages(question), ranking_complete=prediction["ranking_complete"]
@@ -167,6 +172,50 @@ def evaluate_run(predictions, *, method, regime, unit):
         rows.append(row)
         
     return rows
+
+def category_breakdown(rows):
+    """Retrieval scores per question category, over evaluated rows only.
+
+    The benchmark balances seven categories at 100 questions each, so which
+    method wins is a question about category, not just about the mean. The
+    Unanswerable category has no gold page and is skipped, so it never appears.
+    """
+    groups = {}
+    for row in rows:
+        groups.setdefault(row.get("category"), []).append(row)
+
+    def score(group, field):
+        values = [row.get(field) for row in group]
+        return None if any(value is None for value in values) else mean(values)
+
+    return {
+        category: {
+            "n": len(group),
+            **{f"recall_at_{k}": score(group, f"recall_at_{k}") for k in (1, 5, 10)},
+            "mrr_at_10": score(group, "reciprocal_rank_at_10"),
+        }
+        for category, group in sorted(groups.items(), key=lambda item: item[0] or "")
+    }
+
+
+def latency_summary(rows):
+    """Per-query retrieval time, or None when the run was not timed.
+
+    Reported as a distribution rather than a mean alone: reranking adds a fixed
+    cost per candidate, so its tail is what decides whether it is affordable.
+    """
+    values = sorted(row["retrieval_ms"] for row in rows if row.get("retrieval_ms") is not None)
+    if not values or len(values) != len(rows):
+        return None
+    return {
+        "n": len(values),
+        "mean": mean(values),
+        "median": median(values),
+        # quantiles needs two points; with one the single value is the tail.
+        "p95": values[-1] if len(values) < 2 else quantiles(values, n=20)[18],
+        "total_s": sum(values) / 1000,
+    }
+
 
 def aggregate_results(rows):
     """average metrics separately for each method/regime/unit"""
@@ -213,6 +262,8 @@ def aggregate_results(rows):
             },
             "mrr": average("reciprocal_rank"),
             "mrr_at_10": average("reciprocal_rank_at_10"),
+            "latency_ms": latency_summary(evaluated),
+            "by_category": category_breakdown(evaluated),
         })
 
     return summaries
