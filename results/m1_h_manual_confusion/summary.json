@@ -1,253 +1,265 @@
 [
   {
-    "comparison": "primary_same_category",
+    "comparison": "oven",
+    "method": "m1-h",
     "unit": "page",
     "target_manual": "bosch_oven",
     "competing_manual": "electrolux_oven",
     "questions": 30,
     "rates": {
-      "competing_above_gold": {
+      "recall_at_5": {
+        "numerator": 25,
+        "denominator": 30,
+        "value": 0.8333333333333334
+      },
+      "wrong_at_5_chunk": {
+        "numerator": 15,
+        "denominator": 30,
+        "value": 0.5
+      },
+      "wrong_at_5_page": {
+        "numerator": 15,
+        "denominator": 30,
+        "value": 0.5
+      },
+      "wrong_above_gold": {
         "numerator": 6,
         "denominator": 30,
         "value": 0.2
       },
-      "competing_top_1": {
+      "wrong_at_5_and_gold_miss_chunk": {
         "numerator": 3,
         "denominator": 30,
         "value": 0.1
       },
-      "competing_top_5": {
-        "numerator": 15,
-        "denominator": 30,
-        "value": 0.5
-      },
-      "competing_top_10": {
-        "numerator": 22,
-        "denominator": 30,
-        "value": 0.7333333333333333
-      },
-      "recall_at_5": {
-        "numerator": 25,
-        "denominator": 30,
-        "value": 0.8333333333333334
-      },
-      "gold_miss_top_5": {
-        "numerator": 5,
-        "denominator": 30,
-        "value": 0.16666666666666666
-      },
-      "competing_present_and_gold_miss_top_5": {
-        "numerator": 3,
-        "denominator": 30,
-        "value": 0.1
-      },
-      "recall_at_10": {
-        "numerator": 26,
-        "denominator": 30,
-        "value": 0.8666666666666667
-      },
-      "gold_miss_top_10": {
-        "numerator": 4,
-        "denominator": 30,
-        "value": 0.13333333333333333
-      },
-      "competing_present_and_gold_miss_top_10": {
+      "wrong_at_5_and_gold_miss_page": {
         "numerator": 3,
         "denominator": 30,
         "value": 0.1
       }
     },
     "mrr": {
-      "value": 0.7006341293802042,
+      "value": 0.7172956658685972,
       "denominator": 30
     }
   },
   {
-    "comparison": "primary_same_category",
+    "comparison": "oven",
+    "method": "m1-h",
     "unit": "para512",
     "target_manual": "bosch_oven",
     "competing_manual": "electrolux_oven",
     "questions": 30,
     "rates": {
-      "competing_above_gold": {
-        "numerator": 5,
+      "recall_at_5": {
+        "numerator": 26,
         "denominator": 30,
-        "value": 0.16666666666666666
+        "value": 0.8666666666666667
       },
-      "competing_top_1": {
-        "numerator": 2,
+      "wrong_at_5_chunk": {
+        "numerator": 14,
         "denominator": 30,
-        "value": 0.06666666666666667
+        "value": 0.4666666666666667
       },
-      "competing_top_5": {
+      "wrong_at_5_page": {
         "numerator": 15,
         "denominator": 30,
         "value": 0.5
       },
-      "competing_top_10": {
-        "numerator": 22,
-        "denominator": 30,
-        "value": 0.7333333333333333
-      },
-      "recall_at_5": {
-        "numerator": 26,
-        "denominator": 30,
-        "value": 0.8666666666666667
-      },
-      "gold_miss_top_5": {
-        "numerator": 4,
-        "denominator": 30,
-        "value": 0.13333333333333333
-      },
-      "competing_present_and_gold_miss_top_5": {
-        "numerator": 1,
-        "denominator": 30,
-        "value": 0.03333333333333333
-      },
-      "recall_at_10": {
-        "numerator": 27,
-        "denominator": 30,
-        "value": 0.9
-      },
-      "gold_miss_top_10": {
-        "numerator": 3,
-        "denominator": 30,
-        "value": 0.1
-      },
-      "competing_present_and_gold_miss_top_10": {
-        "numerator": 2,
-        "denominator": 30,
-        "value": 0.06666666666666667
-      }
-    },
-    "mrr": {
-      "value": 0.6989601133518984,
-      "denominator": 30
-    }
-  },
-  {
-    "comparison": "secondary_cross_category",
-    "unit": "page",
-    "target_manual": "miele_dishwasher",
-    "competing_manual": "heat_pump_dryer",
-    "questions": 30,
-    "rates": {
-      "competing_above_gold": {
-        "numerator": 4,
-        "denominator": 30,
-        "value": 0.13333333333333333
-      },
-      "competing_top_1": {
-        "numerator": 1,
-        "denominator": 30,
-        "value": 0.03333333333333333
-      },
-      "competing_top_5": {
-        "numerator": 9,
-        "denominator": 30,
-        "value": 0.3
-      },
-      "competing_top_10": {
-        "numerator": 12,
-        "denominator": 30,
-        "value": 0.4
-      },
-      "recall_at_5": {
-        "numerator": 25,
-        "denominator": 30,
-        "value": 0.8333333333333334
-      },
-      "gold_miss_top_5": {
+      "wrong_above_gold": {
         "numerator": 5,
         "denominator": 30,
         "value": 0.16666666666666666
       },
-      "competing_present_and_gold_miss_top_5": {
-        "numerator": 0,
+      "wrong_at_5_and_gold_miss_chunk": {
+        "numerator": 2,
         "denominator": 30,
-        "value": 0.0
+        "value": 0.06666666666666667
       },
-      "recall_at_10": {
-        "numerator": 26,
+      "wrong_at_5_and_gold_miss_page": {
+        "numerator": 1,
         "denominator": 30,
-        "value": 0.8666666666666667
-      },
-      "gold_miss_top_10": {
-        "numerator": 4,
-        "denominator": 30,
-        "value": 0.13333333333333333
-      },
-      "competing_present_and_gold_miss_top_10": {
-        "numerator": 0,
-        "denominator": 30,
-        "value": 0.0
+        "value": 0.03333333333333333
       }
     },
     "mrr": {
-      "value": 0.7065880354038249,
+      "value": 0.7154768114750627,
       "denominator": 30
     }
   },
   {
-    "comparison": "secondary_cross_category",
-    "unit": "para512",
-    "target_manual": "miele_dishwasher",
-    "competing_manual": "heat_pump_dryer",
+    "comparison": "drill",
+    "method": "m1-h",
+    "unit": "page",
+    "target_manual": "makita_drill",
+    "competing_manual": "hilti_hammer",
     "questions": 30,
     "rates": {
-      "competing_above_gold": {
-        "numerator": 4,
+      "recall_at_5": {
+        "numerator": 20,
         "denominator": 30,
-        "value": 0.13333333333333333
+        "value": 0.6666666666666666
       },
-      "competing_top_1": {
-        "numerator": 1,
+      "wrong_at_5_chunk": {
+        "numerator": 17,
         "denominator": 30,
-        "value": 0.03333333333333333
+        "value": 0.5666666666666667
       },
-      "competing_top_5": {
+      "wrong_at_5_page": {
+        "numerator": 17,
+        "denominator": 30,
+        "value": 0.5666666666666667
+      },
+      "wrong_above_gold": {
+        "numerator": 11,
+        "denominator": 30,
+        "value": 0.36666666666666664
+      },
+      "wrong_at_5_and_gold_miss_chunk": {
+        "numerator": 6,
+        "denominator": 30,
+        "value": 0.2
+      },
+      "wrong_at_5_and_gold_miss_page": {
+        "numerator": 6,
+        "denominator": 30,
+        "value": 0.2
+      }
+    },
+    "mrr": {
+      "value": 0.5836620082815736,
+      "denominator": 30
+    }
+  },
+  {
+    "comparison": "drill",
+    "method": "m1-h",
+    "unit": "para512",
+    "target_manual": "makita_drill",
+    "competing_manual": "hilti_hammer",
+    "questions": 30,
+    "rates": {
+      "recall_at_5": {
+        "numerator": 20,
+        "denominator": 30,
+        "value": 0.6666666666666666
+      },
+      "wrong_at_5_chunk": {
+        "numerator": 15,
+        "denominator": 30,
+        "value": 0.5
+      },
+      "wrong_at_5_page": {
+        "numerator": 16,
+        "denominator": 30,
+        "value": 0.5333333333333333
+      },
+      "wrong_above_gold": {
         "numerator": 7,
         "denominator": 30,
         "value": 0.23333333333333334
       },
-      "competing_top_10": {
-        "numerator": 12,
-        "denominator": 30,
-        "value": 0.4
-      },
-      "recall_at_5": {
-        "numerator": 25,
-        "denominator": 30,
-        "value": 0.8333333333333334
-      },
-      "gold_miss_top_5": {
+      "wrong_at_5_and_gold_miss_chunk": {
         "numerator": 5,
         "denominator": 30,
         "value": 0.16666666666666666
       },
-      "competing_present_and_gold_miss_top_5": {
-        "numerator": 0,
+      "wrong_at_5_and_gold_miss_page": {
+        "numerator": 5,
         "denominator": 30,
-        "value": 0.0
-      },
-      "recall_at_10": {
-        "numerator": 26,
-        "denominator": 30,
-        "value": 0.8666666666666667
-      },
-      "gold_miss_top_10": {
-        "numerator": 4,
-        "denominator": 30,
-        "value": 0.13333333333333333
-      },
-      "competing_present_and_gold_miss_top_10": {
-        "numerator": 0,
-        "denominator": 30,
-        "value": 0.0
+        "value": 0.16666666666666666
       }
     },
     "mrr": {
-      "value": 0.7072662286792721,
+      "value": 0.6392595944456441,
+      "denominator": 30
+    }
+  },
+  {
+    "comparison": "car",
+    "method": "m1-h",
+    "unit": "page",
+    "target_manual": "ford_mach_e",
+    "competing_manual": "tesla_model_s",
+    "questions": 30,
+    "rates": {
+      "recall_at_5": {
+        "numerator": 24,
+        "denominator": 30,
+        "value": 0.8
+      },
+      "wrong_at_5_chunk": {
+        "numerator": 27,
+        "denominator": 30,
+        "value": 0.9
+      },
+      "wrong_at_5_page": {
+        "numerator": 27,
+        "denominator": 30,
+        "value": 0.9
+      },
+      "wrong_above_gold": {
+        "numerator": 9,
+        "denominator": 30,
+        "value": 0.3
+      },
+      "wrong_at_5_and_gold_miss_chunk": {
+        "numerator": 6,
+        "denominator": 30,
+        "value": 0.2
+      },
+      "wrong_at_5_and_gold_miss_page": {
+        "numerator": 6,
+        "denominator": 30,
+        "value": 0.2
+      }
+    },
+    "mrr": {
+      "value": 0.7256116759996071,
+      "denominator": 30
+    }
+  },
+  {
+    "comparison": "car",
+    "method": "m1-h",
+    "unit": "para512",
+    "target_manual": "ford_mach_e",
+    "competing_manual": "tesla_model_s",
+    "questions": 30,
+    "rates": {
+      "recall_at_5": {
+        "numerator": 24,
+        "denominator": 30,
+        "value": 0.8
+      },
+      "wrong_at_5_chunk": {
+        "numerator": 23,
+        "denominator": 30,
+        "value": 0.7666666666666667
+      },
+      "wrong_at_5_page": {
+        "numerator": 23,
+        "denominator": 30,
+        "value": 0.7666666666666667
+      },
+      "wrong_above_gold": {
+        "numerator": 8,
+        "denominator": 30,
+        "value": 0.26666666666666666
+      },
+      "wrong_at_5_and_gold_miss_chunk": {
+        "numerator": 6,
+        "denominator": 30,
+        "value": 0.2
+      },
+      "wrong_at_5_and_gold_miss_page": {
+        "numerator": 6,
+        "denominator": 30,
+        "value": 0.2
+      }
+    },
+    "mrr": {
+      "value": 0.698720090825354,
       "denominator": 30
     }
   }

@@ -282,49 +282,26 @@ restrict both rankers to the gold manual.
 
 ### M1-H results
 
-All four runs used equal-weight RRF with `k=60` and scored the same 480
-questions on the local processed corpus. The Para512 index contained 3,072
-chunks, with a maximum length of 512 tokens. Compare these results with
-standalone BM25 and dense runs using the same corpus snapshot.
+All four runs used equal-weight RRF with `k=60` and scored 480 questions.
+The open-corpus results were rebuilt on the M1 inventories of 2,055 Page
+units and 3,040 Para512 units for the twin-manual comparison. The
+oracle-document figures are from the earlier run, which used a 3,072-unit
+Para512 inventory.
 
 | Unit | Regime | Recall@5 | Recall@10 | MRR |
 | --- | --- | ---: | ---: | ---: |
-| Page | [Open-corpus](../results/retrieval/m1-h-page-open-corpus/aggregate.json) | 76.04% | 82.71% | 0.6524 |
+| Page | [Open-corpus](../results/retrieval/m1-h-page-open-corpus/aggregate.json) | 76.46% | 83.54% | 0.6546 |
 | Page | [Oracle-document](../results/retrieval/m1-h-page-oracle-document/aggregate.json) | 90.00% | 96.25% | 0.7822 |
-| Para512 | [Open-corpus](../results/retrieval/m1-h-para512-open-corpus/aggregate.json) | 79.79% | 85.83% | 0.6876 |
+| Para512 | [Open-corpus](../results/retrieval/m1-h-para512-open-corpus/aggregate.json) | 79.58% | 85.83% | 0.6921 |
 | Para512 | [Oracle-document](../results/retrieval/m1-h-para512-oracle-document/aggregate.json) | 90.21% | 95.42% | 0.7977 |
 
 Para512 improved all three open-corpus metrics. In oracle-document mode,
 Para512 improved Recall@5 and MRR, while Page had higher Recall@10.
 
-### M1-H twin-manual analysis
+### Twin-manual analysis
 
-The analysis uses the saved open-corpus rankings and counts distinct pages.
-Each row covers 30 questions from the target manual. Bosch oven versus
-Electrolux oven is the same-category comparison. Miele dishwasher versus
-Miele dryer is an exploratory cross-category comparison.
-
-| Target → competitor | Unit | Competitor in top 5 | Gold page in top 5 | Competitor in top 5 and gold missed |
-| --- | --- | ---: | ---: | ---: |
-| Bosch oven → Electrolux oven | Page | 15/30 | 25/30 | 3/30 |
-| Bosch oven → Electrolux oven | Para512 | 15/30 | 26/30 | 1/30 |
-| Miele dishwasher → Miele dryer | Page | 9/30 | 25/30 | 0/30 |
-| Miele dishwasher → Miele dryer | Para512 | 7/30 | 25/30 | 0/30 |
-
-For Bosch oven questions, the competitor appeared in the top five on 15
-questions with either unit. The number of questions with both a competitor
-appearance and a gold miss fell from three with Page to one with Para512.
-These counts describe overlap in the saved rankings.
-
-Reproduce the analysis from the repository root using the saved predictions.
-
-```sh
-PYTHONPATH=. python3 scripts/analyze_m1_manual_confusion.py \
-  --method m1-h --output results/m1_h_manual_confusion
-```
-
-[Summary metrics](../results/m1_h_manual_confusion/summary.json) ·
-[Per-question results](../results/m1_h_manual_confusion/per_question.jsonl)
+See the [shared analysis notes](../results/m1_manual_confusion/README.md) for
+the pair definitions, metric cutoffs, and saved M1 and M1-H comparison tables.
 
 | Path | Role |
 | --- | --- |

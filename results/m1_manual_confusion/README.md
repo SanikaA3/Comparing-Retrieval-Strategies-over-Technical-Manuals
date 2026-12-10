@@ -1,81 +1,54 @@
-# M1 open-corpus manual confusion
+# Open-corpus twin-manual retrieval
 
-These are directional, proposal-motivated comparisons. The primary same-category comparison
-is Bosch oven questions against Electrolux oven results. The secondary,
-exploratory comparison is Miele dishwasher questions against Miele dryer
-results, a cross-category related-appliance comparison. Each target contributes
-30 eligible questions per chunking condition. The competing manuals have
-`scoring="none"` and remain in the open corpus as distractors. Reverse
-directions therefore have no scored questions.
+Each condition uses the same 30 retrieval-eligible questions per target manual. The scored directions are:
 
-For each complete saved ranking, collapse hits to distinct (manual, page)
-pairs in order of first appearance, matching the retrieval evaluator. Presence
-means the first competing page appears within the cutoff. Above gold means the
-first competing page has a smaller rank than the gold page anywhere in the
-ranking. A gold miss means the gold page is outside the cutoff. Overlap counts
-questions satisfying both presence and miss at the same cutoff. All fractions
-below are counts over the full 30-question group.
+- Oven: `bosch_oven` → `electrolux_oven`.
+- Drill: `makita_drill` → `hilti_hammer` (rotary hammer).
+- Car: `ford_mach_e` → `tesla_model_s`.
 
-Competing-manual presence can coexist with successful gold-page retrieval,
-as the dishwasher example below shows. Even when presence overlaps a gold
-miss, the ranking alone cannot establish that the competing page caused the
-miss. An answer-generation error requires separate evidence about which
-passages reached the generator and what it actually answered.
+Electrolux and Hilti have `scoring="none"`. Tesla has `scoring="answers_only"` because its page labels do not align with the parsed manual. All three remain open-corpus candidates.
 
-| Comparison | Units | Competing top 1 | Top 5 | Top 10 | Above gold | Recall@5 | Recall@10 | MRR |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bosch → Electrolux | Page | 3/30 | 21/30 | 25/30 | 9/30 | 23/30 | 24/30 | 0.5740 |
-| Bosch → Electrolux | Para512 | 3/30 | 17/30 | 24/30 | 8/30 | 22/30 | 25/30 | 0.6224 |
-| Dishwasher → dryer | Page | 2/30 | 11/30 | 16/30 | 4/30 | 23/30 | 29/30 | 0.6276 |
-| Dishwasher → dryer | Para512 | 2/30 | 10/30 | 16/30 | 4/30 | 23/30 | 29/30 | 0.6249 |
+Recall@5, MRR, and Wrong Above Gold use distinct-page ranks. Pages
+are deduplicated by (manual ID, page number) in first-appearance order.
+Wrong@5 checks for the competitor in the first five ranked chunks or
+the first five distinct pages, depending on the column. Wrong@5 + Gold
+Miss requires competitor presence and gold absence within the same
+five chunks or five distinct pages. A chunk is gold when its manual ID
+and page number match the annotation.
 
-| Comparison | Units | Gold miss @5 | Presence + miss @5 | Gold miss @10 | Presence + miss @10 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Bosch → Electrolux | Page | 7/30 | 4/30 | 6/30 | 4/30 |
-| Bosch → Electrolux | Para512 | 8/30 | 4/30 | 5/30 | 2/30 |
-| Dishwasher → dryer | Page | 7/30 | 3/30 | 1/30 | 0/30 |
-| Dishwasher → dryer | Para512 | 7/30 | 2/30 | 1/30 | 0/30 |
+- [Consolidated comparison and pooled results](consolidated.md)
+- [M1 comparison](comparison.md) · [Per-question results](per_question.jsonl) · [JSON summary](summary.json)
+- [M1-H comparison](../m1_h_manual_confusion/comparison.md) · [Per-question results](../m1_h_manual_confusion/per_question.jsonl) · [JSON summary](../m1_h_manual_confusion/summary.json)
 
-## Combined exploratory overview
+The comparison uses complete open-corpus rankings for both methods.
+Each method ranks the same 2,055 Page units and 3,040 Para512 units across
+all 20 manuals. M1-H was rebuilt using the same dense indexes as M1,
+with equal-weight BM25 and dense reciprocal rank fusion at `k=60`.
+The rebuild used rank-bm25 0.2.2 and NLTK 3.10.4 (the baseline
+requirements file pins NLTK 3.9.2).
 
-The 60 questions per condition span two different manual relationships.
-Competing top-five presence fell in both comparisons with Para512. In the
-primary comparison, above-gold cases fell by one and top-ten presence plus
-miss fell by two, while Recall@5 fell by one hit and Recall@10 rose by one.
-In the secondary comparison, above-gold counts and both recall values stayed
-the same. The results show that these competing manuals sometimes rank above
-valid evidence. They provide limited support for the proposal's hypothesis
-and leave open whether similar manuals are more distracting than other
-manuals. The chunking comparison does not isolate a causal mechanism.
-
-## Examples from the saved rankings
-
-Ranks are distinct-page ranks, shown as Page → Para512.
-
-| Benchmark question | Gold page and rank | First competing page and rank | Outcome |
-| --- | --- | --- | --- |
-| `bosch_oven_Q036` — What is the model number of the oven described in this manual? | Bosch p.1, 86 → 100 | Electrolux p.1, 1 → 1 | Competing manual ranked first and gold missed top ten in both |
-| `bosch_oven_Q075` — What kind of baking tins are best for absorbing heat? | Bosch p.6, 27 → 9 | Electrolux p.24, 2 → 3 | Para512 recovered gold in the top ten while the competitor still ranked higher |
-| `miele_dishwasher_Q037` — According to which standard does Miele advise reading and following the installation and safety instructions? | Dishwasher p.6, 1 → 1 | Dryer p.63, 2 → 2 | Successful first-place retrieval despite competing presence |
-
-## Validation and scope
-
-`summary.json` contains separate results for each comparison and condition.
-`per_question.jsonl` contains 120 rows with question text, gold page, first
-target and competing hits, page and unit ranks, extraction method, scores,
-and metric flags. The script checks that all target IDs are present once per
-condition and that the gold ranks, Recall@5, Recall@10, and reciprocal ranks
-agree with the saved evaluator records. Reproduce from the repository root:
+Run from the repository root:
 
 ```sh
 python -m scripts.analyze_m1_manual_confusion --output results/m1_manual_confusion
+python -m scripts.analyze_m1_manual_confusion --method m1-h \
+  --output results/m1_h_manual_confusion
+python -m scripts.analyze_m1_manual_confusion --method both \
+  --output results/m1_manual_confusion
 ```
 
-Saved BM25 evaluator reports provide gold ranks but lack complete rankings.
-The archived B1 generation predictions carry a limited page-only context
-ranking, so they are insufficient for the requested complete comparison.
-To connect these M1 retrieval outcomes to answer errors, join future M1
-generations by question and condition, check which passages actually reached
-the generator, and verify whether incorrect model-specific claims match
-those passages. Comparing generation with and without the competing passage
-under the same prompt and model would test its effect more directly.
+The analysis reads `predictions.jsonl` and `per_question.jsonl` for each
+method and unit under `results/retrieval/`. To regenerate predictions,
+use the M1 and M1-H open-corpus runner commands in the
+[retriever README](../../retrievers/README.md) with the same corpus and
+dense index for each unit.
+
+## Bosch Para512 cutoff check
+
+The original M1 count of 17/30 used distinct pages. The later count of
+15/30 used raw chunks. The saved competitor and gold hit records match
+the original per-question analysis for all Bosch questions. Two questions
+account for the difference. Electrolux first appears at chunk 7 and
+distinct page 5 for `bosch_oven_Q018`, and at chunk 6 and distinct page 4
+for `bosch_oven_Q113`. Earlier chunks from the same page collapse to one
+entry, moving the first Electrolux hit inside the distinct-page cutoff.
