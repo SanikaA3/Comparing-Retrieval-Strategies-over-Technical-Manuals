@@ -355,7 +355,64 @@ so record wall-clock time alongside the results as the M1 runs did; the
 proposal reports cost and latency next to accuracy.
 
 M2 wraps any object exposing `retrieve(query, *, regime, doc_id=None)`, so M4
-can reuse it over a contextual retriever once M3 exposes that interface.
+reuses it over saved M3 rankings.
+
+### M3 pilot replay and M4 retrieval
+
+M3's saved pilot ranks all 3,040 Para512 chunks, with descriptions on 100.
+The [pilot README](../m3_pilot/README.md) documents its artifact audit and
+matched controls. `run_m3_export.py` converts a saved top-50 condition to the
+shared retrieval output schema without model inference. The replay is marked
+incomplete. Use the pilot's original `per_question_metrics.jsonl` for full MRR.
+
+M4's first stage replays that same saved candidate order. Its cross-encoder
+scores the original chunk body against the query, using the same input policy
+as M2. Contextual prefixes affect candidate selection. Running M4 on both
+`partial_m3_100-hybrid` and `original-hybrid` holds reranking settings fixed
+while changing the first-stage representation.
+
+Use the existing retrieval dependencies from `requirements-task3.txt`.
+The notebook branch pins the default BGE reranker to revision
+`2cfc18c9415c912f9d8155881c133215df768a70`. Use the same revision and pool
+size (50) for M2 and M4. Pass the frozen unit inventory so replay uses
+the source bodies associated with the published candidate IDs.
+
+```sh
+python run_m3_export.py \
+  --candidates m3_pilot/results/top50_candidates.jsonl.gz \
+  --units-file m3_pilot/results/inputs/units.jsonl \
+  --output-dir results/retrieval/m3-partial_m3_100-hybrid
+
+python run_m4.py \
+  --candidates m3_pilot/results/top50_candidates.jsonl.gz \
+  --units-file m3_pilot/results/inputs/units.jsonl \
+  --reranker-revision 2cfc18c9415c912f9d8155881c133215df768a70 \
+  --output-dir results/retrieval/m4-partial_m3_100-hybrid
+```
+
+For the M4 control, use `--source-method original-hybrid` and a separate
+output directory. M4 exports only the replay pool, so its evaluator reports
+MRR@10. Page replay requires a separately generated Page candidate file and
+matching Page unit inventory. Neither runner generates contextual prefixes.
+
+### Matched 90-question replay
+
+Run the five twin-manual conditions in a fresh directory with the pinned
+reranker already cached. On Apple Silicon, use an environment with MPS
+access and set `HF_HOME` to the cache used during model setup.
+
+```sh
+python -m scripts.run_twin_retrieval --device mps --batch-size 16 \
+  --output-dir results/twin_manual_matched90
+```
+
+The runner takes its question IDs from the existing M1 and M1-H twin
+reports. M2 reads the complete saved M1-H rankings and reranks the first
+50 entries while retaining the ordered tail. M3 exports its frozen
+contextual hybrid pool and its original full-ranking scores. M4 reranks
+the saved contextual hybrid and original hybrid pools separately. Each
+directory has predictions, per-question scores, an aggregate, and run
+settings. The top-level comparison contains per-pair and pooled rates.
 
 | Path | Role |
 | --- | --- |

@@ -1,0 +1,19 @@
+{
+  "condition": "m2-page",
+  "source_method": "m1-h",
+  "source_rankings": "results/retrieval/m1-h-page-open-corpus/predictions.jsonl",
+  "source_units": "m3_pilot/results/inputs/pages.jsonl",
+  "candidate_inventory_size": 2055,
+  "questions": 90,
+  "ranking_complete": true,
+  "reranker": {
+    "model": "BAAI/bge-reranker-base",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "pool_size": 50,
+    "device": "mps",
+    "batch_size": 16,
+    "max_length": 512,
+    "input": "original_body"
+  },
+  "full_metric_source": null
+}

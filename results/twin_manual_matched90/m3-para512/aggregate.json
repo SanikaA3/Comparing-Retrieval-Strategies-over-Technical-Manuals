@@ -1,0 +1,16 @@
+[
+  {
+    "method": "m3",
+    "regime": "open-corpus",
+    "unit": "para512",
+    "n_evaluated": 90,
+    "n_skipped": 0,
+    "skip_reasons": {},
+    "recall_at_1": 0.5777777777777777,
+    "recall_at_3": 0.7333333333333333,
+    "recall_at_5": 0.7777777777777778,
+    "recall_at_10": 0.8333333333333334,
+    "mrr": 0.6750253852076159,
+    "mrr_at_10": 0.6665079365079365
+  }
+]

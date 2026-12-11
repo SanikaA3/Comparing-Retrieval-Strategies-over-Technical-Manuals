@@ -1,0 +1,19 @@
+{
+  "condition": "m4-para512",
+  "source_method": "partial_m3_100-hybrid",
+  "source_rankings": "m3_pilot/results/top50_candidates.jsonl.gz",
+  "source_units": "m3_pilot/results/inputs/units.jsonl",
+  "candidate_inventory_size": 3040,
+  "questions": 90,
+  "ranking_complete": false,
+  "reranker": {
+    "model": "BAAI/bge-reranker-base",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "pool_size": 50,
+    "device": "mps",
+    "batch_size": 16,
+    "max_length": 512,
+    "input": "original_body"
+  },
+  "full_metric_source": null
+}

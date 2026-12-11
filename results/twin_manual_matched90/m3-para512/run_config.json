@@ -1,0 +1,11 @@
+{
+  "condition": "m3-para512",
+  "source_method": "partial_m3_100-hybrid",
+  "source_rankings": "m3_pilot/results/top50_candidates.jsonl.gz",
+  "source_units": "m3_pilot/results/inputs/units.jsonl",
+  "candidate_inventory_size": 3040,
+  "questions": 90,
+  "ranking_complete": false,
+  "reranker": null,
+  "full_metric_source": "m3_pilot/results/per_question_metrics.jsonl"
+}
